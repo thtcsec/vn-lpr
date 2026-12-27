@@ -1,0 +1,4 @@
+include SECURITY.md
+include locks/release.txt locks/release.in
+include docs/SECURITY_MODEL.md
+include docs/RISK.md

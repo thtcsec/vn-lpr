@@ -4,10 +4,10 @@ import argparse
 from pathlib import Path
 import json
 from html import escape
-from shutil import copyfile
+from vn_lpr.safety import parse, decode
 
 from vn_lpr.camera import Image, ImageDraw, font
-from vn_lpr.study import validate
+from vn_lpr.study import validate, verified, unchanged
 from vn_lpr.camera import scene
 from vn_lpr.profiles import FONTS, DEFAULT
 
@@ -30,10 +30,6 @@ TITLES = {
     "shadow": "Cast shadow",
     "edge": "Edge obstruction",
 }
-
-
-def read(path):
-    return json.loads(path.read_bytes())
 
 
 def panel(title, subtitle, cols, rows, width=326):
@@ -61,8 +57,22 @@ def panel(title, subtitle, cols, rows, width=326):
 
 
 def make(data, destination=None):
-    validate(data)
-    manifest = read(data / "manifest.json")
+    from vn_lpr.safety import staged, estimate
+
+    if not destination or destination.resolve().is_relative_to(data.resolve()):
+        raise ValueError("provide --out with a fresh separate directory")
+    with staged(destination, estimate(64, True)) as stage:
+        result = validate(data)
+        render(data, stage, result)
+        unchanged(data, result["manifest_sha256"])
+
+
+def render(data, destination, checked):
+    from vn_lpr.study import inventory
+
+    manifest, _, checksum = inventory(data)
+    if checksum != checked["manifest_sha256"]:
+        raise ValueError("manifest changed")
     domain = manifest["recipe"]["recipe"] in (
         "domain-v1",
         "calibrated-v1",
@@ -78,9 +88,7 @@ def make(data, destination=None):
         or manifest["recipe"].get("weights", DEFAULT) != DEFAULT
     ):
         raise ValueError("use the default --gallery recipe")
-    if destination:
-        destination.mkdir(parents=True, exist_ok=False)
-    output = destination or ROOT
+    output = destination
     out = output / "docs/images"
     (out / "crops").mkdir(parents=True, exist_ok=True)
     images = {}
@@ -91,12 +99,17 @@ def make(data, destination=None):
         tag = r["profile"]
         level = settings["difficulty"]
         path = data / "images" / (sid + ".png")
-        copyfile(path, out / "crops" / path.name)
-        rgb = Image.open(path).convert("RGB")
-        det = read(data / "detection" / (sid + ".json"))
-        ocr = read(data / "ocr" / (sid + ".json"))
-        yolo = (data / "yolo" / (sid + ".txt")).read_text()
-        mask = Image.open(data / "masks" / (sid + ".png"))
+        raw = verified(data, r, f"images/{sid}.png")
+        rgb = decode(path, shape=(392, 298), raw=raw).convert("RGB")
+        (out / "crops" / path.name).write_bytes(raw)
+        det = parse(verified(data, r, f"detection/{sid}.json"))
+        ocr = parse(verified(data, r, f"ocr/{sid}.json"))
+        yolo = verified(data, r, f"yolo/{sid}.txt").decode("ascii")
+        mask = decode(
+            data / "masks" / (sid + ".png"),
+            shape=(392, 298),
+            raw=verified(data, r, f"masks/{sid}.png"),
+        )
         colored = Image.new("RGB", mask.size, "#182f40")
         colors = [
             "#5beac2",
@@ -121,21 +134,21 @@ def make(data, destination=None):
             col = "#ffc055" if b["visible"] < b["total"] else "#03ffc1"
             pen.rectangle((x, y, u - 1, v - 1), outline=col, width=2)
             rect.append(
-                f'<rect x="{x}" y="{y}" width="{u - x}" height="{v - y}" stroke="{col}"><title>{ch} · {b["visible"] / b["total"]:.1%} visible ink</title></rect>'
+                f'<rect x="{x}" y="{y}" width="{u - x}" height="{v - y}" stroke="{col}"><title>{escape(ch)} · {b["visible"] / b["total"]:.1%} visible ink</title></rect>'
             )
         parent = i // 2 + 1
         images[parent, tag] = (rgb, colored, overlay, r, ocr, det)
         info = escape(json.dumps([ocr, det, r], indent=2))
         attrs = (
-            f'data-vehicle="{settings["vehicle"]}" data-length="{len(ocr["transcript"])}" '
+            f'data-vehicle="{escape(str(settings["vehicle"]))}" data-length="{len(ocr["transcript"])}" '
             if domain
             else ""
         )
-        cards.append(f"""<article {attrs}data-font="{settings["typeface"]}" data-effect="{settings["condition"]}" data-layout="{r["layout"]}" data-kind="{tag}" data-tier="{level}" data-parent="{parent}">
-        <header><b>P{parent:02} · {TITLES[tag]}</b><small>{level.upper()}</small></header>
-        <svg role="img" aria-label="Synthetic {tag} sample" viewBox="0 0 392 298">
+        cards.append(f"""<article {attrs}data-font="{escape(str(settings["typeface"]))}" data-effect="{escape(str(settings["condition"]))}" data-layout="{escape(str(r["layout"]))}" data-kind="{escape(str(tag))}" data-tier="{escape(str(level))}" data-parent="{parent}">
+        <header><b>P{parent:02} · {TITLES[tag]}</b><small>{escape(str(level.upper()))}</small></header>
+        <svg role="img" aria-label="Synthetic {escape(str(tag))} sample" viewBox="0 0 392 298">
         <image href="docs/images/crops/{sid}.png" width="392" height="298"/>{"".join(rect)}</svg>
-        <header><code>{ocr["transcript"]}</code><span>{settings["typeface"]} · {settings["width"]} px · JPEG {settings["jpeg"]}</span></header>
+        <header><code>{escape(ocr["transcript"])}</code><span>{escape(str(settings["typeface"]))} · {escape(str(settings["width"]))} px · JPEG {escape(str(settings["jpeg"]))}</span></header>
         <details><summary>OCR, YOLO and geometry</summary><pre>{escape(yolo)}\n{info}</pre></details></article>""")
     lights = ["day", "night"]
 
@@ -321,6 +334,9 @@ def make(data, destination=None):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("data", type=Path)
-    cli.add_argument("--out", type=Path)
+    cli.add_argument("--out", type=Path, required=True)
     args = cli.parse_args()
-    make(args.data, args.out)
+    try:
+        make(args.data, args.out)
+    except (ValueError, OSError, TypeError, KeyError, AttributeError) as exc:
+        cli.exit(1, f"Invalid gallery: {exc}\n")

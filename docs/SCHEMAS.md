@@ -50,3 +50,7 @@ The domain contracts also apply to control-v1 and calibrated-v1. The settings.fo
 ## native-v1 recipe
 
 A single vn-lpr-v1 manifest owns the run. For every ID there are images/ID.png, masks/ID.png, detection/ID.json, ocr/ID.json, yolo/ID.txt and metadata/ID.json. Metadata mirrors the manifest record including partition and group, without a recursive self hash. Replay checks all bytes. The lineage object names the scene, viewpoint and composition, container sheet and SHA-256, zero-based row-major tile, and asset_sha256 of the unmodified 512 by 384 RGB tile bytes. The sheet is packaging, the tile is the independent source asset. The parent identifies a fictional content and pose pair. Near pairs are review candidates based on 32 by 22 grayscale MAE at most five excluding the footer. Exact PNG duplicates abort the run. The same group connects matching parents, transcripts, scenes, tile hashes and candidate pairs transitively.
+
+## Runtime provenance
+
+New manifests include runtime.generator, recipe_revision (safety-v1), Python version, operating system, machine, dependency versions and packaged font and scene hashes. The recipe still identifies the rendering family. A platform or Python patch change can fail replay even where image pixels match. Older manifests without runtime can replay only if regenerated legacy content still matches byte for byte. Use an explicitly selected full check to inspect annotations without a reproducibility claim.

@@ -1,6 +1,6 @@
 # Command guide
 
-Use a fresh Python 3.11 or 3.12 environment. Install from the checkout with `python -m pip install .`. Replace `vn-lpr` with `python -m vn_lpr` if preferred. Run `python -m unittest discover -s tests -v` to exercise the local test suite.
+Use a fresh Python 3.11 or 3.12 environment. Follow the hash-checked checkout installation in the [README](../README.md). Replace `vn-lpr` with `python -m vn_lpr` if preferred. Run `python -m unittest discover -s tests -v` to exercise the local test suite.
 
 ## Native dataset
 
@@ -12,7 +12,7 @@ vn-lpr preview runs/data runs/view --format both --seed 87013 --limit 16
 
 Count is a positive number of images. It implies primary vehicle rendering and also accepts explicit --primary. Use a fresh path, one family, no weight file and no other mode. Each parent yields day then night. An odd last image is day. The complete dataset shares one manifest and partition assignment. With fewer than three connected components all records are train only. The pairwise check grows quadratically. No claim of unbounded scale.
 
-Preview is optional and requires a fresh directory outside a native dataset. Options are html, sheet or both (default). It validates first, samples without replacement by vehicle, light and difficulty, and writes selection.json with IDs. The default limit is 16 and the default sampling seed is 42. The preview command never creates training data.
+Preview is optional and requires a fresh directory outside a native dataset. Options are html, sheet or both (default). It checks the quick inventory first, samples without replacement by vehicle, light and difficulty, and writes selection.json with IDs. The default limit is 16 and the default sampling seed is 42. The preview command never creates training data.
 
 ## Fixed primary study
 
@@ -31,12 +31,12 @@ vn-lpr generate runs/basic
 vn-lpr generate runs/larger --seed 712 --families 2
 vn-lpr generate runs/gallery --gallery
 vn-lpr validate runs/gallery
-python review.py runs/gallery
+python review.py runs/gallery --out runs/gallery-review
 ```
 
 The classic recipe creates 24 crops per family. Choose 1–8 families and a seed from 0 to 2⁶³−1. The separate gallery recipe uses exactly one family of 24 parents, balanced across both row layouts. Each parent has paired day and night views. Additional families cannot be combined with gallery mode. Failed builds stop before publishing the staged dataset.
 
-The optional preview script takes the validated default-seed gallery (42173), refreshes the 48 files in docs/images/crops, renders the documentation images and replaces preview.html. It never reads external datasets. To inspect the committed gallery, open preview.html directly in a local checkout without regenerating anything.
+The optional review script requires a fresh directory outside the default gallery. It leaves the checkout examples untouched.
 
 | Tier | Profiles | Controlled changes |
 |---|---|---|
@@ -78,3 +78,16 @@ A test that compares ALPHA with ALPHA and BETA with BET has one exact match out 
 `vn-lpr benchmark` builds the 24-crop default three times in fresh temporary directories and requires identical validation summaries. Each trial includes generation, writes, replay and annotation checks. Imports and cleanup are outside the timer.
 
 The local development run measured **3.937, 3.772 and 3.691 seconds** on an Intel Core i7-13620H running Windows 11. Median throughput was **6.36 validated samples/s**. One process, OpenCV limited to one thread, OpenCL off. CPython 3.11.9, NumPy 2.2.6, Pillow 11.3.0 and the existing OpenCV 4.10.0 contrib build were used. The package declares the headless build. No hardware isolation or dedicated warm-up was used. Background load and filesystem caching vary. This is a local observation for the default recipe and does not establish a speedup over another version or device.
+
+## Safety and validation in 0.2.1a0
+
+    vn-lpr generate runs/data --count 16 --workers 1 --preflight
+    vn-lpr generate runs/data --count 16
+    vn-lpr validate runs/data --mode quick
+    vn-lpr validate runs/data --mode full
+    vn-lpr validate runs/data --mode replay
+
+Preflight writes nothing. Generation and synthetic scoring still require replay.
+Quick checks manifest structure, annotation headers, inventory and checksums. It does not establish image or YOLO semantics.
+Full also decodes images, verifies masks, annotations, duplicates and split groups. Replay additionally regenerates and compares bytes. Omitting the mode selects replay. Use matching dependencies and platform for strict equality. A failed replay never switches modes.
+Preview checks the inventory and selected images, with at most 64 cards. See the [security model](SECURITY_MODEL.md) for input limits.

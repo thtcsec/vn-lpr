@@ -1,14 +1,27 @@
 """Single-worker dataset builder. Writes to a fresh directory only."""
 
 from collections import Counter
-from .calibration import settings
 from .groups import assign, thumbnail
+from .calibration import settings
 from .formats import design, validate_format
 from .context import profile, ASSET_SHA
 from .profiles import vary, parents, DEFAULT, domain_parents, capture
 from io import BytesIO
-from pathlib import Path
-from tempfile import TemporaryDirectory
+from . import __version__
+from .safety import (
+    MAX_MANIFEST,
+    read,
+    parse,
+    check_path,
+    decode,
+    bounded,
+    estimate,
+    staged,
+)
+import os
+import platform
+import re
+from importlib.metadata import version
 import json
 
 from .camera import (
@@ -48,6 +61,8 @@ def payloads(
     pilot=None,
     count=None,
 ):
+    if count is not None:
+        bounded(count)
     if type(seed) is not int or not 0 <= seed < 2**63:
         raise ValueError("seed must be a nonnegative 63-bit integer")
     if type(families) is not int or not 1 <= families <= 8:
@@ -116,6 +131,7 @@ def payloads(
         classes=list(classes),
         records=[],
     )
+    manifest["runtime"] = runtime()
     for i, (prefix, layout, angle) in enumerate(cfg["parents"] * families):
         family = i // len(cfg["parents"])
         rng = np.random.default_rng(cfg["seed"] + i)
@@ -246,45 +262,207 @@ def payloads(
     yield "manifest.json", encode(manifest)
 
 
-def validate(folder):
-    paths, images, seen = set(), set(), []
-    if any(
-        (folder / name).is_symlink()
-        for name in (
-            "manifest.json",
-            "images",
-            "detection",
-            "ocr",
-            "masks",
-            "yolo",
-            "metadata",
-        )
+def runtime():
+    return dict(
+        generator=__version__,
+        recipe_revision="safety-v1",
+        python=platform.python_version(),
+        system=platform.system(),
+        machine=platform.machine(),
+        dependencies={
+            k: version(k) for k in ("numpy", "Pillow", "opencv-python-headless")
+        },
+        assets={
+            p.name: digest(p.read_bytes())
+            for p in sorted((ROOT / "assets").iterdir())
+            if p.suffix in (".ttf", ".png")
+        },
+    )
+
+
+def sample_count(families, gallery, pilot, count):
+    if type(families) is not int or not 1 <= families <= 8:
+        raise ValueError("families must be in [1,8]")
+    return bounded(
+        count
+        if count is not None
+        else 16
+        if pilot
+        else 48
+        if gallery
+        else 24 * families
+    )
+
+
+def verified(folder, rec, rel):
+    raw = read(folder / rel, 512 * 1024 if rel.endswith(".png") else 16384)
+    if digest(raw) != rec["sha256"][rel]:
+        raise ValueError("input changed during use")
+    return raw
+
+
+def unchanged(folder, checksum):
+    if inventory(folder)[2] != checksum:
+        raise ValueError("dataset changed during use")
+
+
+def inventory(folder):
+    raw = read(folder / "manifest.json", MAX_MANIFEST)
+    m = parse(raw)
+    if (
+        not isinstance(m, dict)
+        or m.get("synthetic") is not True
+        or m.get("schema") != "vn-lpr-v1"
     ):
-        raise ValueError("linked dataset path")
-    recipe = json.loads((folder / "manifest.json").read_bytes())["recipe"]
-    for name, expected in payloads(
-        recipe["seed"],
-        recipe["families"],
-        recipe["recipe"] == "gallery-v3",
-        recipe.get("weights"),
-        recipe["recipe"] == "domain-v1",
-        recipe["recipe"] == "calibrated-v1",
-        recipe["recipe"] == "control-v1",
-        recipe.get("arm"),
-        recipe.get("count"),
+        raise ValueError("invalid synthetic manifest")
+    cfg = m["recipe"]
+    kind = cfg["recipe"]
+    if kind not in (
+        "native-v1",
+        "pilot-v1",
+        "gallery-v3",
+        "domain-v1",
+        "calibrated-v1",
+        "control-v1",
+        "crop-study-v2",
     ):
-        if (
-            name in paths
-            or (folder / name).is_symlink()
-            or (folder / name).read_bytes() != expected
+        raise ValueError("unsupported recipe")
+    native = kind == "native-v1"
+    count = cfg.get("count")
+    if (
+        native != (count is not None)
+        or type(cfg["seed"]) is not int
+        or not 0 <= cfg["seed"] < 2**63
+    ):
+        raise ValueError("invalid recipe count or seed")
+    expected = sample_count(
+        cfg["families"], kind != "crop-study-v2", kind == "pilot-v1", count
+    )
+    records = m["records"]
+    if (
+        not isinstance(records, list)
+        or len(records) != expected
+        or not isinstance(m["near_pairs"], list)
+    ):
+        raise ValueError("invalid record count")
+    if m["classes"] != list(
+        CLASSES + ("" if kind == "crop-study-v2" else "ABCDEFGHLMNPSTUV")
+    ):
+        raise ValueError("invalid class map")
+    dirs = {"images", "detection", "masks", "ocr", "yolo"}
+    if native:
+        dirs.add("metadata")
+    for entry in os.scandir(folder):
+        path = folder / entry.name
+        if path.name != "manifest.json" and (
+            path.name not in dirs or not check_path(path).is_dir()
         ):
-            raise ValueError(f"replay failed: {name}")
-        paths.add(name)
-    if paths != {
-        p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()
-    }:
-        raise ValueError("unexpected file")
-    manifest = json.loads((folder / "manifest.json").read_bytes())
+            raise ValueError("unexpected dataset entry")
+    paths = {"manifest.json"}
+    for rec in records:
+        sid = rec["id"]
+        if (
+            not re.fullmatch(
+                r"syn-[0-9a-f]{12}-(day|night|motion|wet|shadow|edge)", sid
+            )
+            or sid != "syn-" + rec["parent"] + "-" + rec["profile"]
+            or rec["layout"] not in ("single", "double")
+            or rec["partition"] not in ("train", "validation", "test")
+            or not re.fullmatch("[0-9a-f]{12}", rec["group"])
+            or not isinstance(rec["settings"], dict)
+            or type(rec["seed"]) is not int
+        ):
+            raise ValueError("invalid record")
+        files = {
+            f"{d}/{sid}."
+            + ("png" if d in ("masks", "images") else "txt" if d == "yolo" else "json")
+            for d in dirs
+            if d != "metadata"
+        }
+        if (
+            not isinstance(rec["sha256"], dict)
+            or set(rec["sha256"]) != files
+            or paths & files
+        ):
+            raise ValueError("duplicate ID or invalid file inventory")
+        for f in files:
+            data = read(folder / f, 512 * 1024 if f.endswith(".png") else 16384)
+            if digest(data) != rec["sha256"][f]:
+                raise ValueError(f"checksum mismatch before replay: {f}")
+            if f.endswith(".json"):
+                item = parse(data)
+                if item["id"] != sid or item["schema"] != (
+                    "fiction-ocr-v2" if f.startswith("ocr/") else "visible-ink-v2"
+                ):
+                    raise ValueError("invalid annotation header")
+                if f.startswith("ocr/"):
+                    if any(
+                        not isinstance(item[k], str) or not 1 <= len(item[k]) <= 32
+                        for k in ("transcript", "display")
+                    ):
+                        raise ValueError("invalid OCR schema")
+                elif (
+                    not isinstance(item["boxes"], list)
+                    or len(item["boxes"]) > 32
+                    or not all(
+                        isinstance(b, dict)
+                        and isinstance(b.get("xyxy"), list)
+                        and len(b["xyxy"]) == 4
+                        for b in item["boxes"]
+                    )
+                ):
+                    raise ValueError("invalid detection schema")
+        paths.update(files)
+        if native:
+            name = f"metadata/{sid}.json"
+            if read(folder / name, 32768) != encode(rec):
+                raise ValueError("metadata mismatch before replay")
+            paths.add(name)
+    for d in dirs:
+        for child in os.scandir(folder / d):
+            if f"{d}/{child.name}" not in paths:
+                raise ValueError("unexpected file")
+    if read(folder / "manifest.json", MAX_MANIFEST) != raw:
+        raise ValueError("manifest changed during inventory")
+    return m, paths, digest(raw)
+
+
+def validate(folder, mode="replay"):
+    if mode not in ("quick", "full", "replay"):
+        raise ValueError("invalid validation mode")
+    manifest, paths, manifest_hash = inventory(folder)
+    recipe = manifest["recipe"]
+    if mode == "quick":
+        return dict(
+            validation=mode,
+            images=len(manifest["records"]),
+            files=len(paths),
+            manifest_sha256=manifest_hash,
+        )
+    if mode == "replay":
+        replayed = set()
+        for name, expected in payloads(
+            recipe["seed"],
+            recipe["families"],
+            recipe["recipe"] == "gallery-v3",
+            recipe.get("weights"),
+            recipe["recipe"] == "domain-v1",
+            recipe["recipe"] == "calibrated-v1",
+            recipe["recipe"] == "control-v1",
+            recipe.get("arm"),
+            recipe.get("count"),
+        ):
+            if name == "manifest.json" and "runtime" not in manifest:
+                original = parse(expected)
+                del original["runtime"]
+                expected = encode(original)
+            if name not in paths or read(folder / name, MAX_MANIFEST) != expected:
+                raise ValueError(f"replay failed: {name}")
+            replayed.add(name)
+        if replayed != paths:
+            raise ValueError("incomplete replay")
+    seen, images = [], set()
+    tokens = []
     positions = {}
     cells = Counter()
     lengths = Counter()
@@ -323,18 +501,29 @@ def validate(folder):
         if groups.setdefault(rec["group"], rec["partition"]) != rec["partition"]:
             raise ValueError("group leak")
         im = folder / "images" / (sid + ".png")
-        with Image.open(im) as photo:
-            photo.load()
-            thumb = np.asarray(
-                photo.crop((0, 0, W, H)).convert("L").resize((32, 22)), dtype="f"
-            )
-            near += sum(np.abs(thumb - other).mean() <= 5 for other in seen)
-            seen.append(thumb)
-            size = photo.size
-        images.add(digest(im.read_bytes()))
-        mask = np.asarray(Image.open(folder / "masks" / (sid + ".png")))
-        det = json.loads((folder / "detection" / (sid + ".json")).read_bytes())
-        text = json.loads((folder / "ocr" / (sid + ".json")).read_bytes())
+
+        def verified(f, rec=rec):
+            data = read(folder / f, 512 * 1024 if f.endswith(".png") else 16384)
+            if digest(data) != rec["sha256"][f]:
+                raise ValueError("input changed during validation")
+            return data
+
+        size = (W, H + 26)
+        raw = verified(f"images/{sid}.png")
+        photo = decode(im, shape=size, raw=raw)
+        seen.append(thumbnail(photo))
+        images.add(digest(raw))
+        mask_im = decode(
+            folder / "masks" / (sid + ".png"),
+            shape=size,
+            raw=verified(f"masks/{sid}.png"),
+        )
+        if mask_im.mode != "L" or photo.mode != "RGB":
+            raise ValueError("invalid color mode")
+        mask = np.asarray(mask_im)
+        det = parse(verified(f"detection/{sid}.json"))
+        text = parse(verified(f"ocr/{sid}.json"))
+        tokens.append(text["transcript"])
         if recipe["recipe"] in ("pilot-v1", "native-v1"):
             spec = rec["settings"]["format"]
             validate_format(spec, text["display"], text["transcript"])
@@ -344,7 +533,7 @@ def validate(folder):
                 or spec["research_id"] != "fiction-" + rec["parent"]
             ):
                 raise ValueError("format metadata mismatch")
-        labels = (folder / "yolo" / (sid + ".txt")).read_text().splitlines()
+        labels = verified(f"yolo/{sid}.txt").decode("ascii").splitlines()
         if (
             mask.shape != size[::-1]
             or det["size"] != list(size)
@@ -371,7 +560,25 @@ def validate(folder):
         ):
             lengths[str(len(text["transcript"]))] += 1
             vehicles[rec["settings"]["vehicle"]] += 1
-        for box, ch, line in zip(det["boxes"], text["transcript"], labels, strict=True):
+        for ordinal, (box, ch, line) in enumerate(
+            zip(det["boxes"], text["transcript"], labels, strict=True), 1
+        ):
+            if (
+                box["ordinal"] != ordinal
+                or any(
+                    type(v) is not int
+                    for v in [
+                        box["total"],
+                        box["visible"],
+                        box["ordinal"],
+                        box["row"],
+                        box["class_id"],
+                        *box["xyxy"],
+                    ]
+                )
+                or not 0 < box["visible"] <= box["total"] <= 400000
+            ):
+                raise ValueError("invalid ordinal or visibility")
             cid, *norm = line.split()
             cx, cy, bw, bh = map(float, norm)
             y, x = np.where(mask == box["ordinal"])
@@ -383,7 +590,8 @@ def validate(folder):
                 (cy + bh / 2) * size[1],
             ]
             if (
-                box["row"]
+                not np.isfinite([cx, cy, bw, bh]).all()
+                or box["row"]
                 != int(
                     rec["layout"] == "double"
                     and box["ordinal"] > rec["settings"].get("series_end", 4)
@@ -402,11 +610,22 @@ def validate(folder):
             fractions.append(len(x) / box["total"])
     if len(images) != len(manifest["records"]):
         raise ValueError("duplicate image")
-    extra = {}
+    records = manifest["records"]
+    copies = [dict(r) for r in records]
+    links = assign(copies, tokens, seen)
+    near = len(links)
+    if (
+        links != manifest["near_pairs"]
+        or copies != records
+        or digest(read(folder / "manifest.json", MAX_MANIFEST)) != manifest_hash
+    ):
+        raise ValueError("invalid grouping or changed manifest")
+    unchanged(folder, manifest_hash)
+    extra = {"validation": mode}
     if recipe["recipe"] == "native-v1":
         from .sampling import integrity
 
-        extra = integrity(manifest, near)
+        extra.update(integrity(manifest, near))
     return dict(
         **extra,
         **(dict(vehicles=vehicles, lengths=lengths) if vehicles else {}),
@@ -429,7 +648,7 @@ def validate(folder):
         minimum_visible=min(fractions),
         exact_duplicates=0,
         near_pairs_mae5=int(near),
-        manifest_sha256=digest((folder / "manifest.json").read_bytes()),
+        manifest_sha256=manifest_hash,
     )
 
 
@@ -445,17 +664,14 @@ def build(
     pilot=None,
     count=None,
 ):
-    if folder.exists() or folder.is_symlink():
-        raise FileExistsError(folder)
-    folder.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=folder.parent) as temp:
-        stage = Path(temp) / "study"
+    n = sample_count(families, gallery or domain or calibrated or control, pilot, count)
+    with staged(folder, estimate(n)) as stage:
         for name, data in payloads(
             seed, families, gallery, weights, domain, calibrated, control, pilot, count
         ):
             path = stage / name
             path.parent.mkdir(exist_ok=True, parents=True)
-            path.write_bytes(data)
+            with path.open("xb") as fh:
+                fh.write(data)
         result = validate(stage)
-        stage.rename(folder)
     return result

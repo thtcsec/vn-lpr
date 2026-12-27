@@ -7,6 +7,7 @@ from io import StringIO
 import json
 
 from .evaluate import crop_key
+from .safety import read, check_path, staged, estimate, MAX_ROWS, MAX_MANIFEST
 
 REQUIRED = {"id", "image", "text", "partition"}
 OPTIONAL = {"group", "layout", "condition", "difficulty"}
@@ -18,12 +19,13 @@ def convert(table, output, *, source, version, license, authorized=False):
         isinstance(s, str) and s.strip() for s in (source, version, license)
     ):
         raise ValueError("authorization and provenance required")
-    root = table.resolve().parent
+    root = check_path(table).parent.resolve()
+    check_path(output)
     if output.parent.resolve() != root or output.suffix.lower() != ".json":
         raise ValueError("write a JSON manifest beside the CSV")
     if output.exists() or output.is_symlink():
         raise FileExistsError("output exists")
-    raw = table.read_bytes()
+    raw = read(table)
     reader = csv.DictReader(StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     fields = reader.fieldnames or []
     if not REQUIRED <= set(fields) <= REQUIRED | OPTIONAL or len(fields) != len(
@@ -36,14 +38,18 @@ def convert(table, output, *, source, version, license, authorized=False):
     records = []
     widths, heights = [], []
     unknown = 0
-    for row in reader:
+    for number, row in enumerate(reader, 1):
+        if number > MAX_ROWS:
+            raise ValueError("too many CSV rows")
+        if any(isinstance(v, str) and len(v) > 1024 for v in row.values()):
+            raise ValueError("CSV field too large")
         if None in row or None in row.values():
             problems["ragged_row"] += 1
             continue
         for field in OPTIONAL:
             row[field] = row.get(field, "").strip() or None
         sid, part, group = row["id"], row["partition"], row["group"]
-        if not sid.strip() or sid in ids:
+        if len(sid) > 128 or not sid.strip() or sid in ids:
             problems["missing_or_duplicate_id"] += 1
         ids.add(sid)
         if part not in ("train", "validation", "test"):
@@ -114,7 +120,11 @@ def convert(table, output, *, source, version, license, authorized=False):
             input_sha256=sha256(raw).hexdigest(),
             adapter="vnlp-csv-v1",
         )
-        with output.open("x", encoding="utf-8", newline="\n") as out:
-            json.dump(manifest, out, ensure_ascii=False, indent=2)
+        data = json.dumps(manifest, ensure_ascii=False, indent=2).encode()
+        if len(data) > MAX_MANIFEST:
+            raise ValueError("output too large")
+        with staged(output, estimate(1), file=True) as stage:
+            with stage.open("xb") as out:
+                out.write(data)
         report["converted"] = True
     return report
