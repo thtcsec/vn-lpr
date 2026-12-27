@@ -87,19 +87,20 @@ def read(path, limit=MAX_TEXT):
         | getattr(os, "O_NONBLOCK", 0)
     )
     with os.fdopen(os.open(path, flags), "rb") as f:
-        if not os.path.samestat(before, os.fstat(f.fileno())):
+        # Windows Python 3.12 can expose different ctime semantics through
+        # lstat and fstat. Compare each clock against the same API.
+        def stamp(info):
+            return info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+        opened = os.fstat(f.fileno())
+        if not os.path.samestat(before, opened) or stamp(before)[:2] != stamp(opened)[:2]:
             raise ValueError("file changed while opening")
         raw = f.read(before.st_size + 1)
         after = os.fstat(f.fileno())
-        if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (
-            after.st_size,
-            after.st_mtime_ns,
-            after.st_ctime_ns,
-        ):
+        final = check_path(path).lstat()
+        if stamp(opened) != stamp(after) or stamp(before) != stamp(final):
             raise ValueError("input changed during read")
-        if len(raw) != before.st_size or not os.path.samestat(
-            before, check_path(path).lstat()
-        ):
+        if len(raw) != before.st_size or not os.path.samestat(before, final):
             raise ValueError("input changed while reading")
         return raw
 
