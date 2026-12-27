@@ -20,6 +20,24 @@ class Safety(TestCase):
         self.root = Path(temp.name)
         self.data = self.root / "data"
 
+    def test_handle_and_path_clocks(self):
+        path = self.root / "clock.txt"
+        path.write_bytes(b"test")
+        original = safe.os.fstat
+
+        def snapshot(fd, offset):
+            info = original(fd)
+            return mock.Mock(st_size=info.st_size, st_mtime_ns=info.st_mtime_ns,
+                             st_ctime_ns=info.st_ctime_ns + offset,
+                             st_dev=info.st_dev, st_ino=info.st_ino)
+
+        with mock.patch.object(safe.os, "fstat", side_effect=lambda fd: snapshot(fd, 10)):
+            self.assertEqual(safe.read(path), b"test")
+        offsets = iter([10, 11])
+        with mock.patch.object(safe.os, "fstat", side_effect=lambda fd: snapshot(fd, next(offsets))):
+            with self.assertRaisesRegex(ValueError, "changed"):
+                safe.read(path)
+
     def test_capacity_and_interruption(self):
         with mock.patch("vn_lpr.study.scene") as render:
             for n in (257, 2**63, True):
