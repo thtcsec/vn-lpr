@@ -4,3 +4,4 @@
 vn_lpr/assets/*OFL.txt -text
 # Preserve upstream license bytes including CRLF and trailing spaces.
 vn_lpr/assets/*-OFL.txt -whitespace
+preview.html linguist-generated=true

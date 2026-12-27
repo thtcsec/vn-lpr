@@ -38,6 +38,10 @@ def preview(folder, output, seed, limit, mode):
     if output.exists():
         raise FileExistsError(output)
     validate(folder)
+    return _render(folder, output, seed, limit, mode)
+
+
+def _render(folder, output, seed, limit, mode):
     data = json.loads((folder / "manifest.json").read_bytes())
     if data["recipe"]["recipe"] != "native-v1":
         raise ValueError("preview requires a --count dataset")
