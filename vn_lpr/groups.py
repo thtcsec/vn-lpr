@@ -11,6 +11,7 @@ def thumbnail(photo):
 def assign(records, tokens, thumbnails):
     roots = {}
     by_text = {}
+    scenes = {}
     hashes = set()
     links = []
 
@@ -34,12 +35,20 @@ def assign(records, tokens, thumbnails):
         hashes.add(value)
         roots.setdefault(p, p)
         join(p, by_text.setdefault(token, p))
+        if "lineage" in rec:
+            for key in ("scene", "asset_sha256"):
+                ref = (key, rec["lineage"][key])
+                join(p, scenes.setdefault(ref, p))
         for j in range(i):
             if np.abs(thumb - thumbnails[j]).mean() <= 5:
                 join(p, records[j]["parent"])
                 links.append([sid, records[j]["id"]])
 
     counts = Counter(root(p) for p in roots)
+    if len(counts) < 3 and scenes:
+        for rec in records:
+            rec.update(group=root(rec["parent"]), partition="train")
+        return links
     if len(counts) < 3:
         raise ValueError("need three independent groups")
     # Weight by number of parents. Reserve at least one component per split.

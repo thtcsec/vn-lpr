@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.2.0-alpha
+
+- Added native image counts, a single global split, per-image lineage and optional stratified HTML and PNG previews.
+- Expanded the packaged library to 24 distinct synthetic vehicle contexts. Fixed primary and legacy commands remain available.
+- Added a fixed 16-view primary recipe and a matched procedural control with eight shared poses, a bundled AI-generated vehicle atlas and a versioned structural validator. Three-digit negative fixtures stay outside the primary recipe.
+- Added paired-label regression checks and an installed primary CLI smoke test.
+- Added offline matched control and calibrated recipes, local aggregate diagnostics, socket-denial checks and historical letter-digit motorcycle examples.
+- Added configurable stratified sampling, position counts, three OFL faces and a balanced 24-pair day/night design.
+- Added an opt-in 48-image gallery, paired day/night views, difficulty filters and a mask walkthrough. The default recipe remains available.
+- Added separate eight- and nine-glyph gallery layouts and procedural vehicle context. The manifest extends the original class order.
+- Derived visible and full glyph areas from the same padded projection.
+- Added local CSV conversion for independently authorized crops, provenance and group checks. Tested on invented fixtures only.
+- Extended held-out OCR scores with layout, condition and difficulty breakdowns when available.
+- Added a technical case study, CLI guide and Windows and Linux checks on Python 3.11 and 3.12.
+
 ## v0.1.0-alpha
 
 - Introduced a deterministic CPU crop generator with marked fictional single- and double-line samples under six imaging conditions.
