@@ -1,5 +1,7 @@
 # Research notes and sources
 
+See the [VNLP adapter notes](docs/VNLP.md) for the pinned public description, access restrictions and limits of the local format. The [case study](docs/CASE_STUDY.md) links implementation observations to historical revisions.
+
 ## Vietnam registration context
 
 Reviewed 27 December 2026. The following primary sources give context for interpreting research labels. This is a selective history of civil registration, not a compliance guide or a complete legal consolidation.
@@ -11,7 +13,13 @@ Reviewed 27 December 2026. The following primary sources give context for interp
 | 2025 changes | The [consolidated Ministry rules](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm) incorporate Circulars 13 and 51 of 2025. [Circular 51](https://vanban.chinhphu.vn/?docid=214486&pageid=27160) took effect on 1 July, revising registration jurisdiction and the local code schedule. Avoid treating a historical locality table as a timeless label dictionary. |
 | 2026 updates | See the [consolidated law](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/55-vbhn-vpqh.pdf) and [Circular 37/2026/TT-BCA](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-so-37-2026-tt-bca-ve-dang-ky-kiem-dinh-phuong-tien-119260429143832445.htm), effective 8 June 2026, on registration and inspection changes including electronic records. The [Ministry's published procedure listing](https://bocongan.gov.vn/media/bca-media/library-20261218163056-7329e402-d1dc-448b-af75-a8e5b2062944-q-4685.pdf#page=4) also identifies Circular 62/2026 on administrative simplification. |
 
-Only row count, punctuation and imaging difficulties inform the study. The alpha deliberately omits issue checking, real registration records, official security features, physical dimensions and fabrication templates. Its marked images use fictional strings and cannot establish regulatory conformity.
+### Gallery v3 scope
+
+The archived gallery models two ordinary white-background use cases. [Circular 79/2024, Article 37 and Appendix 04](https://congbao.cdnchinhphu.vn/CongBaoCP/VanBan/2024/11/43337/53056-1-20241341-134279-2024-tt-bca.pdf#page=29) and [QCVN 08:2024/BCA](https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/12/81-bca.pdf#page=9) inform the reading order. Long cars have a two-digit slot followed by one letter, a dash and a five-digit sequence split 3+2 by a period. Motorcycles use two digits, a dash and two letters above the same numeric grouping. The sampler draws from the ordinary 20-letter set and excludes an all-zero sequence.
+
+The 17 fictional slot pairs in [profiles.py](vn_lpr/profiles.py) are deliberately outside the [domestic locality table in Circular 51/2025, Appendix 02](https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45356/57302-1-2025887-88851-2025-tt-bca.pdf#page=4). The restricted pool only covers five first digits. Do not use this small recipe to estimate real prefix frequencies or train a locality classifier. Recheck the table before expanding the vocabulary. The [2023 transition provisions](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-24-2023-tt-bca-quy-dinh-ve-cap-thu-hoi-dang-ky-bien-so-xe-co-gioi-119230712221629971.htm) discuss older three- and four-digit registrations. [Motorcycle series also changed in 2023](https://xaydungchinhsach.chinhphu.vn/tu-15-8-seri-bien-so-xe-may-cap-cho-xe-ca-nhan-co-2-chu-cai-11923082122483385.htm). Label the era separately when auditing mixed collections. Older sequences, special series, other colors and short car plates are outside this recipe.
+
+The alpha deliberately omits issue checking, real registration records, official security features, physical dimensions and fabrication templates. Its marked images use fictional strings and cannot establish regulatory conformity.
 
 ## Real dataset options
 
@@ -30,3 +38,5 @@ No access request, download or approval is implied. A dataset license and the la
 - [OpenCV geometric transforms](https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html) and the [Ultralytics detection format](https://docs.ultralytics.com/datasets/detect/) inform projected ordinal masks and normalized boxes. Replay checks class order, visible support, integer edges and agreement with the YOLO rows. Verify clipping and masks visually as well.
 - [OCR-D evaluation](https://ocr-d.de/en/spec/ocrd_eval.html) describes edit distance and OCR quality measures. The CLI uses exact string match and pooled character error rate over Unicode code points. It performs no implicit normalization. A detector's average precision cannot substitute for full-string recognition performance.
 - [Implementation lineage and resource rights](ATTRIBUTION.md) lists the historical repositories. No result from those projects is presented as an alpha benchmark.
+
+For the current local pilot including short cars and separate historical series, see [versioned format scope](docs/PILOT.md).

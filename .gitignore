@@ -11,3 +11,4 @@ runs/
 private/
 *.local.json
 *.local.jsonl
+*.local.csv

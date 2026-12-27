@@ -1,134 +1,326 @@
-"""Render only the 24 local fictional samples. No network or camera inputs."""
+"""Render the published gallery from a verified synthetic gallery run."""
 
+import argparse
 from pathlib import Path
-from html import escape
 import json
+from html import escape
+from shutil import copyfile
+
 from vn_lpr.camera import Image, ImageDraw, font
+from vn_lpr.study import validate
+from vn_lpr.camera import scene
+from vn_lpr.profiles import FONTS, DEFAULT
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "samples"
+
+NAVY = "#102436"
+MINT = "#61eed2"
+PAPER = "#eff4f4"
+PALETTE = {
+    "easy": "#81ebcf",
+    "moderate": "#a5d4ff",
+    "hard": "#ffd493",
+    "extreme": "#ff9a87",
+}
+TITLES = {
+    "day": "Daylight",
+    "night": "Night bloom",
+    "motion": "Motion blur",
+    "wet": "Rain + glare",
+    "shadow": "Cast shadow",
+    "edge": "Edge obstruction",
+}
 
 
-def load(file):
-    return json.loads(file.read_bytes())
+def read(path):
+    return json.loads(path.read_bytes())
 
 
-def make():
-    m = load(DATA / "manifest.json")
-    recipe = m["recipe"]
-    size = (1430, 1990)
-    sheet = Image.new("RGB", size, "#ebefeb")
-    draw = ImageDraw.Draw(sheet)
-    draw.rectangle((0, 0, size[0], 102), fill="#112d34")
-    draw.text(
-        (36, 14),
-        "VN-LPR    /    SYNTHETIC CROP STUDY     +     02",
-        font=font(21),
-        fill="#77e1c9",
+def panel(title, subtitle, cols, rows, width=326):
+    cell = width + 18
+    height = round(width * 298 / 392)
+    dst = Image.new("RGB", (cols * cell + 46, 150 + rows * (height + 62)), NAVY)
+    d = ImageDraw.Draw(dst)
+    d.text(
+        (32, 17),
+        "VN-LPR    /    0.2   +   SYNTHETIC RESEARCH",
+        font=font(20),
+        fill=MINT,
     )
-    draw.text((36, 41), "Camera conditions", font=font(42), fill="white")
-    draw.text(
-        (1055, 48), "24 SAMPLES    /    CPU PROTOTYPE", font=font(24), fill="#caf2ea"
+    d.text((32, 43), title, font=font(45), fill=PAPER)
+    d.text((33, 99), subtitle, font=font(21), fill="#b9cbd9")
+
+    def put(i, image, label, tag="", color=MINT):
+        x = 32 + i % cols * cell
+        y = 144 + i // cols * (height + 62)
+        dst.paste(image.resize((width, height), Image.Resampling.LANCZOS), (x, y))
+        d.text((x, y + height + 6), label, font=font(20), fill=PAPER)
+        d.text((x + width, y + height + 6), tag, font=font(18), fill=color, anchor="ra")
+
+    return dst, put
+
+
+def make(data, destination=None):
+    validate(data)
+    manifest = read(data / "manifest.json")
+    domain = manifest["recipe"]["recipe"] in (
+        "domain-v1",
+        "calibrated-v1",
+        "control-v1",
+        "pilot-v1",
     )
-    for j in range(4):
-        draw.text(
-            (36 + 344 * j, 114),
-            f"Parent {j + 1:02}    /    " + recipe["parents"][j][1] + " line",
-            font=font(22),
-            fill="#21545a",
-        )
-    annotated = sheet.copy()
+    if domain and not destination:
+        raise ValueError("domain review requires --out with a new directory")
+    if (
+        manifest["recipe"]["recipe"]
+        not in ("gallery-v3", "domain-v1", "calibrated-v1", "control-v1", "pilot-v1")
+        or manifest["recipe"]["seed"] != 42173
+        or manifest["recipe"].get("weights", DEFAULT) != DEFAULT
+    ):
+        raise ValueError("use the default --gallery recipe")
+    if destination:
+        destination.mkdir(parents=True, exist_ok=False)
+    output = destination or ROOT
+    out = output / "docs/images"
+    (out / "crops").mkdir(parents=True, exist_ok=True)
+    images = {}
     cards = []
-    for i, p in enumerate(recipe["profiles"]):
-        y = 158 + i * 302
-        for canvas in [sheet, annotated]:
-            d = ImageDraw.Draw(canvas)
-            d.text(
-                (36, y), f"{i + 1:02}    {p['title']}", font=font(26), fill="#122f36"
+    for i, r in enumerate(manifest["records"]):
+        sid = r["id"]
+        settings = r["settings"]
+        tag = r["profile"]
+        level = settings["difficulty"]
+        path = data / "images" / (sid + ".png")
+        copyfile(path, out / "crops" / path.name)
+        rgb = Image.open(path).convert("RGB")
+        det = read(data / "detection" / (sid + ".json"))
+        ocr = read(data / "ocr" / (sid + ".json"))
+        yolo = (data / "yolo" / (sid + ".txt")).read_text()
+        mask = Image.open(data / "masks" / (sid + ".png"))
+        colored = Image.new("RGB", mask.size, "#182f40")
+        colors = [
+            "#5beac2",
+            "#ff9991",
+            "#9cbefb",
+            "#efd06f",
+            "#e1a2f3",
+            "#76d9fb",
+            "#feae6b",
+            "#78e8a1",
+            "#f799c1",
+        ]
+        overlay = rgb.copy()
+        pen = ImageDraw.Draw(overlay)
+        rect = []
+        for b, ch in zip(det["boxes"], ocr["transcript"], strict=True):
+            colored.paste(
+                colors[b["ordinal"] - 1],
+                mask=mask.point(lambda v: 255 if v == b["ordinal"] else 0),
             )
-            d.text(
-                (1115, y + 4),
-                f"Sensor proxy {p['width']} px    /    JPEG {p['jpeg']}",
-                font=font(19),
-                fill="#436364",
+            x, y, u, v = b["xyxy"]
+            col = "#ffc055" if b["visible"] < b["total"] else "#03ffc1"
+            pen.rectangle((x, y, u - 1, v - 1), outline=col, width=2)
+            rect.append(
+                f'<rect x="{x}" y="{y}" width="{u - x}" height="{v - y}" stroke="{col}"><title>{ch} · {b["visible"] / b["total"]:.1%} visible ink</title></rect>'
             )
-        for j, r in enumerate([r for r in m["records"] if r["profile"] == p["key"]]):
-            sid = r["id"]
-            rgb = Image.open(DATA / "images" / (sid + ".png")).convert("RGB")
-            det = load(DATA / "detection" / (sid + ".json"))
-            ocr = load(DATA / "ocr" / (sid + ".json"))
-            rect = []
-            overlay = rgb.copy()
-            pen = ImageDraw.Draw(overlay)
-            for b, ch in zip(det["boxes"], ocr["transcript"], strict=True):
-                left, t, rr, bb = b["xyxy"]
-                col = "#ffac25" if b["visible"] < b["total"] else "#00faaf"
-                pen.rectangle((left, t, rr - 1, bb - 1), outline=col, width=2)
-                rect.append(
-                    f'<rect x="{left}" y="{t}" width="{rr - left}" height="{bb - t}" stroke="{col}">'
-                    f"<title>{ch} · {b['visible'] / b['total']:.0%} geometric visibility</title></rect>"
+        parent = i // 2 + 1
+        images[parent, tag] = (rgb, colored, overlay, r, ocr, det)
+        info = escape(json.dumps([ocr, det, r], indent=2))
+        attrs = (
+            f'data-vehicle="{settings["vehicle"]}" data-length="{len(ocr["transcript"])}" '
+            if domain
+            else ""
+        )
+        cards.append(f"""<article {attrs}data-font="{settings["typeface"]}" data-effect="{settings["condition"]}" data-layout="{r["layout"]}" data-kind="{tag}" data-tier="{level}" data-parent="{parent}">
+        <header><b>P{parent:02} · {TITLES[tag]}</b><small>{level.upper()}</small></header>
+        <svg role="img" aria-label="Synthetic {tag} sample" viewBox="0 0 392 298">
+        <image href="docs/images/crops/{sid}.png" width="392" height="298"/>{"".join(rect)}</svg>
+        <header><code>{ocr["transcript"]}</code><span>{settings["typeface"]} · {settings["width"]} px · JPEG {settings["jpeg"]}</span></header>
+        <details><summary>OCR, YOLO and geometry</summary><pre>{escape(yolo)}\n{info}</pre></details></article>""")
+    lights = ["day", "night"]
+
+    def sheet(filename, title, subtitle, keys, cols, width):
+        grid, put = panel(title, subtitle, cols, len(keys) // cols, width)
+        for i, (n, light) in enumerate(keys):
+            im, _, _, r, _, _ = images[n, light]
+            tier = r["settings"]["difficulty"]
+            put(
+                i,
+                im,
+                f"P{n:02}   {light.title()}  /  {r['settings']['condition']}",
+                tier.upper(),
+                PALETTE[tier],
+            )
+        grid.save(out / filename)
+
+    if manifest["recipe"]["recipe"] == "pilot-v1":
+        keys = [
+            (i + offset, k) for i in range(1, 5) for offset in (0, 4) for k in lights
+        ]
+        for filename, layer, title in [
+            ("gallery.png", 0, "Vehicle context"),
+            ("annotations.png", 2, "Visible ink boxes"),
+        ]:
+            grid, put = panel(
+                title + "  /  " + manifest["recipe"]["arm"],
+                "Motorcycle day and night    /    Car day and night     -     Same parent within each pair. Amber boxes indicate partial support.",
+                4,
+                4,
+                300,
+            )
+            for j, key in enumerate(keys):
+                row = images[key]
+                tier = row[3]["settings"]["difficulty"]
+                put(
+                    j,
+                    row[layer],
+                    f"P{key[0]:02}   {key[1]}   /   {row[3]['layout']}",
+                    tier.upper(),
+                    PALETTE[tier],
                 )
-            for canvas, im in [(sheet, rgb), (annotated, overlay)]:
-                canvas.paste(
-                    im.resize((328, 249), Image.Resampling.LANCZOS),
-                    (36 + j * 344, y + 37),
+            grid.save(out / filename)
+        html = (ROOT / "docs/gallery-template.html").read_text(encoding="utf8")
+        html = html.replace("48 samples", "16 samples").replace("48 crops", "16 crops")
+        (output / "preview.html").write_bytes(
+            html.replace("<!--CARDS-->", "\n".join(cards)).encode()
+        )
+        return
+
+    sheet(
+        "gallery.png",
+        "Two layouts, four stress levels",
+        "Each row pairs daylight and night for a motorcycle and a car. From easy to extreme.",
+        [(p, k) for i in [1, 5, 9, 10] for p in (i, i + 12) for k in lights],
+        4,
+        312,
+    )
+    for light in lights:
+        sheet(
+            light + "time.png",
+            light.title() + "  /  all 24 crops",
+            "Motorcycles on the left, cars on the right. Rows progress from clear to partially occluded.",
+            [(i + j, light) for i in (1, 4, 7, 10) for j in (0, 1, 2, 12, 13, 14)],
+            6,
+            279,
+        )
+    sheet(
+        "hard-cases.png",
+        "Motion, glare and obstruction",
+        "All hard and extreme samples. Each row shows three consecutive day and night pairs.",
+        [(i, k) for i in [*range(7, 13), *range(19, 25)] for k in lights],
+        6,
+        279,
+    )
+    sheet(
+        "day-night.png",
+        "Lighting pairs",
+        "Same transcript, pose, typeface and camera settings.",
+        [(i, k) for i in [1, 14] for k in lights],
+        2,
+        472,
+    )
+    grid, put = panel(
+        "Typeface comparison",
+        "Three independent renders per scene. Same geometry and imaging settings. These controls are outside the 48 samples.",
+        3,
+        4,
+        372,
+    )
+    for row, (n, k) in enumerate(
+        [(1, "day"), (14, "day"), (8, "night"), (21, "night")]
+    ):
+        _, _, _, r, ocr, _ = images[n, k]
+        for j, face in enumerate(FONTS):
+            im, *_ = scene(
+                ocr["transcript"],
+                r["layout"] == "double",
+                dict(r["settings"], typeface=face),
+                r["seed"],
+                manifest["recipe"]["parents"][n - 1][2],
+            )
+            put(3 * row + j, im, face, f"P{n:02} / {k}")
+    grid.save(out / "fonts.png")
+    grid, put = panel(
+        "From pixels to labels",
+        "Color marks instance order. Amber boxes contain partially visible glyphs. The footer is outside the target.",
+        2,
+        2,
+        466,
+    )
+    rgb, mask, overlay, r, ocr, det = images[11, "day"]
+    labels = Image.new("RGB", rgb.size, "#183348")
+    draw = ImageDraw.Draw(labels)
+    draw.text((16, 12), "OCR    /    " + ocr["transcript"], font=font(25), fill=PAPER)
+    draw.text(
+        (16, 53),
+        "GLYPH        CLASS        VISIBLE         XYXY",
+        font=font(15),
+        fill=MINT,
+    )
+    for i, b in enumerate(det["boxes"]):
+        for x, val in zip(
+            (16, 97, 171, 254),
+            (
+                ocr["transcript"][i],
+                b["class_id"],
+                f"{b['visible'] / b['total']:.0%}",
+                ", ".join(map(str, b["xyxy"])),
+            ),
+        ):
+            draw.text(
+                (x, 78 + i * 23),
+                str(val),
+                font=font(17),
+                fill=colors[i] if x == 16 else PAPER,
+            )
+    for i, (im, label) in enumerate(
+        zip(
+            [rgb, mask, overlay, labels],
+            [
+                "01   Image",
+                "02   Ordinal mask",
+                "03   Visible bounds",
+                "04   Transcript and detections",
+            ],
+        )
+    ):
+        put(i, im, label)
+    grid.save(out / "annotation-pipeline.png")
+    html = (ROOT / "docs/gallery-template.html").read_text(encoding="utf8")
+    if domain:
+        html = html.replace(
+            "<nav>",
+            '<nav><select id="vehicle" aria-label="Vehicle"><option value="">All vehicles</option></select><select id="length" aria-label="Length"><option value="">Any length</option></select>',
+        )
+        keys = [(i, k) for i in range(1, 25) for k in lights]
+        for filename, layer, title in [
+            ("all.png", 0, "48 views  /  24 matched pairs"),
+            ("annotations.png", 2, "Character boxes  /  48 views"),
+        ]:
+            grid, put = panel(
+                title,
+                "Motorcycles first, then cars. Adjacent day and night views share a parent. Amber marks partial geometric support.",
+                6,
+                8,
+                229,
+            )
+            for i, key in enumerate(keys):
+                row = images[key]
+                put(
+                    i,
+                    row[layer],
+                    f"P{key[0]:02}  {key[1]}",
+                    row[3]["settings"]["difficulty"],
                 )
-            metadata = escape(json.dumps([p, ocr, det, r], indent=2))
-            cards.append(f"""<article data-kind="{p["key"]}" data-layout="{r["layout"]}">
-            <div class="row"><b>{p["title"]}</b><small>P{j + 1:02} · {r["layout"]}</small></div>
-            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic {r["layout"]} crop">
-            <image href="samples/images/{sid}.png" width="392" height="298"/>{"".join(rect)}</svg>
-            <div class="row"><code>{ocr["transcript"]}</code><small>{p["width"]} px · JPEG {p["jpeg"]}</small></div>
-            <details><summary>Annotations and recipe</summary>
-            <a href="samples/masks/{sid}.png">Ordinal mask</a> · <a href="samples/yolo/{sid}.txt">YOLO</a>
-            <pre>{metadata}</pre></details></article>""")
-    sheet.save(ROOT / "contact.png")
-    annotated.save(ROOT / "overlays.png")
-    opts = "".join(
-        f'<option value="{p["key"]}">{p["title"]}</option>' for p in recipe["profiles"]
-    )
-    html = """<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>VN-LPR · Camera study 02</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1480px;color:#103138;background:#edf1ed;
-font:16px/1.5 system-ui}h1{font-size:clamp(32px,4vw,58px);letter-spacing:-.05em;line-height:1.1;margin:16px 0}
-small{font-size:14px;color:#14645d}p{max-width:74ch}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-nav{padding:14px 0;position:sticky;top:0;background:#edf1ed;border-bottom:1px solid #abc1b9;z-index:2}
-select{font:inherit;border:1px solid #a1bbb6;padding:6px;background:white;border-radius:5px}
-.row{justify-content:space-between}main{margin-top:18px;display:grid;gap:14px;
-grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr))}
-article{background:white;padding:14px;border-radius:10px;min-width:0;align-self:start}
-svg{width:100%;display:block;margin:12px 0}rect{fill:transparent;stroke-width:1.5}
-body:not(.boxes) rect{display:none}summary,a{cursor:pointer;color:#07625d}pre{font-size:13px;
-white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f3;padding:8px}code{font-size:18px}
-details{margin-top:10px}
-</style>
-<body><small>VN-LPR &nbsp; / &nbsp; STUDY 02 &nbsp; / &nbsp; RESEARCH ALPHA</small>
-<h1>Camera conditions</h1><p>24 fictional crops · 4 parents · 6 conditions. Green boxes mark projected
-glyphs. Amber marks partial geometric visibility. Hover over a box for its character and visible fraction.
-Blur and bloom can extend beyond the boxes. Width denotes the simulated sampling step before enlargement.</p>
-<details><summary>Configuration and class order</summary><pre>CONFIG_DATA</pre></details>
-<nav><select id="kind" aria-label="Condition"><option value="">All conditions</option>OPTIONS</select>
-<select id="layout" aria-label="Layout"><option value="">Both layouts</option><option>double</option><option>single</option></select>
-<label><input type="checkbox" id="boxes"> Show annotations</label><b id="count">24 crops</b></nav>
-<main>CARDS</main><script>
-document.querySelector('nav').addEventListener('change',()=>{
- let n=0;
- document.body.classList.toggle('boxes',document.getElementById('boxes').checked);
- for(const card of document.querySelectorAll('article')){
-  card.hidden=[...document.querySelectorAll('select')].some(s=>s.value && card.dataset[s.id]!==s.value);
-  if(!card.hidden)n++;
- }
- document.getElementById('count').textContent=n+' crops';
-});
-</script></body></html>"""
-    page = html.replace(
-        "CONFIG_DATA", escape(json.dumps([recipe, m["classes"]], indent=2))
-    )
-    (ROOT / "preview.html").write_bytes(
-        page.replace("OPTIONS", opts).replace("CARDS", "".join(cards)).encode()
+            grid.save(out / filename)
+    (output / "preview.html").write_bytes(
+        html.replace("<!--CARDS-->", "\n".join(cards)).encode()
     )
 
 
 if __name__ == "__main__":
-    make()
+    cli = argparse.ArgumentParser()
+    cli.add_argument("data", type=Path)
+    cli.add_argument("--out", type=Path)
+    args = cli.parse_args()
+    make(args.data, args.out)

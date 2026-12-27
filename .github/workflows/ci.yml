@@ -4,7 +4,12 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -12,11 +17,15 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python }}
       - run: python -m pip install .
       - run: python -B -m unittest discover -s tests -v
       - name: Installed package smoke test
         working-directory: ${{ runner.temp }}
+        shell: bash
         run: |
-          vn-lpr generate synthetic-ci
+          vn-lpr generate synthetic-ci --primary --seed 42173
           vn-lpr validate synthetic-ci
+          vn-lpr generate native-ci --count 16 --seed 813700
+          vn-lpr validate native-ci
+          vn-lpr preview native-ci native-review --format sheet

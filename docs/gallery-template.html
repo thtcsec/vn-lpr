@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VN-LPR · Synthetic crop explorer</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f3;color:#102436;max-width:1500px;margin:auto;padding:3vw;font:16px/1.5 system-ui}
+h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;line-height:1.1;margin:12px 0}
+small{color:#06695f;font-weight:700}p{max-width:85ch}nav,header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:2;padding:14px 0;background:#edf3f3;border-bottom:1px solid #bfcecb}
+header{justify-content:space-between}select{font:inherit;padding:6px;background:white;border:1px solid #9baeba;border-radius:5px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr));gap:14px;margin-top:18px}
+article{padding:14px;border-radius:10px;background:white;min-width:0;align-self:start}
+svg{display:block;width:100%;margin:12px 0}rect{fill:transparent;stroke-width:1.5}
+body:not(.boxes) rect{display:none}code{font-size:17px}span{font-size:14px;color:#546773}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:8px;background:#edf3f3}
+details{margin-top:10px}summary{color:#06695f;cursor:pointer}
+</style>
+<body><small>VN-LPR &nbsp; / &nbsp; 0.2 ALPHA &nbsp; / &nbsp; SYNTHETIC ONLY</small>
+<h1>Explore the crops</h1>
+<p>All 48 samples, including the hardest cases. Select a parent to compare day and night. Green boxes show full geometric visibility, amber shows partial visibility. Hover over a box for its visible ink fraction. Neither that fraction nor the recipe tier measures readability.</p>
+<nav><select aria-label="Typeface" id="font"><option value="">All fonts</option></select><select aria-label="Effect" id="effect"><option value="">All effects</option></select><select aria-label="Parent" id="parent"><option value="">All parents</option></select>
+<select aria-label="Layout" id="layout"><option value="">Both layouts</option></select>
+<select aria-label="Difficulty" id="tier"><option value="">All tiers</option></select>
+<select aria-label="Condition" id="kind"><option value="">Both lighting modes</option></select>
+<label><input type="checkbox" id="boxes"> Show boxes</label><b id="count">48 crops</b></nav>
+<main><!--CARDS--></main>
+<script>
+const cards=[...document.querySelectorAll('article')], inputs=[...document.querySelectorAll('select')];
+for(const s of inputs) for(const v of new Set(cards.map(c=>c.dataset[s.id])))s.add(new Option(s.id==='parent'?'P'+v.padStart(2,'0'):v,v));
+function update(){
+ let n=0;
+ document.body.classList.toggle('boxes',document.getElementById('boxes').checked);
+ for(const card of cards){
+  card.hidden=inputs.some(s=>s.value && card.dataset[s.id]!==s.value);
+  if(!card.hidden)n++;
+ }
+ document.getElementById('count').textContent=n+' crops';
+}
+document.querySelector('nav').addEventListener('change',update);update();
+</script></body></html>
