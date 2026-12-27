@@ -12,3 +12,4 @@ private/
 *.local.json
 *.local.jsonl
 *.local.csv
+outputs/

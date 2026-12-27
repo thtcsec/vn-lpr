@@ -34,8 +34,21 @@ def benchmark(calibrated=False):
 
 
 def main():
-    cli = argparse.ArgumentParser(prog="vn-lpr")
+    from importlib.metadata import PackageNotFoundError, version
+    from .first_run import configure, execute
+
+    try:
+        installed = version("vn-lpr")
+    except PackageNotFoundError:
+        from . import __version__ as installed
+    cli = argparse.ArgumentParser(
+        prog="vn-lpr",
+        description="Generate and validate fictional Vietnamese plate research crops offline.",
+        epilog="Start with vn-lpr run. For command help use vn-lpr help run.",
+    )
+    cli.add_argument("--version", action="version", version=f"vn-lpr {installed}")
     commands = cli.add_subparsers(dest="command", required=True)
+    configure(commands)
     generate = commands.add_parser("generate", help="write a fresh synthetic dataset")
     generate.add_argument(
         "--preflight",
@@ -46,20 +59,36 @@ def main():
         "--workers", type=int, choices=[1], default=1, help="fixed single worker"
     )
     generate.add_argument("--weights", type=Path, help="gallery JSON weight vectors")
-    generate.add_argument("folder", type=Path)
-    generate.add_argument("--seed", type=int, default=42173)
+    generate.add_argument("folder", type=Path, help="new dataset directory")
     generate.add_argument(
-        "--count", type=int, help="native primary image count, one global split"
+        "--seed",
+        type=int,
+        default=42173,
+        help="nonnegative 63-bit seed (default 42173)",
+    )
+    generate.add_argument(
+        "--count", type=int, help="native image count 1..256 (omit for legacy fixture)"
     )
     preview = commands.add_parser(
         "preview", help="sample a native dataset into a separate directory"
     )
     preview.add_argument("folder", type=Path)
     preview.add_argument("output", type=Path)
-    preview.add_argument("--seed", type=int, default=42)
-    preview.add_argument("--limit", type=int, default=16)
-    preview.add_argument("--format", choices=("html", "sheet", "both"), default="both")
-    generate.add_argument("--families", type=int, default=1)
+    preview.add_argument(
+        "--seed", type=int, default=42, help="nonnegative sample seed (default 42)"
+    )
+    preview.add_argument(
+        "--limit", type=int, default=16, help="sample limit 1..64 (default 16)"
+    )
+    preview.add_argument(
+        "--format",
+        choices=("html", "sheet", "both"),
+        default="both",
+        help="preview files (default both)",
+    )
+    generate.add_argument(
+        "--families", type=int, default=1, help="fixture families 1..8 (default 1)"
+    )
     mode = generate.add_mutually_exclusive_group()
     mode.add_argument(
         "--primary",
@@ -115,8 +144,23 @@ def main():
     for field in ("source", "version", "license"):
         adapter.add_argument("--" + field, required=True)
     adapter.add_argument("--authorized", action="store_true", required=True)
-    args = cli.parse_args()
+    generate.epilog = "Example: vn-lpr generate study --count 16 --seed 42"
+    preview.epilog = "Example: vn-lpr preview study gallery --limit 8"
+    commands.choices["validate"].epilog = "Example: vn-lpr validate study"
+    argv = sys.argv[1:]
+    if not argv or argv == ["help"]:
+        cli.print_help()
+        return
+    if argv[0] == "help":
+        if len(argv) != 2 or argv[1] not in commands.choices:
+            cli.error("use help followed by one command name")
+        commands.choices[argv[1]].print_help()
+        return
+    args = cli.parse_args(argv)
     try:
+        if args.command == "run":
+            execute(args)
+            return
         if args.command == "generate":
             legacy = args.gallery or args.domain or args.calibrated or args.control
             if args.count is not None and (
@@ -173,6 +217,8 @@ def main():
             )
         else:
             result = evaluate(args.manifest, args.predictions)
+    except EOFError:
+        cli.exit(1, "Input closed. Run cancelled.\n")
     except KeyboardInterrupt:
         cli.exit(130, "Interrupted. Inspect the destination before retrying.\n")
     except MemoryError:
