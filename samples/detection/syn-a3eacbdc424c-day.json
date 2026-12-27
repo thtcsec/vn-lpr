@@ -1,0 +1,127 @@
+{
+  "boxes": [
+    {
+      "class_id": 13,
+      "ordinal": 1,
+      "row": 0,
+      "total": 1730,
+      "visible": 1730,
+      "xyxy": [
+        88,
+        51,
+        134,
+        132
+      ]
+    },
+    {
+      "class_id": 14,
+      "ordinal": 2,
+      "row": 0,
+      "total": 1409,
+      "visible": 1409,
+      "xyxy": [
+        145,
+        55,
+        185,
+        135
+      ]
+    },
+    {
+      "class_id": 6,
+      "ordinal": 3,
+      "row": 0,
+      "total": 2288,
+      "visible": 2288,
+      "xyxy": [
+        225,
+        62,
+        268,
+        143
+      ]
+    },
+    {
+      "class_id": 10,
+      "ordinal": 4,
+      "row": 0,
+      "total": 2167,
+      "visible": 2167,
+      "xyxy": [
+        276,
+        64,
+        324,
+        149
+      ]
+    },
+    {
+      "class_id": 8,
+      "ordinal": 5,
+      "row": 1,
+      "total": 2107,
+      "visible": 2107,
+      "xyxy": [
+        59,
+        145,
+        101,
+        223
+      ]
+    },
+    {
+      "class_id": 6,
+      "ordinal": 6,
+      "row": 1,
+      "total": 2147,
+      "visible": 2147,
+      "xyxy": [
+        109,
+        149,
+        150,
+        229
+      ]
+    },
+    {
+      "class_id": 6,
+      "ordinal": 7,
+      "row": 1,
+      "total": 2223,
+      "visible": 2223,
+      "xyxy": [
+        160,
+        154,
+        202,
+        234
+      ]
+    },
+    {
+      "class_id": 2,
+      "ordinal": 8,
+      "row": 1,
+      "total": 1900,
+      "visible": 1900,
+      "xyxy": [
+        239,
+        161,
+        283,
+        244
+      ]
+    },
+    {
+      "class_id": 7,
+      "ordinal": 9,
+      "row": 1,
+      "total": 1671,
+      "visible": 1671,
+      "xyxy": [
+        297,
+        165,
+        341,
+        248
+      ]
+    }
+  ],
+  "id": "syn-a3eacbdc424c-day",
+  "schema": "visible-ink-v2",
+  "size": [
+    392,
+    298
+  ]
+}

@@ -1,0 +1,1404 @@
+{
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "K",
+    "Q",
+    "X",
+    "Z",
+    "Y"
+  ],
+  "font_sha256": "7b619d14bc2327509a9ef32b0890f709626f7ecc9ff61191c2a4314c5499d2d9",
+  "near_pairs": [],
+  "recipe": {
+    "families": 1,
+    "parents": [
+      [
+        "QX",
+        "double",
+        -2
+      ],
+      [
+        "ZY",
+        "double",
+        4
+      ],
+      [
+        "XK",
+        "double",
+        -6
+      ],
+      [
+        "YQ",
+        "single",
+        0
+      ]
+    ],
+    "profiles": [
+      {
+        "jpeg": 72,
+        "key": "day",
+        "motion": 1,
+        "noise": 3,
+        "roll": 1,
+        "shift": 8,
+        "sigma": 1.4,
+        "tint": [
+          0.96,
+          1.03,
+          1.01
+        ],
+        "title": "Daylight \u00b7 tight crop",
+        "width": 142,
+        "yaw": 0.06
+      },
+      {
+        "jpeg": 46,
+        "key": "night",
+        "motion": 3,
+        "noise": 5,
+        "roll": -1,
+        "shift": 0,
+        "sigma": 3.5,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "title": "Monochrome \u00b7 bloom",
+        "width": 76,
+        "yaw": -0.09
+      },
+      {
+        "jpeg": 38,
+        "key": "motion",
+        "motion": 11,
+        "noise": 5,
+        "roll": 3,
+        "shift": -5,
+        "sigma": 1.8,
+        "tint": [
+          0.69,
+          0.93,
+          1.13
+        ],
+        "title": "Motion \u00b7 low resolution",
+        "width": 82,
+        "yaw": -0.13
+      },
+      {
+        "jpeg": 43,
+        "key": "wet",
+        "motion": 3,
+        "noise": 8,
+        "roll": 7,
+        "shift": 0,
+        "sigma": 1.65,
+        "tint": [
+          0.94,
+          1.03,
+          0.91
+        ],
+        "title": "Rain \u00b7 reflected glare",
+        "width": 117,
+        "yaw": 0.17
+      },
+      {
+        "jpeg": 56,
+        "key": "shadow",
+        "motion": 3,
+        "noise": 4,
+        "roll": -6,
+        "shift": 4,
+        "sigma": 1.2,
+        "tint": [
+          0.97,
+          1.01,
+          1.06
+        ],
+        "title": "Oblique \u00b7 cast shadow",
+        "width": 126,
+        "yaw": -0.24
+      },
+      {
+        "jpeg": 45,
+        "key": "edge",
+        "motion": 5,
+        "noise": 6,
+        "roll": 1,
+        "shift": 28,
+        "sigma": 2.1,
+        "tint": [
+          0.74,
+          0.94,
+          1.02
+        ],
+        "title": "Dim \u00b7 edge obstruction",
+        "width": 90,
+        "yaw": 0.05
+      }
+    ],
+    "recipe": "crop-study-v2",
+    "seed": 42173
+  },
+  "records": [
+    {
+      "family": 0,
+      "group": "baeb3d18e217",
+      "id": "syn-baeb3d18e217-day",
+      "layout": "double",
+      "parent": "baeb3d18e217",
+      "partition": "validation",
+      "profile": "day",
+      "projected_corners": [
+        [
+          40.72,
+          46.53
+        ],
+        [
+          363.56,
+          34.5
+        ],
+        [
+          367.39,
+          253.86
+        ],
+        [
+          44.33,
+          253.11
+        ]
+      ],
+      "seed": 3900707512,
+      "settings": {
+        "jpeg": 72,
+        "key": "day",
+        "motion": 1,
+        "noise": 3,
+        "roll": 1,
+        "shift": 8,
+        "sigma": 1.4,
+        "tint": [
+          0.96,
+          1.03,
+          1.01
+        ],
+        "title": "Daylight \u00b7 tight crop",
+        "width": 142,
+        "yaw": 0.06
+      },
+      "sha256": {
+        "detection/syn-baeb3d18e217-day.json": "5bcbbd4833e25a08f28e68d43f94def5b32c110dbf9e798d280f1354216f6853",
+        "images/syn-baeb3d18e217-day.png": "8e01537c1e88820eec8237a5073a93318ef4869ec9a7ffdf7c15da58246242fc",
+        "masks/syn-baeb3d18e217-day.png": "6dcd78ee76080ee251c096584bdc09b344b888f586b7c0902d813440c6e06af1",
+        "ocr/syn-baeb3d18e217-day.json": "60590932c94b925f26255b31b4c447afded87d8ef8f1363606e3539d5c0c399d",
+        "yolo/syn-baeb3d18e217-day.txt": "5d2ab2d1f0cf0c47854ee58c5644e492b61478c1743b3ce32f9d8797bc45d539"
+      }
+    },
+    {
+      "family": 0,
+      "group": "baeb3d18e217",
+      "id": "syn-baeb3d18e217-night",
+      "layout": "double",
+      "parent": "baeb3d18e217",
+      "partition": "validation",
+      "profile": "night",
+      "projected_corners": [
+        [
+          28.9,
+          44.31
+        ],
+        [
+          351.96,
+          36.98
+        ],
+        [
+          362.6,
+          240.12
+        ],
+        [
+          40.55,
+          266.59
+        ]
+      ],
+      "seed": 1269287192,
+      "settings": {
+        "jpeg": 46,
+        "key": "night",
+        "motion": 3,
+        "noise": 5,
+        "roll": -1,
+        "shift": 0,
+        "sigma": 3.5,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "title": "Monochrome \u00b7 bloom",
+        "width": 76,
+        "yaw": -0.09
+      },
+      "sha256": {
+        "detection/syn-baeb3d18e217-night.json": "ccafab086fb02414bc79eab0a9ed4f2efb9d797ccb3d97643f5b09cdc21ff99f",
+        "images/syn-baeb3d18e217-night.png": "d1389a73304789255396f85fff9dd2c0056136f437649ebccbfcc295b51b2807",
+        "masks/syn-baeb3d18e217-night.png": "5be1f8fd069119960e8d5516fb57e3857fd22bb6e41c480e6eaa03fa7b6b70d9",
+        "ocr/syn-baeb3d18e217-night.json": "ddc7a9ff1f37c267ca6b6d3b6318d4e7a57badbfd2f1023a0d81cc6f9f16646a",
+        "yolo/syn-baeb3d18e217-night.txt": "6c3044e5ecb76a801e25dcfa16fd848a40ccd4cf00422785dbdae133322f05e0"
+      }
+    },
+    {
+      "family": 0,
+      "group": "baeb3d18e217",
+      "id": "syn-baeb3d18e217-motion",
+      "layout": "double",
+      "parent": "baeb3d18e217",
+      "partition": "validation",
+      "profile": "motion",
+      "projected_corners": [
+        [
+          31.5,
+          30.78
+        ],
+        [
+          354.21,
+          50.26
+        ],
+        [
+          350.74,
+          249.38
+        ],
+        [
+          27.55,
+          257.59
+        ]
+      ],
+      "seed": 1103300688,
+      "settings": {
+        "jpeg": 38,
+        "key": "motion",
+        "motion": 11,
+        "noise": 5,
+        "roll": 3,
+        "shift": -5,
+        "sigma": 1.8,
+        "tint": [
+          0.69,
+          0.93,
+          1.13
+        ],
+        "title": "Motion \u00b7 low resolution",
+        "width": 82,
+        "yaw": -0.13
+      },
+      "sha256": {
+        "detection/syn-baeb3d18e217-motion.json": "60558ceca6c0aa4337df8fa2e85c7fe5ee6c299c2c56c61c27c6c08031ce64f5",
+        "images/syn-baeb3d18e217-motion.png": "d99757a576aa5e4c59e023b1eee2979b0022ed071d1b35ef9e341ca3989ad13c",
+        "masks/syn-baeb3d18e217-motion.png": "ed55b1dae66fb69818c20aef2fdfd41bcd1f402bc643461a98196a66c37d177c",
+        "ocr/syn-baeb3d18e217-motion.json": "0acea20a60d611feea562dd3e44316185b9ccebc1a410dfe912d619b1b4f3a7b",
+        "yolo/syn-baeb3d18e217-motion.txt": "d9e33ed35dcb6b78657696ddf09844d54708f735bdf4877595354886f7758175"
+      }
+    },
+    {
+      "family": 0,
+      "group": "baeb3d18e217",
+      "id": "syn-baeb3d18e217-wet",
+      "layout": "double",
+      "parent": "baeb3d18e217",
+      "partition": "validation",
+      "profile": "wet",
+      "projected_corners": [
+        [
+          43.61,
+          35.85
+        ],
+        [
+          366.96,
+          45.96
+        ],
+        [
+          346.81,
+          276.19
+        ],
+        [
+          26.62,
+          230.0
+        ]
+      ],
+      "seed": 2901496229,
+      "settings": {
+        "jpeg": 43,
+        "key": "wet",
+        "motion": 3,
+        "noise": 8,
+        "roll": 7,
+        "shift": 0,
+        "sigma": 1.65,
+        "tint": [
+          0.94,
+          1.03,
+          0.91
+        ],
+        "title": "Rain \u00b7 reflected glare",
+        "width": 117,
+        "yaw": 0.17
+      },
+      "sha256": {
+        "detection/syn-baeb3d18e217-wet.json": "e3c341125116a1e8e550b9a5fb26b01dfaab5eefe779a446c510ab9e2ddafa9c",
+        "images/syn-baeb3d18e217-wet.png": "035feb5d8627bfde9380484f5205e2abbeb9d222fb72db477876539bffa6d7d5",
+        "masks/syn-baeb3d18e217-wet.png": "73ad9ebe5706c45355c06d8679f2eecdc8e66d883dfb18eb06b3ecd2de39e7ed",
+        "ocr/syn-baeb3d18e217-wet.json": "74abef8ac385483990d953b09ebad2fcaedb2b7033295c0b1e11ec9957af6ba6",
+        "yolo/syn-baeb3d18e217-wet.txt": "cc79f6aa79149c726d10b93127b2b273c85d51e11f68a66b88b13e8580d8e789"
+      }
+    },
+    {
+      "family": 0,
+      "group": "baeb3d18e217",
+      "id": "syn-baeb3d18e217-shadow",
+      "layout": "double",
+      "parent": "baeb3d18e217",
+      "partition": "validation",
+      "profile": "shadow",
+      "projected_corners": [
+        [
+          23.47,
+          51.36
+        ],
+        [
+          346.88,
+          31.72
+        ],
+        [
+          372.97,
+          217.33
+        ],
+        [
+          56.67,
+          287.6
+        ]
+      ],
+      "seed": 3961666178,
+      "settings": {
+        "jpeg": 56,
+        "key": "shadow",
+        "motion": 3,
+        "noise": 4,
+        "roll": -6,
+        "shift": 4,
+        "sigma": 1.2,
+        "tint": [
+          0.97,
+          1.01,
+          1.06
+        ],
+        "title": "Oblique \u00b7 cast shadow",
+        "width": 126,
+        "yaw": -0.24
+      },
+      "sha256": {
+        "detection/syn-baeb3d18e217-shadow.json": "81d7d895fa7faad4afdf86f29906018a6a11aba9a84c15308012c8b7ba1957df",
+        "images/syn-baeb3d18e217-shadow.png": "b371bf97f51fa2f895197ff4572e69c644120d01057f71d2bddfd0b4284b5559",
+        "masks/syn-baeb3d18e217-shadow.png": "51f42924ac9bc1407aac825cf1997a8db8381910282c295faa8992f3ad3aea2a",
+        "ocr/syn-baeb3d18e217-shadow.json": "3765e4b406477166266bc3e45ef4ac08381ebf293b8d1853667879efedd43191",
+        "yolo/syn-baeb3d18e217-shadow.txt": "838431bb57b356c85861ad45a541f5f497ae06ae8a16392c302442ca5591d688"
+      }
+    },
+    {
+      "family": 0,
+      "group": "baeb3d18e217",
+      "id": "syn-baeb3d18e217-edge",
+      "layout": "double",
+      "parent": "baeb3d18e217",
+      "partition": "validation",
+      "profile": "edge",
+      "projected_corners": [
+        [
+          60.71,
+          46.0
+        ],
+        [
+          383.57,
+          35.04
+        ],
+        [
+          387.38,
+          253.33
+        ],
+        [
+          64.34,
+          253.64
+        ]
+      ],
+      "seed": 2330664896,
+      "settings": {
+        "jpeg": 45,
+        "key": "edge",
+        "motion": 5,
+        "noise": 6,
+        "roll": 1,
+        "shift": 28,
+        "sigma": 2.1,
+        "tint": [
+          0.74,
+          0.94,
+          1.02
+        ],
+        "title": "Dim \u00b7 edge obstruction",
+        "width": 90,
+        "yaw": 0.05
+      },
+      "sha256": {
+        "detection/syn-baeb3d18e217-edge.json": "cf811d4a7447490b114f897b5b342b144df50c27cf9b6f015f736b236fcd2fa4",
+        "images/syn-baeb3d18e217-edge.png": "1ea7b98e0bbaeabbf083c623fbfdf34d0d3431f5d0179be818c3e5d69fb0e0ce",
+        "masks/syn-baeb3d18e217-edge.png": "d7ed88891e7d97ce2d5e3f00bd9b11d8dec361166cce9faedf9281cd00ea2975",
+        "ocr/syn-baeb3d18e217-edge.json": "74125e550aef5df658aef18e6a56e9c548fa152423ec9c423246877b68963d81",
+        "yolo/syn-baeb3d18e217-edge.txt": "ac786765ee1ab4d97a2f810459c78f4df161813e3a1faa75447c670a42053fb9"
+      }
+    },
+    {
+      "family": 0,
+      "group": "a3eacbdc424c",
+      "id": "syn-a3eacbdc424c-day",
+      "layout": "double",
+      "parent": "a3eacbdc424c",
+      "partition": "train",
+      "profile": "day",
+      "projected_corners": [
+        [
+          52.12,
+          30.01
+        ],
+        [
+          374.45,
+          51.8
+        ],
+        [
+          355.32,
+          270.35
+        ],
+        [
+          34.11,
+          235.84
+        ]
+      ],
+      "seed": 3480959453,
+      "settings": {
+        "jpeg": 72,
+        "key": "day",
+        "motion": 1,
+        "noise": 3,
+        "roll": 1,
+        "shift": 8,
+        "sigma": 1.4,
+        "tint": [
+          0.96,
+          1.03,
+          1.01
+        ],
+        "title": "Daylight \u00b7 tight crop",
+        "width": 142,
+        "yaw": 0.06
+      },
+      "sha256": {
+        "detection/syn-a3eacbdc424c-day.json": "f864e88c8658d5b33cd418f1436bba0ab3a05a291733ed27ee6e59d05fd5f0eb",
+        "images/syn-a3eacbdc424c-day.png": "8360faba4328fc98c2ba0a9b8a40e63bb93605e68dc064035b1e692d315b8089",
+        "masks/syn-a3eacbdc424c-day.png": "ccfcb6bacd6559b20e658ecc224f9c6d6091cac2653ed8aedb883b604b721654",
+        "ocr/syn-a3eacbdc424c-day.json": "f96ffe4900170ff57ac543c809333c70bbc8d94230fea013381824e3ce35471a",
+        "yolo/syn-a3eacbdc424c-day.txt": "46b8c3c5137cb1cf650008b1c84faed32f01b6999c864d0b9c98c442515c8087"
+      }
+    },
+    {
+      "family": 0,
+      "group": "a3eacbdc424c",
+      "id": "syn-a3eacbdc424c-night",
+      "layout": "double",
+      "parent": "a3eacbdc424c",
+      "partition": "train",
+      "profile": "night",
+      "projected_corners": [
+        [
+          40.55,
+          27.41
+        ],
+        [
+          362.6,
+          53.88
+        ],
+        [
+          351.96,
+          257.02
+        ],
+        [
+          28.9,
+          249.69
+        ]
+      ],
+      "seed": 1888450580,
+      "settings": {
+        "jpeg": 46,
+        "key": "night",
+        "motion": 3,
+        "noise": 5,
+        "roll": -1,
+        "shift": 0,
+        "sigma": 3.5,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "title": "Monochrome \u00b7 bloom",
+        "width": 76,
+        "yaw": -0.09
+      },
+      "sha256": {
+        "detection/syn-a3eacbdc424c-night.json": "c05f5af8048ea3a1edea4d0b446472efc74da8aac6f09538c6404234c325f4e8",
+        "images/syn-a3eacbdc424c-night.png": "e7560c43b4a37c2f02dc1d26eb926226767f9484fa4fcbb456dbe1c0ced76abf",
+        "masks/syn-a3eacbdc424c-night.png": "d5d2eb5868c58298137550723ed4c49dbe994a0ab2db9435102a7032ceb136b0",
+        "ocr/syn-a3eacbdc424c-night.json": "487c901f19c6784b0927fa7972a9b77bffe78f90fd2d9a93e6beb6b5d5e28fa7",
+        "yolo/syn-a3eacbdc424c-night.txt": "ed066fe6d7cec500d4368a677b0c3058d22c83c4eb4763bc3d9962537d1e4dbe"
+      }
+    },
+    {
+      "family": 0,
+      "group": "a3eacbdc424c",
+      "id": "syn-a3eacbdc424c-motion",
+      "layout": "double",
+      "parent": "a3eacbdc424c",
+      "partition": "train",
+      "profile": "motion",
+      "projected_corners": [
+        [
+          44.53,
+          14.74
+        ],
+        [
+          363.43,
+          67.85
+        ],
+        [
+          339.16,
+          265.52
+        ],
+        [
+          16.88,
+          239.9
+        ]
+      ],
+      "seed": 2569297845,
+      "settings": {
+        "jpeg": 38,
+        "key": "motion",
+        "motion": 11,
+        "noise": 5,
+        "roll": 3,
+        "shift": -5,
+        "sigma": 1.8,
+        "tint": [
+          0.69,
+          0.93,
+          1.13
+        ],
+        "title": "Motion \u00b7 low resolution",
+        "width": 82,
+        "yaw": -0.13
+      },
+      "sha256": {
+        "detection/syn-a3eacbdc424c-motion.json": "c36a1572a80596f2d601ab0396b5ce279250dc4451b1ab7c8c83af5556a3f245",
+        "images/syn-a3eacbdc424c-motion.png": "16cd014b84bedd760d87313ff868b0582093d46902fb4fc781a49211307793d8",
+        "masks/syn-a3eacbdc424c-motion.png": "c615daca25a9ba9f19a2b458b395bc556b98bb72c27d3887c86560362d6f0deb",
+        "ocr/syn-a3eacbdc424c-motion.json": "b85c4b9ffaded74e95b7df595a24c15557312e7e980d6e32e1c3f2cc542ebfa9",
+        "yolo/syn-a3eacbdc424c-motion.txt": "406aafda15e0a38fda85d206a34dacce1a271608ccedd54e796e00e3ebcbf982"
+      }
+    },
+    {
+      "family": 0,
+      "group": "a3eacbdc424c",
+      "id": "syn-a3eacbdc424c-wet",
+      "layout": "double",
+      "parent": "a3eacbdc424c",
+      "partition": "train",
+      "profile": "wet",
+      "projected_corners": [
+        [
+          56.06,
+          20.53
+        ],
+        [
+          376.58,
+          64.39
+        ],
+        [
+          332.48,
+          291.25
+        ],
+        [
+          18.87,
+          211.84
+        ]
+      ],
+      "seed": 4273868873,
+      "settings": {
+        "jpeg": 43,
+        "key": "wet",
+        "motion": 3,
+        "noise": 8,
+        "roll": 7,
+        "shift": 0,
+        "sigma": 1.65,
+        "tint": [
+          0.94,
+          1.03,
+          0.91
+        ],
+        "title": "Rain \u00b7 reflected glare",
+        "width": 117,
+        "yaw": 0.17
+      },
+      "sha256": {
+        "detection/syn-a3eacbdc424c-wet.json": "cce34c50e703432689d481acc4b8a36880851884862498f777fc9e9cc946b416",
+        "images/syn-a3eacbdc424c-wet.png": "9b7515b5402d74051ea39d2fde166d6a86f72467a15e4001a657c2e7e80e0994",
+        "masks/syn-a3eacbdc424c-wet.png": "ca5b81dc189a20278ec7bc298cf73c78d826f418b5e7a488e38deeab50c4f3e5",
+        "ocr/syn-a3eacbdc424c-wet.json": "657c68479ad8b541f02b912d7d774e1c71223efb1770a2d46a0a66aeda14e864",
+        "yolo/syn-a3eacbdc424c-wet.txt": "c05fccf4a8ad969639f498395ee71f8c3066adb541d4cee9d2a8dfcb597d344a"
+      }
+    },
+    {
+      "family": 0,
+      "group": "a3eacbdc424c",
+      "id": "syn-a3eacbdc424c-shadow",
+      "layout": "double",
+      "parent": "a3eacbdc424c",
+      "partition": "train",
+      "profile": "shadow",
+      "projected_corners": [
+        [
+          34.44,
+          33.43
+        ],
+        [
+          358.13,
+          47.7
+        ],
+        [
+          364.67,
+          235.03
+        ],
+        [
+          42.76,
+          271.84
+        ]
+      ],
+      "seed": 826617062,
+      "settings": {
+        "jpeg": 56,
+        "key": "shadow",
+        "motion": 3,
+        "noise": 4,
+        "roll": -6,
+        "shift": 4,
+        "sigma": 1.2,
+        "tint": [
+          0.97,
+          1.01,
+          1.06
+        ],
+        "title": "Oblique \u00b7 cast shadow",
+        "width": 126,
+        "yaw": -0.24
+      },
+      "sha256": {
+        "detection/syn-a3eacbdc424c-shadow.json": "dcc96f15b1bc5b4912a33783da38b8719b7c16a8c931b968900c1e53ca42dccc",
+        "images/syn-a3eacbdc424c-shadow.png": "d8a3db1314d67170858edd100d69f6cee2f5e9ce6a5f0735f100b098fe031712",
+        "masks/syn-a3eacbdc424c-shadow.png": "88198bd9e563e7cc72ee7eeccca6f187f97818a8e3074cb8d8271f09bfa06cfd",
+        "ocr/syn-a3eacbdc424c-shadow.json": "398f4cca228282fbc3cf7a67773bcb2419bba7c68ba8ce71b3872f1a5ccf01f9",
+        "yolo/syn-a3eacbdc424c-shadow.txt": "f6a4d2f39ace2af051144724683bece7adcb0479b712dda63050fb6081471ada"
+      }
+    },
+    {
+      "family": 0,
+      "group": "a3eacbdc424c",
+      "id": "syn-a3eacbdc424c-edge",
+      "layout": "double",
+      "parent": "a3eacbdc424c",
+      "partition": "train",
+      "profile": "edge",
+      "projected_corners": [
+        [
+          72.16,
+          29.48
+        ],
+        [
+          394.4,
+          52.33
+        ],
+        [
+          375.37,
+          269.82
+        ],
+        [
+          54.06,
+          236.37
+        ]
+      ],
+      "seed": 1094440723,
+      "settings": {
+        "jpeg": 45,
+        "key": "edge",
+        "motion": 5,
+        "noise": 6,
+        "roll": 1,
+        "shift": 28,
+        "sigma": 2.1,
+        "tint": [
+          0.74,
+          0.94,
+          1.02
+        ],
+        "title": "Dim \u00b7 edge obstruction",
+        "width": 90,
+        "yaw": 0.05
+      },
+      "sha256": {
+        "detection/syn-a3eacbdc424c-edge.json": "3ed776c578e5df2157a84bfba7efa07e495d8f8621ebf776e372db6f6e3d3f12",
+        "images/syn-a3eacbdc424c-edge.png": "fc6f45e96c09b369e9a2ab843635717d571cf19040397ab5228989d3e99d56c0",
+        "masks/syn-a3eacbdc424c-edge.png": "e9d293cce2f94fdef9704a975e3dacbd4ebea898fb1718dc09ccec82079c9a7b",
+        "ocr/syn-a3eacbdc424c-edge.json": "87424029a2ac269a50d203e5fa51504ae44ca274dadf3df1a50a6626e2850a8a",
+        "yolo/syn-a3eacbdc424c-edge.txt": "d3d33f64702c9cdfcc35256db720800c258d15192a14683f9ca21df47f08c954"
+      }
+    },
+    {
+      "family": 0,
+      "group": "6dc557bfb573",
+      "id": "syn-6dc557bfb573-day",
+      "layout": "double",
+      "parent": "6dc557bfb573",
+      "partition": "train",
+      "profile": "day",
+      "projected_corners": [
+        [
+          34.11,
+          58.16
+        ],
+        [
+          355.32,
+          23.65
+        ],
+        [
+          374.45,
+          242.2
+        ],
+        [
+          52.12,
+          263.99
+        ]
+      ],
+      "seed": 3486367763,
+      "settings": {
+        "jpeg": 72,
+        "key": "day",
+        "motion": 1,
+        "noise": 3,
+        "roll": 1,
+        "shift": 8,
+        "sigma": 1.4,
+        "tint": [
+          0.96,
+          1.03,
+          1.01
+        ],
+        "title": "Daylight \u00b7 tight crop",
+        "width": 142,
+        "yaw": 0.06
+      },
+      "sha256": {
+        "detection/syn-6dc557bfb573-day.json": "c87ce32a351ff064f4543fb905992904c4dc88364e4588b03276d13f0f4e258c",
+        "images/syn-6dc557bfb573-day.png": "101cadd65d938110fefdfa55ced9bdb9b170772918db42f36dae59e202a924bd",
+        "masks/syn-6dc557bfb573-day.png": "0eb87427df620ce65267da6df93206af2001ad6bcce694f9c4d9c347b174cdfb",
+        "ocr/syn-6dc557bfb573-day.json": "aa7932ba9b1be6b335b3c2eee58263fee8867e9f64588897df595bc4dd2f9da0",
+        "yolo/syn-6dc557bfb573-day.txt": "7784d217257e5cb0a99407c3588a5913e0abafe99b041ddb974d474b8fa02ae5"
+      }
+    },
+    {
+      "family": 0,
+      "group": "6dc557bfb573",
+      "id": "syn-6dc557bfb573-night",
+      "layout": "double",
+      "parent": "6dc557bfb573",
+      "partition": "train",
+      "profile": "night",
+      "projected_corners": [
+        [
+          22.14,
+          56.22
+        ],
+        [
+          343.9,
+          26.37
+        ],
+        [
+          368.69,
+          228.27
+        ],
+        [
+          49.27,
+          277.14
+        ]
+      ],
+      "seed": 948964561,
+      "settings": {
+        "jpeg": 46,
+        "key": "night",
+        "motion": 3,
+        "noise": 5,
+        "roll": -1,
+        "shift": 0,
+        "sigma": 3.5,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "title": "Monochrome \u00b7 bloom",
+        "width": 76,
+        "yaw": -0.09
+      },
+      "sha256": {
+        "detection/syn-6dc557bfb573-night.json": "9c9710168967a5bd240b5e2a1ef8a83a32c358eebedb431422d9a02b1ae2d99c",
+        "images/syn-6dc557bfb573-night.png": "dc17416e2447e2322811efa6f86d3699f2e5c79f7733cc574629db6e753054b9",
+        "masks/syn-6dc557bfb573-night.png": "44acdb487d3c845ed3e44c1b423950d0c5143a2c22f1aa07764a30aaba42d5c5",
+        "ocr/syn-6dc557bfb573-night.json": "7ed2556c834f5c25ff34d1c5aba20115d2238f17179c95a3280a9896917f1f2b",
+        "yolo/syn-6dc557bfb573-night.txt": "c647debf6cabcadca703d6b5f74735be001ee74ebd33e9f4cf0bb7eed83925ce"
+      }
+    },
+    {
+      "family": 0,
+      "group": "6dc557bfb573",
+      "id": "syn-6dc557bfb573-motion",
+      "layout": "double",
+      "parent": "6dc557bfb573",
+      "partition": "train",
+      "profile": "motion",
+      "projected_corners": [
+        [
+          23.79,
+          42.19
+        ],
+        [
+          347.07,
+          39.11
+        ],
+        [
+          357.49,
+          237.99
+        ],
+        [
+          35.66,
+          268.72
+        ]
+      ],
+      "seed": 2337638266,
+      "settings": {
+        "jpeg": 38,
+        "key": "motion",
+        "motion": 11,
+        "noise": 5,
+        "roll": 3,
+        "shift": -5,
+        "sigma": 1.8,
+        "tint": [
+          0.69,
+          0.93,
+          1.13
+        ],
+        "title": "Motion \u00b7 low resolution",
+        "width": 82,
+        "yaw": -0.13
+      },
+      "sha256": {
+        "detection/syn-6dc557bfb573-motion.json": "11a0ba11b89755f8173dc4180be06a02b36bc48e180b1cf3fb7d07ee3cf6a77e",
+        "images/syn-6dc557bfb573-motion.png": "1c1afec1be24d20de585f00563bfb5d1c67805da12c278552a0b4c1f1469a4f4",
+        "masks/syn-6dc557bfb573-motion.png": "4c0112ae4c555150404af2960af0fd90ec6ff16945f41f9df994f95baea7815b",
+        "ocr/syn-6dc557bfb573-motion.json": "994a940c52700fabfa5579d1791c9b9015e5a53a24cd0c39946b133262fc277f",
+        "yolo/syn-6dc557bfb573-motion.txt": "8a1e5b4e7685ca8f4c117989ee14d2e215809a2e52626aa1defa17181ba03f02"
+      }
+    },
+    {
+      "family": 0,
+      "group": "6dc557bfb573",
+      "id": "syn-6dc557bfb573-wet",
+      "layout": "double",
+      "parent": "6dc557bfb573",
+      "partition": "train",
+      "profile": "wet",
+      "projected_corners": [
+        [
+          36.23,
+          46.75
+        ],
+        [
+          359.49,
+          34.28
+        ],
+        [
+          355.46,
+          265.35
+        ],
+        [
+          32.82,
+          241.61
+        ]
+      ],
+      "seed": 1531180732,
+      "settings": {
+        "jpeg": 43,
+        "key": "wet",
+        "motion": 3,
+        "noise": 8,
+        "roll": 7,
+        "shift": 0,
+        "sigma": 1.65,
+        "tint": [
+          0.94,
+          1.03,
+          0.91
+        ],
+        "title": "Rain \u00b7 reflected glare",
+        "width": 117,
+        "yaw": 0.17
+      },
+      "sha256": {
+        "detection/syn-6dc557bfb573-wet.json": "540ae8a76ef6c1e2110c44092065effd055eb93ccabac1f337e675ddb1e42872",
+        "images/syn-6dc557bfb573-wet.png": "3d623601d3199ec51aa45d116b221c57c5ba7e101194a8479cfa35bf40bd2e48",
+        "masks/syn-6dc557bfb573-wet.png": "4dc52efa082d9258b5b5796430d1a6844641a4f78b54e5c60a04788378a4c110",
+        "ocr/syn-6dc557bfb573-wet.json": "7feec1d8c9e9aabd157d9afbe247affa15ccb8b1c385ccc3c72bb6b72dd5fac0",
+        "yolo/syn-6dc557bfb573-wet.txt": "b38e38eb78be503cce5203b20e39dbc65a441865f15e2295f4c1b2843d7c6b66"
+      }
+    },
+    {
+      "family": 0,
+      "group": "6dc557bfb573",
+      "id": "syn-6dc557bfb573-shadow",
+      "layout": "double",
+      "parent": "6dc557bfb573",
+      "partition": "train",
+      "profile": "shadow",
+      "projected_corners": [
+        [
+          17.23,
+          63.9
+        ],
+        [
+          338.49,
+          21.75
+        ],
+        [
+          377.46,
+          205.09
+        ],
+        [
+          66.83,
+          297.25
+        ]
+      ],
+      "seed": 3187537984,
+      "settings": {
+        "jpeg": 56,
+        "key": "shadow",
+        "motion": 3,
+        "noise": 4,
+        "roll": -6,
+        "shift": 4,
+        "sigma": 1.2,
+        "tint": [
+          0.97,
+          1.01,
+          1.06
+        ],
+        "title": "Oblique \u00b7 cast shadow",
+        "width": 126,
+        "yaw": -0.24
+      },
+      "sha256": {
+        "detection/syn-6dc557bfb573-shadow.json": "52e33d9309c42c201b2f0ebebd13adfeae89e51439951ac35cfbcdc65c0d661f",
+        "images/syn-6dc557bfb573-shadow.png": "b9c2101c0724c7ef26dd6fa900ee59e29de8dd052366ad479dad8c1a560404b7",
+        "masks/syn-6dc557bfb573-shadow.png": "f58f1d1dc67b3462603a537214e95481990ce6d3d3ee441628aa95b1bbfb91f4",
+        "ocr/syn-6dc557bfb573-shadow.json": "35f73b21ae7cd299377d69cbcd9d9310d2965b1c2ec04503f9f18b6697bd1b18",
+        "yolo/syn-6dc557bfb573-shadow.txt": "6317f1fceaef11e6d3a7cf77c4ad013bb601a63f58dfe4200eef4cc8f8acc4b7"
+      }
+    },
+    {
+      "family": 0,
+      "group": "6dc557bfb573",
+      "id": "syn-6dc557bfb573-edge",
+      "layout": "double",
+      "parent": "6dc557bfb573",
+      "partition": "train",
+      "profile": "edge",
+      "projected_corners": [
+        [
+          54.06,
+          57.63
+        ],
+        [
+          375.37,
+          24.18
+        ],
+        [
+          394.4,
+          241.67
+        ],
+        [
+          72.16,
+          264.52
+        ]
+      ],
+      "seed": 47957413,
+      "settings": {
+        "jpeg": 45,
+        "key": "edge",
+        "motion": 5,
+        "noise": 6,
+        "roll": 1,
+        "shift": 28,
+        "sigma": 2.1,
+        "tint": [
+          0.74,
+          0.94,
+          1.02
+        ],
+        "title": "Dim \u00b7 edge obstruction",
+        "width": 90,
+        "yaw": 0.05
+      },
+      "sha256": {
+        "detection/syn-6dc557bfb573-edge.json": "69e2d8ca56fd16661e4ee9d536e92c1f8a9a061be4255030c71586cad8296d51",
+        "images/syn-6dc557bfb573-edge.png": "fdf654f9ba5cc507df77f1f954bcea0f89dfb1037ed9f0c639a1d9f8c2bdbfab",
+        "masks/syn-6dc557bfb573-edge.png": "a96eb8a5d89cbe19108789a3d8b1ab38df5b18638393cf5f29786214f0cfcaaa",
+        "ocr/syn-6dc557bfb573-edge.json": "b34819bdc9c549e8ace6b18a1fe045af60920cd7aed8db5e4ea05687cda45deb",
+        "yolo/syn-6dc557bfb573-edge.txt": "f19c053bc68778d09dc12bb305f850cd94b500392ec6daf65c5b5f38063a3f00"
+      }
+    },
+    {
+      "family": 0,
+      "group": "ddc092507f23",
+      "id": "syn-ddc092507f23-day",
+      "layout": "single",
+      "parent": "ddc092507f23",
+      "partition": "test",
+      "profile": "day",
+      "projected_corners": [
+        [
+          16.88,
+          90.23
+        ],
+        [
+          392.87,
+          93.79
+        ],
+        [
+          391.07,
+          196.77
+        ],
+        [
+          15.18,
+          187.21
+        ]
+      ],
+      "seed": 219997769,
+      "settings": {
+        "jpeg": 72,
+        "key": "day",
+        "motion": 1,
+        "noise": 3,
+        "roll": 1,
+        "shift": 8,
+        "sigma": 1.4,
+        "tint": [
+          0.96,
+          1.03,
+          1.01
+        ],
+        "title": "Daylight \u00b7 tight crop",
+        "width": 142,
+        "yaw": 0.06
+      },
+      "sha256": {
+        "detection/syn-ddc092507f23-day.json": "6b5fac239dea91b6c2d982ac2ce6c690f8e82ddeeed1cfbda3c5ec726c2b8920",
+        "images/syn-ddc092507f23-day.png": "c57c132776380e58ef6fe4deda72242785a51d2cc0c8417141dfa327f92367b1",
+        "masks/syn-ddc092507f23-day.png": "74f691a90b54b39bc8bdbdf44aa401e26d2bbbb4f1c8d5773e2960a54738859a",
+        "ocr/syn-ddc092507f23-day.json": "2b7080f9d5031c6b05b8516687b669b4d7819bdb0b72d7036f13cf856dc25931",
+        "yolo/syn-ddc092507f23-day.txt": "4ea161576c9d705c0cea1c850473ec73c15eb4fd3406a3fad0b86f0eb428fcd6"
+      }
+    },
+    {
+      "family": 0,
+      "group": "ddc092507f23",
+      "id": "syn-ddc092507f23-night",
+      "layout": "single",
+      "parent": "ddc092507f23",
+      "partition": "test",
+      "profile": "night",
+      "projected_corners": [
+        [
+          7.12,
+          93.04
+        ],
+        [
+          383.14,
+          90.98
+        ],
+        [
+          384.8,
+          186.46
+        ],
+        [
+          8.94,
+          197.52
+        ]
+      ],
+      "seed": 1708640198,
+      "settings": {
+        "jpeg": 46,
+        "key": "night",
+        "motion": 3,
+        "noise": 5,
+        "roll": -1,
+        "shift": 0,
+        "sigma": 3.5,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "title": "Monochrome \u00b7 bloom",
+        "width": 76,
+        "yaw": -0.09
+      },
+      "sha256": {
+        "detection/syn-ddc092507f23-night.json": "193aa1b5e1be2beb4bb0edf302b139fa929f236e7dfc716b85b7c5b16c076de5",
+        "images/syn-ddc092507f23-night.png": "c2dcbb8478d01985ac5b37478d3e281ac6c1bab4fe75b026e660ee22d879d80c",
+        "masks/syn-ddc092507f23-night.png": "e4fb1b131efcebe804186052d0441ea40ce0ab5cb055d0c5f199a942226efa3c",
+        "ocr/syn-ddc092507f23-night.json": "f197cb9d5cfe5beafecad98f6f520dded173a523e3f7fe3b4676739c4f1b3bcb",
+        "yolo/syn-ddc092507f23-night.txt": "e6d3c72437c3aa217542c1f0cbd90f6c14c994d7ea29402508397ac3b5102960"
+      }
+    },
+    {
+      "family": 0,
+      "group": "ddc092507f23",
+      "id": "syn-ddc092507f23-motion",
+      "layout": "single",
+      "parent": "ddc092507f23",
+      "partition": "test",
+      "profile": "motion",
+      "projected_corners": [
+        [
+          6.04,
+          78.98
+        ],
+        [
+          381.19,
+          105.15
+        ],
+        [
+          376.3,
+          198.53
+        ],
+        [
+          0.47,
+          185.34
+        ]
+      ],
+      "seed": 2361269134,
+      "settings": {
+        "jpeg": 38,
+        "key": "motion",
+        "motion": 11,
+        "noise": 5,
+        "roll": 3,
+        "shift": -5,
+        "sigma": 1.8,
+        "tint": [
+          0.69,
+          0.93,
+          1.13
+        ],
+        "title": "Motion \u00b7 low resolution",
+        "width": 82,
+        "yaw": -0.13
+      },
+      "sha256": {
+        "detection/syn-ddc092507f23-motion.json": "a5920d789c4dd28248e4f6d73bc3e8ced1f2e20cc8249d437411d1a640f7010d",
+        "images/syn-ddc092507f23-motion.png": "f56f275a8608bf2c62e6f7bf790f0ae40a8e95d6147c0e66377016d34a3114af",
+        "masks/syn-ddc092507f23-motion.png": "c032f96d04eafde4c87715afe8d06f8a8e0e0b633226b84948e6322f8ae315f7",
+        "ocr/syn-ddc092507f23-motion.json": "e20f7723c276480e2e64287633810a286ed7c331329eb3a2f6ea24c756b74104",
+        "yolo/syn-ddc092507f23-motion.txt": "483e2b47ac793a43f7f8ac0d92243a9ff33ce168a25fc1a80ab26ac268909181"
+      }
+    },
+    {
+      "family": 0,
+      "group": "ddc092507f23",
+      "id": "syn-ddc092507f23-wet",
+      "layout": "single",
+      "parent": "ddc092507f23",
+      "partition": "test",
+      "profile": "wet",
+      "projected_corners": [
+        [
+          14.98,
+          73.68
+        ],
+        [
+          389.21,
+          111.07
+        ],
+        [
+          375.99,
+          218.76
+        ],
+        [
+          3.83,
+          164.5
+        ]
+      ],
+      "seed": 2122711050,
+      "settings": {
+        "jpeg": 43,
+        "key": "wet",
+        "motion": 3,
+        "noise": 8,
+        "roll": 7,
+        "shift": 0,
+        "sigma": 1.65,
+        "tint": [
+          0.94,
+          1.03,
+          0.91
+        ],
+        "title": "Rain \u00b7 reflected glare",
+        "width": 117,
+        "yaw": 0.17
+      },
+      "sha256": {
+        "detection/syn-ddc092507f23-wet.json": "039dfb720b329696ffaa8409b94e124a97bd08bf915557cc07e60ea36951d130",
+        "images/syn-ddc092507f23-wet.png": "43d5275610af64ad6b06ac180b269f8d55de236502b32f51e90bb219c3b3763f",
+        "masks/syn-ddc092507f23-wet.png": "016816c34ce5ca3680bb213d41ad04506f30c20d027fe4aa93c487c49fee287e",
+        "ocr/syn-ddc092507f23-wet.json": "c9a43e7627a1f798ed9c5035bfbdc1d55817a3acd393a48db51ea880bb8e5ce2",
+        "yolo/syn-ddc092507f23-wet.txt": "97f04cdff2556b36b291bada6bf5db25f52257c5d09249bba1b8129c600bdb94"
+      }
+    },
+    {
+      "family": 0,
+      "group": "ddc092507f23",
+      "id": "syn-ddc092507f23-shadow",
+      "layout": "single",
+      "parent": "ddc092507f23",
+      "partition": "test",
+      "profile": "shadow",
+      "projected_corners": [
+        [
+          7.18,
+          105.96
+        ],
+        [
+          382.37,
+          78.59
+        ],
+        [
+          391.57,
+          166.11
+        ],
+        [
+          18.88,
+          217.34
+        ]
+      ],
+      "seed": 1202559206,
+      "settings": {
+        "jpeg": 56,
+        "key": "shadow",
+        "motion": 3,
+        "noise": 4,
+        "roll": -6,
+        "shift": 4,
+        "sigma": 1.2,
+        "tint": [
+          0.97,
+          1.01,
+          1.06
+        ],
+        "title": "Oblique \u00b7 cast shadow",
+        "width": 126,
+        "yaw": -0.24
+      },
+      "sha256": {
+        "detection/syn-ddc092507f23-shadow.json": "4da60a23e592480e3408dc5886f9d5df6bda428791acee38d27b40e7b6164e7b",
+        "images/syn-ddc092507f23-shadow.png": "1b3cb81ff5e279a4f972944dc322974069d4b9667056ba9c15fa2a3124b3f20a",
+        "masks/syn-ddc092507f23-shadow.png": "df316f74643f34b853f596f09656b300c72d6283426a0589754db814b94c0c3d",
+        "ocr/syn-ddc092507f23-shadow.json": "5e46f9ef955dff8b64b183efae4d4f4716b9c43e775a0b24bec353b0b24bec90",
+        "yolo/syn-ddc092507f23-shadow.txt": "2dfea37b6088498dc5a54b4e4d9d20239ddaf8c5116788d9ca23b6236669eca9"
+      }
+    },
+    {
+      "family": 0,
+      "group": "ddc092507f23",
+      "id": "syn-ddc092507f23-edge",
+      "layout": "single",
+      "parent": "ddc092507f23",
+      "partition": "test",
+      "profile": "edge",
+      "projected_corners": [
+        [
+          36.88,
+          89.98
+        ],
+        [
+          412.87,
+          94.04
+        ],
+        [
+          411.08,
+          196.52
+        ],
+        [
+          35.18,
+          187.46
+        ]
+      ],
+      "seed": 1476477937,
+      "settings": {
+        "jpeg": 45,
+        "key": "edge",
+        "motion": 5,
+        "noise": 6,
+        "roll": 1,
+        "shift": 28,
+        "sigma": 2.1,
+        "tint": [
+          0.74,
+          0.94,
+          1.02
+        ],
+        "title": "Dim \u00b7 edge obstruction",
+        "width": 90,
+        "yaw": 0.05
+      },
+      "sha256": {
+        "detection/syn-ddc092507f23-edge.json": "b4d1b5311557a5c25b7bfb2a820fec6e2f887a7181fb97bf2453be749d0ac0cf",
+        "images/syn-ddc092507f23-edge.png": "3f215765c0aa29d178f3fef1c40667924eac89ef56bdc87ade2cb7c40ca036f9",
+        "masks/syn-ddc092507f23-edge.png": "129e026126438a7a579072f8de6af6acdcac3c74d348ab34ae62c315c7a93eba",
+        "ocr/syn-ddc092507f23-edge.json": "d960d35e8bc57797e1c40128642ee576fb39f942d55c1c734b45ac05886482e3",
+        "yolo/syn-ddc092507f23-edge.txt": "0bea89becd1764f35f15619c3cc15be4c3e3d28e1e52e4c770f562eeace5389c"
+      }
+    }
+  ],
+  "schema": "vn-lpr-v1",
+  "synthetic": true
+}

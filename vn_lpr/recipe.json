@@ -1,0 +1,12 @@
+{
+  "recipe":"crop-study-v2", "seed":42173,
+  "parents":[["QX","double",-2],["ZY","double",4],["XK","double",-6],["YQ","single",0]],
+  "profiles":[
+    {"key":"day","title":"Daylight · tight crop","width":142,"jpeg":72,"sigma":1.4,"motion":1,"noise":3,"tint":[0.96,1.03,1.01],"yaw":0.06,"roll":1,"shift":8},
+    {"key":"night","title":"Monochrome · bloom","width":76,"jpeg":46,"sigma":3.5,"motion":3,"noise":5,"tint":[1,1,1],"yaw":-0.09,"roll":-1,"shift":0},
+    {"key":"motion","title":"Motion · low resolution","width":82,"jpeg":38,"sigma":1.8,"motion":11,"noise":5,"tint":[0.69,0.93,1.13],"yaw":-0.13,"roll":3,"shift":-5},
+    {"key":"wet","title":"Rain · reflected glare","width":117,"jpeg":43,"sigma":1.65,"motion":3,"noise":8,"tint":[0.94,1.03,0.91],"yaw":0.17,"roll":7,"shift":0},
+    {"key":"shadow","title":"Oblique · cast shadow","width":126,"jpeg":56,"sigma":1.2,"motion":3,"noise":4,"tint":[0.97,1.01,1.06],"yaw":-0.24,"roll":-6,"shift":4},
+    {"key":"edge","title":"Dim · edge obstruction","width":90,"jpeg":45,"sigma":2.1,"motion":5,"noise":6,"tint":[0.74,0.94,1.02],"yaw":0.05,"roll":1,"shift":28}
+  ]
+}

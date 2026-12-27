@@ -1,0 +1,5224 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>VN-LPR · Camera study 02</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1480px;color:#103138;background:#edf1ed;
+font:16px/1.5 system-ui}h1{font-size:clamp(32px,4vw,58px);letter-spacing:-.05em;line-height:1.1;margin:16px 0}
+small{font-size:14px;color:#14645d}p{max-width:74ch}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{padding:14px 0;position:sticky;top:0;background:#edf1ed;border-bottom:1px solid #abc1b9;z-index:2}
+select{font:inherit;border:1px solid #a1bbb6;padding:6px;background:white;border-radius:5px}
+.row{justify-content:space-between}main{margin-top:18px;display:grid;gap:14px;
+grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr))}
+article{background:white;padding:14px;border-radius:10px;min-width:0;align-self:start}
+svg{width:100%;display:block;margin:12px 0}rect{fill:transparent;stroke-width:1.5}
+body:not(.boxes) rect{display:none}summary,a{cursor:pointer;color:#07625d}pre{font-size:13px;
+white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f3;padding:8px}code{font-size:18px}
+details{margin-top:10px}
+</style>
+<body><small>VN-LPR &nbsp; / &nbsp; STUDY 02 &nbsp; / &nbsp; RESEARCH ALPHA</small>
+<h1>Camera conditions</h1><p>24 fictional crops · 4 parents · 6 conditions. Green boxes mark projected
+glyphs. Amber marks partial geometric visibility. Hover over a box for its character and visible fraction.
+Blur and bloom can extend beyond the boxes. Width denotes the simulated sampling step before enlargement.</p>
+<details><summary>Configuration and class order</summary><pre>[
+  {
+    &quot;families&quot;: 1,
+    &quot;parents&quot;: [
+      [
+        &quot;QX&quot;,
+        &quot;double&quot;,
+        -2
+      ],
+      [
+        &quot;ZY&quot;,
+        &quot;double&quot;,
+        4
+      ],
+      [
+        &quot;XK&quot;,
+        &quot;double&quot;,
+        -6
+      ],
+      [
+        &quot;YQ&quot;,
+        &quot;single&quot;,
+        0
+      ]
+    ],
+    &quot;profiles&quot;: [
+      {
+        &quot;jpeg&quot;: 72,
+        &quot;key&quot;: &quot;day&quot;,
+        &quot;motion&quot;: 1,
+        &quot;noise&quot;: 3,
+        &quot;roll&quot;: 1,
+        &quot;shift&quot;: 8,
+        &quot;sigma&quot;: 1.4,
+        &quot;tint&quot;: [
+          0.96,
+          1.03,
+          1.01
+        ],
+        &quot;title&quot;: &quot;Daylight \u00b7 tight crop&quot;,
+        &quot;width&quot;: 142,
+        &quot;yaw&quot;: 0.06
+      },
+      {
+        &quot;jpeg&quot;: 46,
+        &quot;key&quot;: &quot;night&quot;,
+        &quot;motion&quot;: 3,
+        &quot;noise&quot;: 5,
+        &quot;roll&quot;: -1,
+        &quot;shift&quot;: 0,
+        &quot;sigma&quot;: 3.5,
+        &quot;tint&quot;: [
+          1,
+          1,
+          1
+        ],
+        &quot;title&quot;: &quot;Monochrome \u00b7 bloom&quot;,
+        &quot;width&quot;: 76,
+        &quot;yaw&quot;: -0.09
+      },
+      {
+        &quot;jpeg&quot;: 38,
+        &quot;key&quot;: &quot;motion&quot;,
+        &quot;motion&quot;: 11,
+        &quot;noise&quot;: 5,
+        &quot;roll&quot;: 3,
+        &quot;shift&quot;: -5,
+        &quot;sigma&quot;: 1.8,
+        &quot;tint&quot;: [
+          0.69,
+          0.93,
+          1.13
+        ],
+        &quot;title&quot;: &quot;Motion \u00b7 low resolution&quot;,
+        &quot;width&quot;: 82,
+        &quot;yaw&quot;: -0.13
+      },
+      {
+        &quot;jpeg&quot;: 43,
+        &quot;key&quot;: &quot;wet&quot;,
+        &quot;motion&quot;: 3,
+        &quot;noise&quot;: 8,
+        &quot;roll&quot;: 7,
+        &quot;shift&quot;: 0,
+        &quot;sigma&quot;: 1.65,
+        &quot;tint&quot;: [
+          0.94,
+          1.03,
+          0.91
+        ],
+        &quot;title&quot;: &quot;Rain \u00b7 reflected glare&quot;,
+        &quot;width&quot;: 117,
+        &quot;yaw&quot;: 0.17
+      },
+      {
+        &quot;jpeg&quot;: 56,
+        &quot;key&quot;: &quot;shadow&quot;,
+        &quot;motion&quot;: 3,
+        &quot;noise&quot;: 4,
+        &quot;roll&quot;: -6,
+        &quot;shift&quot;: 4,
+        &quot;sigma&quot;: 1.2,
+        &quot;tint&quot;: [
+          0.97,
+          1.01,
+          1.06
+        ],
+        &quot;title&quot;: &quot;Oblique \u00b7 cast shadow&quot;,
+        &quot;width&quot;: 126,
+        &quot;yaw&quot;: -0.24
+      },
+      {
+        &quot;jpeg&quot;: 45,
+        &quot;key&quot;: &quot;edge&quot;,
+        &quot;motion&quot;: 5,
+        &quot;noise&quot;: 6,
+        &quot;roll&quot;: 1,
+        &quot;shift&quot;: 28,
+        &quot;sigma&quot;: 2.1,
+        &quot;tint&quot;: [
+          0.74,
+          0.94,
+          1.02
+        ],
+        &quot;title&quot;: &quot;Dim \u00b7 edge obstruction&quot;,
+        &quot;width&quot;: 90,
+        &quot;yaw&quot;: 0.05
+      }
+    ],
+    &quot;recipe&quot;: &quot;crop-study-v2&quot;,
+    &quot;seed&quot;: 42173
+  },
+  [
+    &quot;0&quot;,
+    &quot;1&quot;,
+    &quot;2&quot;,
+    &quot;3&quot;,
+    &quot;4&quot;,
+    &quot;5&quot;,
+    &quot;6&quot;,
+    &quot;7&quot;,
+    &quot;8&quot;,
+    &quot;9&quot;,
+    &quot;K&quot;,
+    &quot;Q&quot;,
+    &quot;X&quot;,
+    &quot;Z&quot;,
+    &quot;Y&quot;
+  ]
+]</pre></details>
+<nav><select id="kind" aria-label="Condition"><option value="">All conditions</option><option value="day">Daylight · tight crop</option><option value="night">Monochrome · bloom</option><option value="motion">Motion · low resolution</option><option value="wet">Rain · reflected glare</option><option value="shadow">Oblique · cast shadow</option><option value="edge">Dim · edge obstruction</option></select>
+<select id="layout" aria-label="Layout"><option value="">Both layouts</option><option>double</option><option>single</option></select>
+<label><input type="checkbox" id="boxes"> Show annotations</label><b id="count">24 crops</b></nav>
+<main><article data-kind="day" data-layout="double">
+            <div class="row"><b>Daylight · tight crop</b><small>P01 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-baeb3d18e217-day.png" width="392" height="298"/><rect x="86" y="62" width="40" height="79" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="136" y="60" width="41" height="80" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="221" y="58" width="41" height="80" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="274" y="55" width="43" height="83" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="64" y="158" width="40" height="78" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="114" y="157" width="41" height="79" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="166" y="156" width="40" height="80" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="246" y="155" width="43" height="81" stroke="#00faaf"><title>1 · 100% geometric visibility</title></rect><rect x="301" y="154" width="42" height="82" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>QX6K99016</code><small>142 px · JPEG 72</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-baeb3d18e217-day.png">Ordinal mask</a> · <a href="samples/yolo/syn-baeb3d18e217-day.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 72,
+    &quot;key&quot;: &quot;day&quot;,
+    &quot;motion&quot;: 1,
+    &quot;noise&quot;: 3,
+    &quot;roll&quot;: 1,
+    &quot;shift&quot;: 8,
+    &quot;sigma&quot;: 1.4,
+    &quot;tint&quot;: [
+      0.96,
+      1.03,
+      1.01
+    ],
+    &quot;title&quot;: &quot;Daylight \u00b7 tight crop&quot;,
+    &quot;width&quot;: 142,
+    &quot;yaw&quot;: 0.06
+  },
+  {
+    &quot;display&quot;: &quot;QX-6K\n990.16&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-day&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;QX6K99016&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1954,
+        &quot;visible&quot;: 1954,
+        &quot;xyxy&quot;: [
+          86,
+          62,
+          126,
+          141
+        ]
+      },
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1760,
+        &quot;visible&quot;: 1760,
+        &quot;xyxy&quot;: [
+          136,
+          60,
+          177,
+          140
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2289,
+        &quot;visible&quot;: 2289,
+        &quot;xyxy&quot;: [
+          221,
+          58,
+          262,
+          138
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2179,
+        &quot;visible&quot;: 2179,
+        &quot;xyxy&quot;: [
+          274,
+          55,
+          317,
+          138
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2144,
+        &quot;visible&quot;: 2144,
+        &quot;xyxy&quot;: [
+          64,
+          158,
+          104,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2199,
+        &quot;visible&quot;: 2199,
+        &quot;xyxy&quot;: [
+          114,
+          157,
+          155,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2131,
+        &quot;visible&quot;: 2131,
+        &quot;xyxy&quot;: [
+          166,
+          156,
+          206,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 1,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2115,
+        &quot;visible&quot;: 2115,
+        &quot;xyxy&quot;: [
+          246,
+          155,
+          289,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2394,
+        &quot;visible&quot;: 2394,
+        &quot;xyxy&quot;: [
+          301,
+          154,
+          343,
+          236
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-baeb3d18e217-day&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;baeb3d18e217&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-day&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;baeb3d18e217&quot;,
+    &quot;partition&quot;: &quot;validation&quot;,
+    &quot;profile&quot;: &quot;day&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        40.72,
+        46.53
+      ],
+      [
+        363.56,
+        34.5
+      ],
+      [
+        367.39,
+        253.86
+      ],
+      [
+        44.33,
+        253.11
+      ]
+    ],
+    &quot;seed&quot;: 3900707512,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 72,
+      &quot;key&quot;: &quot;day&quot;,
+      &quot;motion&quot;: 1,
+      &quot;noise&quot;: 3,
+      &quot;roll&quot;: 1,
+      &quot;shift&quot;: 8,
+      &quot;sigma&quot;: 1.4,
+      &quot;tint&quot;: [
+        0.96,
+        1.03,
+        1.01
+      ],
+      &quot;title&quot;: &quot;Daylight \u00b7 tight crop&quot;,
+      &quot;width&quot;: 142,
+      &quot;yaw&quot;: 0.06
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-baeb3d18e217-day.json&quot;: &quot;5bcbbd4833e25a08f28e68d43f94def5b32c110dbf9e798d280f1354216f6853&quot;,
+      &quot;images/syn-baeb3d18e217-day.png&quot;: &quot;8e01537c1e88820eec8237a5073a93318ef4869ec9a7ffdf7c15da58246242fc&quot;,
+      &quot;masks/syn-baeb3d18e217-day.png&quot;: &quot;6dcd78ee76080ee251c096584bdc09b344b888f586b7c0902d813440c6e06af1&quot;,
+      &quot;ocr/syn-baeb3d18e217-day.json&quot;: &quot;60590932c94b925f26255b31b4c447afded87d8ef8f1363606e3539d5c0c399d&quot;,
+      &quot;yolo/syn-baeb3d18e217-day.txt&quot;: &quot;5d2ab2d1f0cf0c47854ee58c5644e492b61478c1743b3ce32f9d8797bc45d539&quot;
+    }
+  }
+]</pre></details></article><article data-kind="day" data-layout="double">
+            <div class="row"><b>Daylight · tight crop</b><small>P02 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-a3eacbdc424c-day.png" width="392" height="298"/><rect x="88" y="51" width="46" height="81" stroke="#00faaf"><title>Z · 100% geometric visibility</title></rect><rect x="145" y="55" width="40" height="80" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="225" y="62" width="43" height="81" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="276" y="64" width="48" height="85" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="59" y="145" width="42" height="78" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="109" y="149" width="41" height="80" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="160" y="154" width="42" height="80" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="239" y="161" width="44" height="83" stroke="#00faaf"><title>2 · 100% geometric visibility</title></rect><rect x="297" y="165" width="44" height="83" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>ZY6K86627</code><small>142 px · JPEG 72</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-a3eacbdc424c-day.png">Ordinal mask</a> · <a href="samples/yolo/syn-a3eacbdc424c-day.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 72,
+    &quot;key&quot;: &quot;day&quot;,
+    &quot;motion&quot;: 1,
+    &quot;noise&quot;: 3,
+    &quot;roll&quot;: 1,
+    &quot;shift&quot;: 8,
+    &quot;sigma&quot;: 1.4,
+    &quot;tint&quot;: [
+      0.96,
+      1.03,
+      1.01
+    ],
+    &quot;title&quot;: &quot;Daylight \u00b7 tight crop&quot;,
+    &quot;width&quot;: 142,
+    &quot;yaw&quot;: 0.06
+  },
+  {
+    &quot;display&quot;: &quot;ZY-6K\n866.27&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-day&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;ZY6K86627&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 13,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1730,
+        &quot;visible&quot;: 1730,
+        &quot;xyxy&quot;: [
+          88,
+          51,
+          134,
+          132
+        ]
+      },
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1409,
+        &quot;visible&quot;: 1409,
+        &quot;xyxy&quot;: [
+          145,
+          55,
+          185,
+          135
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2288,
+        &quot;visible&quot;: 2288,
+        &quot;xyxy&quot;: [
+          225,
+          62,
+          268,
+          143
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2167,
+        &quot;visible&quot;: 2167,
+        &quot;xyxy&quot;: [
+          276,
+          64,
+          324,
+          149
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2107,
+        &quot;visible&quot;: 2107,
+        &quot;xyxy&quot;: [
+          59,
+          145,
+          101,
+          223
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2147,
+        &quot;visible&quot;: 2147,
+        &quot;xyxy&quot;: [
+          109,
+          149,
+          150,
+          229
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2223,
+        &quot;visible&quot;: 2223,
+        &quot;xyxy&quot;: [
+          160,
+          154,
+          202,
+          234
+        ]
+      },
+      {
+        &quot;class_id&quot;: 2,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1900,
+        &quot;visible&quot;: 1900,
+        &quot;xyxy&quot;: [
+          239,
+          161,
+          283,
+          244
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1671,
+        &quot;visible&quot;: 1671,
+        &quot;xyxy&quot;: [
+          297,
+          165,
+          341,
+          248
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-day&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-day&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;day&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        52.12,
+        30.01
+      ],
+      [
+        374.45,
+        51.8
+      ],
+      [
+        355.32,
+        270.35
+      ],
+      [
+        34.11,
+        235.84
+      ]
+    ],
+    &quot;seed&quot;: 3480959453,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 72,
+      &quot;key&quot;: &quot;day&quot;,
+      &quot;motion&quot;: 1,
+      &quot;noise&quot;: 3,
+      &quot;roll&quot;: 1,
+      &quot;shift&quot;: 8,
+      &quot;sigma&quot;: 1.4,
+      &quot;tint&quot;: [
+        0.96,
+        1.03,
+        1.01
+      ],
+      &quot;title&quot;: &quot;Daylight \u00b7 tight crop&quot;,
+      &quot;width&quot;: 142,
+      &quot;yaw&quot;: 0.06
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-a3eacbdc424c-day.json&quot;: &quot;f864e88c8658d5b33cd418f1436bba0ab3a05a291733ed27ee6e59d05fd5f0eb&quot;,
+      &quot;images/syn-a3eacbdc424c-day.png&quot;: &quot;8360faba4328fc98c2ba0a9b8a40e63bb93605e68dc064035b1e692d315b8089&quot;,
+      &quot;masks/syn-a3eacbdc424c-day.png&quot;: &quot;ccfcb6bacd6559b20e658ecc224f9c6d6091cac2653ed8aedb883b604b721654&quot;,
+      &quot;ocr/syn-a3eacbdc424c-day.json&quot;: &quot;f96ffe4900170ff57ac543c809333c70bbc8d94230fea013381824e3ce35471a&quot;,
+      &quot;yolo/syn-a3eacbdc424c-day.txt&quot;: &quot;46b8c3c5137cb1cf650008b1c84faed32f01b6999c864d0b9c98c442515c8087&quot;
+    }
+  }
+]</pre></details></article><article data-kind="day" data-layout="double">
+            <div class="row"><b>Daylight · tight crop</b><small>P03 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-6dc557bfb573-day.png" width="392" height="298"/><rect x="80" y="67" width="46" height="82" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="131" y="62" width="46" height="83" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="215" y="53" width="46" height="83" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect><rect x="268" y="48" width="48" height="85" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="67" y="166" width="42" height="79" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="116" y="161" width="43" height="80" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="167" y="156" width="44" height="81" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="248" y="150" width="45" height="82" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="301" y="144" width="47" height="84" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>XK5K93305</code><small>142 px · JPEG 72</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-6dc557bfb573-day.png">Ordinal mask</a> · <a href="samples/yolo/syn-6dc557bfb573-day.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 72,
+    &quot;key&quot;: &quot;day&quot;,
+    &quot;motion&quot;: 1,
+    &quot;noise&quot;: 3,
+    &quot;roll&quot;: 1,
+    &quot;shift&quot;: 8,
+    &quot;sigma&quot;: 1.4,
+    &quot;tint&quot;: [
+      0.96,
+      1.03,
+      1.01
+    ],
+    &quot;title&quot;: &quot;Daylight \u00b7 tight crop&quot;,
+    &quot;width&quot;: 142,
+    &quot;yaw&quot;: 0.06
+  },
+  {
+    &quot;display&quot;: &quot;XK-5K\n933.05&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-day&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;XK5K93305&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1708,
+        &quot;visible&quot;: 1708,
+        &quot;xyxy&quot;: [
+          80,
+          67,
+          126,
+          149
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2009,
+        &quot;visible&quot;: 2009,
+        &quot;xyxy&quot;: [
+          131,
+          62,
+          177,
+          145
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2133,
+        &quot;visible&quot;: 2133,
+        &quot;xyxy&quot;: [
+          215,
+          53,
+          261,
+          136
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2169,
+        &quot;visible&quot;: 2169,
+        &quot;xyxy&quot;: [
+          268,
+          48,
+          316,
+          133
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2134,
+        &quot;visible&quot;: 2134,
+        &quot;xyxy&quot;: [
+          67,
+          166,
+          109,
+          245
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1823,
+        &quot;visible&quot;: 1823,
+        &quot;xyxy&quot;: [
+          116,
+          161,
+          159,
+          241
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1878,
+        &quot;visible&quot;: 1878,
+        &quot;xyxy&quot;: [
+          167,
+          156,
+          211,
+          237
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2215,
+        &quot;visible&quot;: 2215,
+        &quot;xyxy&quot;: [
+          248,
+          150,
+          293,
+          232
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2238,
+        &quot;visible&quot;: 2238,
+        &quot;xyxy&quot;: [
+          301,
+          144,
+          348,
+          228
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-6dc557bfb573-day&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;6dc557bfb573&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-day&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;6dc557bfb573&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;day&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        34.11,
+        58.16
+      ],
+      [
+        355.32,
+        23.65
+      ],
+      [
+        374.45,
+        242.2
+      ],
+      [
+        52.12,
+        263.99
+      ]
+    ],
+    &quot;seed&quot;: 3486367763,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 72,
+      &quot;key&quot;: &quot;day&quot;,
+      &quot;motion&quot;: 1,
+      &quot;noise&quot;: 3,
+      &quot;roll&quot;: 1,
+      &quot;shift&quot;: 8,
+      &quot;sigma&quot;: 1.4,
+      &quot;tint&quot;: [
+        0.96,
+        1.03,
+        1.01
+      ],
+      &quot;title&quot;: &quot;Daylight \u00b7 tight crop&quot;,
+      &quot;width&quot;: 142,
+      &quot;yaw&quot;: 0.06
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-6dc557bfb573-day.json&quot;: &quot;c87ce32a351ff064f4543fb905992904c4dc88364e4588b03276d13f0f4e258c&quot;,
+      &quot;images/syn-6dc557bfb573-day.png&quot;: &quot;101cadd65d938110fefdfa55ced9bdb9b170772918db42f36dae59e202a924bd&quot;,
+      &quot;masks/syn-6dc557bfb573-day.png&quot;: &quot;0eb87427df620ce65267da6df93206af2001ad6bcce694f9c4d9c347b174cdfb&quot;,
+      &quot;ocr/syn-6dc557bfb573-day.json&quot;: &quot;aa7932ba9b1be6b335b3c2eee58263fee8867e9f64588897df595bc4dd2f9da0&quot;,
+      &quot;yolo/syn-6dc557bfb573-day.txt&quot;: &quot;7784d217257e5cb0a99407c3588a5913e0abafe99b041ddb974d474b8fa02ae5&quot;
+    }
+  }
+]</pre></details></article><article data-kind="day" data-layout="single">
+            <div class="row"><b>Daylight · tight crop</b><small>P04 · single</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic single crop">
+            <image href="samples/images/syn-ddc092507f23-day.png" width="392" height="298"/><rect x="35" y="107" width="26" height="65" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="66" y="108" width="27" height="65" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="99" y="108" width="27" height="66" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="132" y="108" width="27" height="67" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="187" y="109" width="27" height="67" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="220" y="109" width="28" height="68" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="255" y="110" width="28" height="67" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect><rect x="309" y="111" width="27" height="68" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="344" y="111" width="28" height="68" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>YQ4K84765</code><small>142 px · JPEG 72</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-ddc092507f23-day.png">Ordinal mask</a> · <a href="samples/yolo/syn-ddc092507f23-day.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 72,
+    &quot;key&quot;: &quot;day&quot;,
+    &quot;motion&quot;: 1,
+    &quot;noise&quot;: 3,
+    &quot;roll&quot;: 1,
+    &quot;shift&quot;: 8,
+    &quot;sigma&quot;: 1.4,
+    &quot;tint&quot;: [
+      0.96,
+      1.03,
+      1.01
+    ],
+    &quot;title&quot;: &quot;Daylight \u00b7 tight crop&quot;,
+    &quot;width&quot;: 142,
+    &quot;yaw&quot;: 0.06
+  },
+  {
+    &quot;display&quot;: &quot;YQ4K-847.65&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-day&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;YQ4K84765&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 759,
+        &quot;visible&quot;: 759,
+        &quot;xyxy&quot;: [
+          35,
+          107,
+          61,
+          172
+        ]
+      },
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1066,
+        &quot;visible&quot;: 1066,
+        &quot;xyxy&quot;: [
+          66,
+          108,
+          93,
+          173
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 811,
+        &quot;visible&quot;: 811,
+        &quot;xyxy&quot;: [
+          99,
+          108,
+          126,
+          174
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1120,
+        &quot;visible&quot;: 1120,
+        &quot;xyxy&quot;: [
+          132,
+          108,
+          159,
+          175
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1259,
+        &quot;visible&quot;: 1259,
+        &quot;xyxy&quot;: [
+          187,
+          109,
+          214,
+          176
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 867,
+        &quot;visible&quot;: 867,
+        &quot;xyxy&quot;: [
+          220,
+          109,
+          248,
+          177
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 889,
+        &quot;visible&quot;: 889,
+        &quot;xyxy&quot;: [
+          255,
+          110,
+          283,
+          177
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1297,
+        &quot;visible&quot;: 1297,
+        &quot;xyxy&quot;: [
+          309,
+          111,
+          336,
+          179
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1269,
+        &quot;visible&quot;: 1269,
+        &quot;xyxy&quot;: [
+          344,
+          111,
+          372,
+          179
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-ddc092507f23-day&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;ddc092507f23&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-day&quot;,
+    &quot;layout&quot;: &quot;single&quot;,
+    &quot;parent&quot;: &quot;ddc092507f23&quot;,
+    &quot;partition&quot;: &quot;test&quot;,
+    &quot;profile&quot;: &quot;day&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        16.88,
+        90.23
+      ],
+      [
+        392.87,
+        93.79
+      ],
+      [
+        391.07,
+        196.77
+      ],
+      [
+        15.18,
+        187.21
+      ]
+    ],
+    &quot;seed&quot;: 219997769,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 72,
+      &quot;key&quot;: &quot;day&quot;,
+      &quot;motion&quot;: 1,
+      &quot;noise&quot;: 3,
+      &quot;roll&quot;: 1,
+      &quot;shift&quot;: 8,
+      &quot;sigma&quot;: 1.4,
+      &quot;tint&quot;: [
+        0.96,
+        1.03,
+        1.01
+      ],
+      &quot;title&quot;: &quot;Daylight \u00b7 tight crop&quot;,
+      &quot;width&quot;: 142,
+      &quot;yaw&quot;: 0.06
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-ddc092507f23-day.json&quot;: &quot;6b5fac239dea91b6c2d982ac2ce6c690f8e82ddeeed1cfbda3c5ec726c2b8920&quot;,
+      &quot;images/syn-ddc092507f23-day.png&quot;: &quot;c57c132776380e58ef6fe4deda72242785a51d2cc0c8417141dfa327f92367b1&quot;,
+      &quot;masks/syn-ddc092507f23-day.png&quot;: &quot;74f691a90b54b39bc8bdbdf44aa401e26d2bbbb4f1c8d5773e2960a54738859a&quot;,
+      &quot;ocr/syn-ddc092507f23-day.json&quot;: &quot;2b7080f9d5031c6b05b8516687b669b4d7819bdb0b72d7036f13cf856dc25931&quot;,
+      &quot;yolo/syn-ddc092507f23-day.txt&quot;: &quot;4ea161576c9d705c0cea1c850473ec73c15eb4fd3406a3fad0b86f0eb428fcd6&quot;
+    }
+  }
+]</pre></details></article><article data-kind="night" data-layout="double">
+            <div class="row"><b>Monochrome · bloom</b><small>P01 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-baeb3d18e217-night.png" width="392" height="298"/><rect x="81" y="61" width="45" height="83" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="135" y="59" width="46" height="83" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="222" y="58" width="42" height="79" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="272" y="56" width="43" height="79" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="61" y="162" width="45" height="83" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="116" y="159" width="45" height="82" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="170" y="156" width="43" height="81" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="250" y="151" width="43" height="79" stroke="#00faaf"><title>1 · 100% geometric visibility</title></rect><rect x="301" y="149" width="39" height="78" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>QX6K99016</code><small>76 px · JPEG 46</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-baeb3d18e217-night.png">Ordinal mask</a> · <a href="samples/yolo/syn-baeb3d18e217-night.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 46,
+    &quot;key&quot;: &quot;night&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 5,
+    &quot;roll&quot;: -1,
+    &quot;shift&quot;: 0,
+    &quot;sigma&quot;: 3.5,
+    &quot;tint&quot;: [
+      1,
+      1,
+      1
+    ],
+    &quot;title&quot;: &quot;Monochrome \u00b7 bloom&quot;,
+    &quot;width&quot;: 76,
+    &quot;yaw&quot;: -0.09
+  },
+  {
+    &quot;display&quot;: &quot;QX-6K\n990.16&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-night&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;QX6K99016&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2211,
+        &quot;visible&quot;: 2211,
+        &quot;xyxy&quot;: [
+          81,
+          61,
+          126,
+          144
+        ]
+      },
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1857,
+        &quot;visible&quot;: 1857,
+        &quot;xyxy&quot;: [
+          135,
+          59,
+          181,
+          142
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2169,
+        &quot;visible&quot;: 2169,
+        &quot;xyxy&quot;: [
+          222,
+          58,
+          264,
+          137
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1900,
+        &quot;visible&quot;: 1900,
+        &quot;xyxy&quot;: [
+          272,
+          56,
+          315,
+          135
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2515,
+        &quot;visible&quot;: 2515,
+        &quot;xyxy&quot;: [
+          61,
+          162,
+          106,
+          245
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2414,
+        &quot;visible&quot;: 2414,
+        &quot;xyxy&quot;: [
+          116,
+          159,
+          161,
+          241
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2165,
+        &quot;visible&quot;: 2165,
+        &quot;xyxy&quot;: [
+          170,
+          156,
+          213,
+          237
+        ]
+      },
+      {
+        &quot;class_id&quot;: 1,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1907,
+        &quot;visible&quot;: 1907,
+        &quot;xyxy&quot;: [
+          250,
+          151,
+          293,
+          230
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2031,
+        &quot;visible&quot;: 2031,
+        &quot;xyxy&quot;: [
+          301,
+          149,
+          340,
+          227
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-baeb3d18e217-night&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;baeb3d18e217&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-night&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;baeb3d18e217&quot;,
+    &quot;partition&quot;: &quot;validation&quot;,
+    &quot;profile&quot;: &quot;night&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        28.9,
+        44.31
+      ],
+      [
+        351.96,
+        36.98
+      ],
+      [
+        362.6,
+        240.12
+      ],
+      [
+        40.55,
+        266.59
+      ]
+    ],
+    &quot;seed&quot;: 1269287192,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 46,
+      &quot;key&quot;: &quot;night&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 5,
+      &quot;roll&quot;: -1,
+      &quot;shift&quot;: 0,
+      &quot;sigma&quot;: 3.5,
+      &quot;tint&quot;: [
+        1,
+        1,
+        1
+      ],
+      &quot;title&quot;: &quot;Monochrome \u00b7 bloom&quot;,
+      &quot;width&quot;: 76,
+      &quot;yaw&quot;: -0.09
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-baeb3d18e217-night.json&quot;: &quot;ccafab086fb02414bc79eab0a9ed4f2efb9d797ccb3d97643f5b09cdc21ff99f&quot;,
+      &quot;images/syn-baeb3d18e217-night.png&quot;: &quot;d1389a73304789255396f85fff9dd2c0056136f437649ebccbfcc295b51b2807&quot;,
+      &quot;masks/syn-baeb3d18e217-night.png&quot;: &quot;5be1f8fd069119960e8d5516fb57e3857fd22bb6e41c480e6eaa03fa7b6b70d9&quot;,
+      &quot;ocr/syn-baeb3d18e217-night.json&quot;: &quot;ddc7a9ff1f37c267ca6b6d3b6318d4e7a57badbfd2f1023a0d81cc6f9f16646a&quot;,
+      &quot;yolo/syn-baeb3d18e217-night.txt&quot;: &quot;6c3044e5ecb76a801e25dcfa16fd848a40ccd4cf00422785dbdae133322f05e0&quot;
+    }
+  }
+]</pre></details></article><article data-kind="night" data-layout="double">
+            <div class="row"><b>Monochrome · bloom</b><small>P02 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-a3eacbdc424c-night.png" width="392" height="298"/><rect x="85" y="51" width="47" height="84" stroke="#00faaf"><title>Z · 100% geometric visibility</title></rect><rect x="145" y="55" width="41" height="82" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="228" y="63" width="40" height="79" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="277" y="65" width="42" height="80" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="56" y="150" width="45" height="83" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="111" y="153" width="43" height="81" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="165" y="156" width="42" height="80" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="245" y="160" width="40" height="79" stroke="#00faaf"><title>2 · 100% geometric visibility</title></rect><rect x="298" y="161" width="39" height="78" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>ZY6K86627</code><small>76 px · JPEG 46</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-a3eacbdc424c-night.png">Ordinal mask</a> · <a href="samples/yolo/syn-a3eacbdc424c-night.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 46,
+    &quot;key&quot;: &quot;night&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 5,
+    &quot;roll&quot;: -1,
+    &quot;shift&quot;: 0,
+    &quot;sigma&quot;: 3.5,
+    &quot;tint&quot;: [
+      1,
+      1,
+      1
+    ],
+    &quot;title&quot;: &quot;Monochrome \u00b7 bloom&quot;,
+    &quot;width&quot;: 76,
+    &quot;yaw&quot;: -0.09
+  },
+  {
+    &quot;display&quot;: &quot;ZY-6K\n866.27&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-night&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;ZY6K86627&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 13,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1964,
+        &quot;visible&quot;: 1964,
+        &quot;xyxy&quot;: [
+          85,
+          51,
+          132,
+          135
+        ]
+      },
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1494,
+        &quot;visible&quot;: 1494,
+        &quot;xyxy&quot;: [
+          145,
+          55,
+          186,
+          137
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2155,
+        &quot;visible&quot;: 2155,
+        &quot;xyxy&quot;: [
+          228,
+          63,
+          268,
+          142
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1906,
+        &quot;visible&quot;: 1906,
+        &quot;xyxy&quot;: [
+          277,
+          65,
+          319,
+          145
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2490,
+        &quot;visible&quot;: 2490,
+        &quot;xyxy&quot;: [
+          56,
+          150,
+          101,
+          233
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2365,
+        &quot;visible&quot;: 2365,
+        &quot;xyxy&quot;: [
+          111,
+          153,
+          154,
+          234
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2260,
+        &quot;visible&quot;: 2260,
+        &quot;xyxy&quot;: [
+          165,
+          156,
+          207,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 2,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1737,
+        &quot;visible&quot;: 1737,
+        &quot;xyxy&quot;: [
+          245,
+          160,
+          285,
+          239
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1403,
+        &quot;visible&quot;: 1403,
+        &quot;xyxy&quot;: [
+          298,
+          161,
+          337,
+          239
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-night&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-night&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;night&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        40.55,
+        27.41
+      ],
+      [
+        362.6,
+        53.88
+      ],
+      [
+        351.96,
+        257.02
+      ],
+      [
+        28.9,
+        249.69
+      ]
+    ],
+    &quot;seed&quot;: 1888450580,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 46,
+      &quot;key&quot;: &quot;night&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 5,
+      &quot;roll&quot;: -1,
+      &quot;shift&quot;: 0,
+      &quot;sigma&quot;: 3.5,
+      &quot;tint&quot;: [
+        1,
+        1,
+        1
+      ],
+      &quot;title&quot;: &quot;Monochrome \u00b7 bloom&quot;,
+      &quot;width&quot;: 76,
+      &quot;yaw&quot;: -0.09
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-a3eacbdc424c-night.json&quot;: &quot;c05f5af8048ea3a1edea4d0b446472efc74da8aac6f09538c6404234c325f4e8&quot;,
+      &quot;images/syn-a3eacbdc424c-night.png&quot;: &quot;e7560c43b4a37c2f02dc1d26eb926226767f9484fa4fcbb456dbe1c0ced76abf&quot;,
+      &quot;masks/syn-a3eacbdc424c-night.png&quot;: &quot;d5d2eb5868c58298137550723ed4c49dbe994a0ab2db9435102a7032ceb136b0&quot;,
+      &quot;ocr/syn-a3eacbdc424c-night.json&quot;: &quot;487c901f19c6784b0927fa7972a9b77bffe78f90fd2d9a93e6beb6b5d5e28fa7&quot;,
+      &quot;yolo/syn-a3eacbdc424c-night.txt&quot;: &quot;ed066fe6d7cec500d4368a677b0c3058d22c83c4eb4763bc3d9962537d1e4dbe&quot;
+    }
+  }
+]</pre></details></article><article data-kind="night" data-layout="double">
+            <div class="row"><b>Monochrome · bloom</b><small>P03 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-6dc557bfb573-night.png" width="392" height="298"/><rect x="75" y="66" width="52" height="86" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="130" y="61" width="50" height="85" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="216" y="53" width="46" height="80" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect><rect x="266" y="48" width="47" height="81" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="63" y="170" width="49" height="83" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="118" y="161" width="47" height="84" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="171" y="155" width="47" height="82" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="252" y="147" width="44" height="78" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="300" y="139" width="45" height="79" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>XK5K93305</code><small>76 px · JPEG 46</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-6dc557bfb573-night.png">Ordinal mask</a> · <a href="samples/yolo/syn-6dc557bfb573-night.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 46,
+    &quot;key&quot;: &quot;night&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 5,
+    &quot;roll&quot;: -1,
+    &quot;shift&quot;: 0,
+    &quot;sigma&quot;: 3.5,
+    &quot;tint&quot;: [
+      1,
+      1,
+      1
+    ],
+    &quot;title&quot;: &quot;Monochrome \u00b7 bloom&quot;,
+    &quot;width&quot;: 76,
+    &quot;yaw&quot;: -0.09
+  },
+  {
+    &quot;display&quot;: &quot;XK-5K\n933.05&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-night&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;XK5K93305&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1937,
+        &quot;visible&quot;: 1937,
+        &quot;xyxy&quot;: [
+          75,
+          66,
+          127,
+          152
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2136,
+        &quot;visible&quot;: 2136,
+        &quot;xyxy&quot;: [
+          130,
+          61,
+          180,
+          146
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2019,
+        &quot;visible&quot;: 2019,
+        &quot;xyxy&quot;: [
+          216,
+          53,
+          262,
+          133
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1906,
+        &quot;visible&quot;: 1906,
+        &quot;xyxy&quot;: [
+          266,
+          48,
+          313,
+          129
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2508,
+        &quot;visible&quot;: 2508,
+        &quot;xyxy&quot;: [
+          63,
+          170,
+          112,
+          253
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1998,
+        &quot;visible&quot;: 1998,
+        &quot;xyxy&quot;: [
+          118,
+          161,
+          165,
+          245
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1912,
+        &quot;visible&quot;: 1912,
+        &quot;xyxy&quot;: [
+          171,
+          155,
+          218,
+          237
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2014,
+        &quot;visible&quot;: 2014,
+        &quot;xyxy&quot;: [
+          252,
+          147,
+          296,
+          225
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1898,
+        &quot;visible&quot;: 1898,
+        &quot;xyxy&quot;: [
+          300,
+          139,
+          345,
+          218
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-6dc557bfb573-night&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;6dc557bfb573&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-night&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;6dc557bfb573&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;night&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        22.14,
+        56.22
+      ],
+      [
+        343.9,
+        26.37
+      ],
+      [
+        368.69,
+        228.27
+      ],
+      [
+        49.27,
+        277.14
+      ]
+    ],
+    &quot;seed&quot;: 948964561,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 46,
+      &quot;key&quot;: &quot;night&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 5,
+      &quot;roll&quot;: -1,
+      &quot;shift&quot;: 0,
+      &quot;sigma&quot;: 3.5,
+      &quot;tint&quot;: [
+        1,
+        1,
+        1
+      ],
+      &quot;title&quot;: &quot;Monochrome \u00b7 bloom&quot;,
+      &quot;width&quot;: 76,
+      &quot;yaw&quot;: -0.09
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-6dc557bfb573-night.json&quot;: &quot;9c9710168967a5bd240b5e2a1ef8a83a32c358eebedb431422d9a02b1ae2d99c&quot;,
+      &quot;images/syn-6dc557bfb573-night.png&quot;: &quot;dc17416e2447e2322811efa6f86d3699f2e5c79f7733cc574629db6e753054b9&quot;,
+      &quot;masks/syn-6dc557bfb573-night.png&quot;: &quot;44acdb487d3c845ed3e44c1b423950d0c5143a2c22f1aa07764a30aaba42d5c5&quot;,
+      &quot;ocr/syn-6dc557bfb573-night.json&quot;: &quot;7ed2556c834f5c25ff34d1c5aba20115d2238f17179c95a3280a9896917f1f2b&quot;,
+      &quot;yolo/syn-6dc557bfb573-night.txt&quot;: &quot;c647debf6cabcadca703d6b5f74735be001ee74ebd33e9f4cf0bb7eed83925ce&quot;
+    }
+  }
+]</pre></details></article><article data-kind="night" data-layout="single">
+            <div class="row"><b>Monochrome · bloom</b><small>P04 · single</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic single crop">
+            <image href="samples/images/syn-ddc092507f23-night.png" width="392" height="298"/><rect x="29" y="110" width="29" height="70" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="65" y="110" width="30" height="69" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="101" y="110" width="29" height="68" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="136" y="109" width="29" height="68" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="193" y="109" width="27" height="67" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="226" y="109" width="28" height="66" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="259" y="108" width="27" height="66" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect><rect x="310" y="108" width="26" height="65" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="341" y="108" width="26" height="64" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>YQ4K84765</code><small>76 px · JPEG 46</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-ddc092507f23-night.png">Ordinal mask</a> · <a href="samples/yolo/syn-ddc092507f23-night.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 46,
+    &quot;key&quot;: &quot;night&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 5,
+    &quot;roll&quot;: -1,
+    &quot;shift&quot;: 0,
+    &quot;sigma&quot;: 3.5,
+    &quot;tint&quot;: [
+      1,
+      1,
+      1
+    ],
+    &quot;title&quot;: &quot;Monochrome \u00b7 bloom&quot;,
+    &quot;width&quot;: 76,
+    &quot;yaw&quot;: -0.09
+  },
+  {
+    &quot;display&quot;: &quot;YQ4K-847.65&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-night&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;YQ4K84765&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 898,
+        &quot;visible&quot;: 898,
+        &quot;xyxy&quot;: [
+          29,
+          110,
+          58,
+          180
+        ]
+      },
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1241,
+        &quot;visible&quot;: 1241,
+        &quot;xyxy&quot;: [
+          65,
+          110,
+          95,
+          179
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 917,
+        &quot;visible&quot;: 917,
+        &quot;xyxy&quot;: [
+          101,
+          110,
+          130,
+          178
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1191,
+        &quot;visible&quot;: 1191,
+        &quot;xyxy&quot;: [
+          136,
+          109,
+          165,
+          177
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1251,
+        &quot;visible&quot;: 1251,
+        &quot;xyxy&quot;: [
+          193,
+          109,
+          220,
+          176
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 832,
+        &quot;visible&quot;: 832,
+        &quot;xyxy&quot;: [
+          226,
+          109,
+          254,
+          175
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 825,
+        &quot;visible&quot;: 825,
+        &quot;xyxy&quot;: [
+          259,
+          108,
+          286,
+          174
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1148,
+        &quot;visible&quot;: 1148,
+        &quot;xyxy&quot;: [
+          310,
+          108,
+          336,
+          173
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1022,
+        &quot;visible&quot;: 1022,
+        &quot;xyxy&quot;: [
+          341,
+          108,
+          367,
+          172
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-ddc092507f23-night&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;ddc092507f23&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-night&quot;,
+    &quot;layout&quot;: &quot;single&quot;,
+    &quot;parent&quot;: &quot;ddc092507f23&quot;,
+    &quot;partition&quot;: &quot;test&quot;,
+    &quot;profile&quot;: &quot;night&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        7.12,
+        93.04
+      ],
+      [
+        383.14,
+        90.98
+      ],
+      [
+        384.8,
+        186.46
+      ],
+      [
+        8.94,
+        197.52
+      ]
+    ],
+    &quot;seed&quot;: 1708640198,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 46,
+      &quot;key&quot;: &quot;night&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 5,
+      &quot;roll&quot;: -1,
+      &quot;shift&quot;: 0,
+      &quot;sigma&quot;: 3.5,
+      &quot;tint&quot;: [
+        1,
+        1,
+        1
+      ],
+      &quot;title&quot;: &quot;Monochrome \u00b7 bloom&quot;,
+      &quot;width&quot;: 76,
+      &quot;yaw&quot;: -0.09
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-ddc092507f23-night.json&quot;: &quot;193aa1b5e1be2beb4bb0edf302b139fa929f236e7dfc716b85b7c5b16c076de5&quot;,
+      &quot;images/syn-ddc092507f23-night.png&quot;: &quot;c2dcbb8478d01985ac5b37478d3e281ac6c1bab4fe75b026e660ee22d879d80c&quot;,
+      &quot;masks/syn-ddc092507f23-night.png&quot;: &quot;e4fb1b131efcebe804186052d0441ea40ce0ab5cb055d0c5f199a942226efa3c&quot;,
+      &quot;ocr/syn-ddc092507f23-night.json&quot;: &quot;f197cb9d5cfe5beafecad98f6f520dded173a523e3f7fe3b4676739c4f1b3bcb&quot;,
+      &quot;yolo/syn-ddc092507f23-night.txt&quot;: &quot;e6d3c72437c3aa217542c1f0cbd90f6c14c994d7ea29402508397ac3b5102960&quot;
+    }
+  }
+]</pre></details></article><article data-kind="motion" data-layout="double">
+            <div class="row"><b>Motion · low resolution</b><small>P01 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-baeb3d18e217-motion.png" width="392" height="298"/><rect x="82" y="54" width="45" height="83" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="138" y="56" width="43" height="83" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="225" y="62" width="38" height="78" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="275" y="63" width="37" height="78" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="54" y="154" width="45" height="84" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="111" y="155" width="43" height="82" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="166" y="156" width="41" height="80" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="246" y="157" width="39" height="78" stroke="#00faaf"><title>1 · 100% geometric visibility</title></rect><rect x="295" y="158" width="37" height="76" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>QX6K99016</code><small>82 px · JPEG 38</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-baeb3d18e217-motion.png">Ordinal mask</a> · <a href="samples/yolo/syn-baeb3d18e217-motion.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 38,
+    &quot;key&quot;: &quot;motion&quot;,
+    &quot;motion&quot;: 11,
+    &quot;noise&quot;: 5,
+    &quot;roll&quot;: 3,
+    &quot;shift&quot;: -5,
+    &quot;sigma&quot;: 1.8,
+    &quot;tint&quot;: [
+      0.69,
+      0.93,
+      1.13
+    ],
+    &quot;title&quot;: &quot;Motion \u00b7 low resolution&quot;,
+    &quot;width&quot;: 82,
+    &quot;yaw&quot;: -0.13
+  },
+  {
+    &quot;display&quot;: &quot;QX-6K\n990.16&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-motion&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;QX6K99016&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2288,
+        &quot;visible&quot;: 2288,
+        &quot;xyxy&quot;: [
+          82,
+          54,
+          127,
+          137
+        ]
+      },
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1882,
+        &quot;visible&quot;: 1882,
+        &quot;xyxy&quot;: [
+          138,
+          56,
+          181,
+          139
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2125,
+        &quot;visible&quot;: 2125,
+        &quot;xyxy&quot;: [
+          225,
+          62,
+          263,
+          140
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1818,
+        &quot;visible&quot;: 1818,
+        &quot;xyxy&quot;: [
+          275,
+          63,
+          312,
+          141
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2627,
+        &quot;visible&quot;: 2627,
+        &quot;xyxy&quot;: [
+          54,
+          154,
+          99,
+          238
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2450,
+        &quot;visible&quot;: 2450,
+        &quot;xyxy&quot;: [
+          111,
+          155,
+          154,
+          237
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2162,
+        &quot;visible&quot;: 2162,
+        &quot;xyxy&quot;: [
+          166,
+          156,
+          207,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 1,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1858,
+        &quot;visible&quot;: 1858,
+        &quot;xyxy&quot;: [
+          246,
+          157,
+          285,
+          235
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1918,
+        &quot;visible&quot;: 1918,
+        &quot;xyxy&quot;: [
+          295,
+          158,
+          332,
+          234
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-baeb3d18e217-motion&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;baeb3d18e217&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-motion&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;baeb3d18e217&quot;,
+    &quot;partition&quot;: &quot;validation&quot;,
+    &quot;profile&quot;: &quot;motion&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        31.5,
+        30.78
+      ],
+      [
+        354.21,
+        50.26
+      ],
+      [
+        350.74,
+        249.38
+      ],
+      [
+        27.55,
+        257.59
+      ]
+    ],
+    &quot;seed&quot;: 1103300688,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 38,
+      &quot;key&quot;: &quot;motion&quot;,
+      &quot;motion&quot;: 11,
+      &quot;noise&quot;: 5,
+      &quot;roll&quot;: 3,
+      &quot;shift&quot;: -5,
+      &quot;sigma&quot;: 1.8,
+      &quot;tint&quot;: [
+        0.69,
+        0.93,
+        1.13
+      ],
+      &quot;title&quot;: &quot;Motion \u00b7 low resolution&quot;,
+      &quot;width&quot;: 82,
+      &quot;yaw&quot;: -0.13
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-baeb3d18e217-motion.json&quot;: &quot;60558ceca6c0aa4337df8fa2e85c7fe5ee6c299c2c56c61c27c6c08031ce64f5&quot;,
+      &quot;images/syn-baeb3d18e217-motion.png&quot;: &quot;d99757a576aa5e4c59e023b1eee2979b0022ed071d1b35ef9e341ca3989ad13c&quot;,
+      &quot;masks/syn-baeb3d18e217-motion.png&quot;: &quot;ed55b1dae66fb69818c20aef2fdfd41bcd1f402bc643461a98196a66c37d177c&quot;,
+      &quot;ocr/syn-baeb3d18e217-motion.json&quot;: &quot;0acea20a60d611feea562dd3e44316185b9ccebc1a410dfe912d619b1b4f3a7b&quot;,
+      &quot;yolo/syn-baeb3d18e217-motion.txt&quot;: &quot;d9e33ed35dcb6b78657696ddf09844d54708f735bdf4877595354886f7758175&quot;
+    }
+  }
+]</pre></details></article><article data-kind="motion" data-layout="double">
+            <div class="row"><b>Motion · low resolution</b><small>P02 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-a3eacbdc424c-motion.png" width="392" height="298"/><rect x="84" y="43" width="52" height="88" stroke="#00faaf"><title>Z · 100% geometric visibility</title></rect><rect x="149" y="51" width="41" height="85" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="228" y="67" width="42" height="79" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="275" y="73" width="45" height="81" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="47" y="142" width="50" height="84" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="104" y="149" width="47" height="82" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="159" y="155" width="44" height="80" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="237" y="164" width="43" height="79" stroke="#00faaf"><title>2 · 100% geometric visibility</title></rect><rect x="292" y="169" width="39" height="77" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>ZY6K86627</code><small>82 px · JPEG 38</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-a3eacbdc424c-motion.png">Ordinal mask</a> · <a href="samples/yolo/syn-a3eacbdc424c-motion.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 38,
+    &quot;key&quot;: &quot;motion&quot;,
+    &quot;motion&quot;: 11,
+    &quot;noise&quot;: 5,
+    &quot;roll&quot;: 3,
+    &quot;shift&quot;: -5,
+    &quot;sigma&quot;: 1.8,
+    &quot;tint&quot;: [
+      0.69,
+      0.93,
+      1.13
+    ],
+    &quot;title&quot;: &quot;Motion \u00b7 low resolution&quot;,
+    &quot;width&quot;: 82,
+    &quot;yaw&quot;: -0.13
+  },
+  {
+    &quot;display&quot;: &quot;ZY-6K\n866.27&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-motion&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;ZY6K86627&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 13,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2031,
+        &quot;visible&quot;: 2031,
+        &quot;xyxy&quot;: [
+          84,
+          43,
+          136,
+          131
+        ]
+      },
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1507,
+        &quot;visible&quot;: 1507,
+        &quot;xyxy&quot;: [
+          149,
+          51,
+          190,
+          136
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2112,
+        &quot;visible&quot;: 2112,
+        &quot;xyxy&quot;: [
+          228,
+          67,
+          270,
+          146
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1832,
+        &quot;visible&quot;: 1832,
+        &quot;xyxy&quot;: [
+          275,
+          73,
+          320,
+          154
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2599,
+        &quot;visible&quot;: 2599,
+        &quot;xyxy&quot;: [
+          47,
+          142,
+          97,
+          226
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2413,
+        &quot;visible&quot;: 2413,
+        &quot;xyxy&quot;: [
+          104,
+          149,
+          151,
+          231
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2263,
+        &quot;visible&quot;: 2263,
+        &quot;xyxy&quot;: [
+          159,
+          155,
+          203,
+          235
+        ]
+      },
+      {
+        &quot;class_id&quot;: 2,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1685,
+        &quot;visible&quot;: 1685,
+        &quot;xyxy&quot;: [
+          237,
+          164,
+          280,
+          243
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1344,
+        &quot;visible&quot;: 1344,
+        &quot;xyxy&quot;: [
+          292,
+          169,
+          331,
+          246
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-motion&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-motion&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;motion&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        44.53,
+        14.74
+      ],
+      [
+        363.43,
+        67.85
+      ],
+      [
+        339.16,
+        265.52
+      ],
+      [
+        16.88,
+        239.9
+      ]
+    ],
+    &quot;seed&quot;: 2569297845,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 38,
+      &quot;key&quot;: &quot;motion&quot;,
+      &quot;motion&quot;: 11,
+      &quot;noise&quot;: 5,
+      &quot;roll&quot;: 3,
+      &quot;shift&quot;: -5,
+      &quot;sigma&quot;: 1.8,
+      &quot;tint&quot;: [
+        0.69,
+        0.93,
+        1.13
+      ],
+      &quot;title&quot;: &quot;Motion \u00b7 low resolution&quot;,
+      &quot;width&quot;: 82,
+      &quot;yaw&quot;: -0.13
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-a3eacbdc424c-motion.json&quot;: &quot;c36a1572a80596f2d601ab0396b5ce279250dc4451b1ab7c8c83af5556a3f245&quot;,
+      &quot;images/syn-a3eacbdc424c-motion.png&quot;: &quot;16cd014b84bedd760d87313ff868b0582093d46902fb4fc781a49211307793d8&quot;,
+      &quot;masks/syn-a3eacbdc424c-motion.png&quot;: &quot;c615daca25a9ba9f19a2b458b395bc556b98bb72c27d3887c86560362d6f0deb&quot;,
+      &quot;ocr/syn-a3eacbdc424c-motion.json&quot;: &quot;b85c4b9ffaded74e95b7df595a24c15557312e7e980d6e32e1c3f2cc542ebfa9&quot;,
+      &quot;yolo/syn-a3eacbdc424c-motion.txt&quot;: &quot;406aafda15e0a38fda85d206a34dacce1a271608ccedd54e796e00e3ebcbf982&quot;
+    }
+  }
+]</pre></details></article><article data-kind="motion" data-layout="double">
+            <div class="row"><b>Motion · low resolution</b><small>P03 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-6dc557bfb573-motion.png" width="392" height="298"/><rect x="77" y="60" width="48" height="84" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="134" y="59" width="45" height="83" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="220" y="58" width="42" height="79" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect><rect x="270" y="57" width="41" height="78" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="57" y="162" width="47" height="84" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="114" y="158" width="44" height="83" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="168" y="155" width="43" height="82" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="249" y="152" width="40" height="78" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="297" y="148" width="39" height="77" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>XK5K93305</code><small>82 px · JPEG 38</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-6dc557bfb573-motion.png">Ordinal mask</a> · <a href="samples/yolo/syn-6dc557bfb573-motion.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 38,
+    &quot;key&quot;: &quot;motion&quot;,
+    &quot;motion&quot;: 11,
+    &quot;noise&quot;: 5,
+    &quot;roll&quot;: 3,
+    &quot;shift&quot;: -5,
+    &quot;sigma&quot;: 1.8,
+    &quot;tint&quot;: [
+      0.69,
+      0.93,
+      1.13
+    ],
+    &quot;title&quot;: &quot;Motion \u00b7 low resolution&quot;,
+    &quot;width&quot;: 82,
+    &quot;yaw&quot;: -0.13
+  },
+  {
+    &quot;display&quot;: &quot;XK-5K\n933.05&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-motion&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;XK5K93305&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2004,
+        &quot;visible&quot;: 2004,
+        &quot;xyxy&quot;: [
+          77,
+          60,
+          125,
+          144
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2161,
+        &quot;visible&quot;: 2161,
+        &quot;xyxy&quot;: [
+          134,
+          59,
+          179,
+          142
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1973,
+        &quot;visible&quot;: 1973,
+        &quot;xyxy&quot;: [
+          220,
+          58,
+          262,
+          137
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1838,
+        &quot;visible&quot;: 1838,
+        &quot;xyxy&quot;: [
+          270,
+          57,
+          311,
+          135
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2616,
+        &quot;visible&quot;: 2616,
+        &quot;xyxy&quot;: [
+          57,
+          162,
+          104,
+          246
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2031,
+        &quot;visible&quot;: 2031,
+        &quot;xyxy&quot;: [
+          114,
+          158,
+          158,
+          241
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1899,
+        &quot;visible&quot;: 1899,
+        &quot;xyxy&quot;: [
+          168,
+          155,
+          211,
+          237
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1952,
+        &quot;visible&quot;: 1952,
+        &quot;xyxy&quot;: [
+          249,
+          152,
+          289,
+          230
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1807,
+        &quot;visible&quot;: 1807,
+        &quot;xyxy&quot;: [
+          297,
+          148,
+          336,
+          225
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-6dc557bfb573-motion&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;6dc557bfb573&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-motion&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;6dc557bfb573&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;motion&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        23.79,
+        42.19
+      ],
+      [
+        347.07,
+        39.11
+      ],
+      [
+        357.49,
+        237.99
+      ],
+      [
+        35.66,
+        268.72
+      ]
+    ],
+    &quot;seed&quot;: 2337638266,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 38,
+      &quot;key&quot;: &quot;motion&quot;,
+      &quot;motion&quot;: 11,
+      &quot;noise&quot;: 5,
+      &quot;roll&quot;: 3,
+      &quot;shift&quot;: -5,
+      &quot;sigma&quot;: 1.8,
+      &quot;tint&quot;: [
+        0.69,
+        0.93,
+        1.13
+      ],
+      &quot;title&quot;: &quot;Motion \u00b7 low resolution&quot;,
+      &quot;width&quot;: 82,
+      &quot;yaw&quot;: -0.13
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-6dc557bfb573-motion.json&quot;: &quot;11a0ba11b89755f8173dc4180be06a02b36bc48e180b1cf3fb7d07ee3cf6a77e&quot;,
+      &quot;images/syn-6dc557bfb573-motion.png&quot;: &quot;1c1afec1be24d20de585f00563bfb5d1c67805da12c278552a0b4c1f1469a4f4&quot;,
+      &quot;masks/syn-6dc557bfb573-motion.png&quot;: &quot;4c0112ae4c555150404af2960af0fd90ec6ff16945f41f9df994f95baea7815b&quot;,
+      &quot;ocr/syn-6dc557bfb573-motion.json&quot;: &quot;994a940c52700fabfa5579d1791c9b9015e5a53a24cd0c39946b133262fc277f&quot;,
+      &quot;yolo/syn-6dc557bfb573-motion.txt&quot;: &quot;8a1e5b4e7685ca8f4c117989ee14d2e215809a2e52626aa1defa17181ba03f02&quot;
+    }
+  }
+]</pre></details></article><article data-kind="motion" data-layout="single">
+            <div class="row"><b>Motion · low resolution</b><small>P04 · single</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic single crop">
+            <image href="samples/images/syn-ddc092507f23-motion.png" width="392" height="298"/><rect x="27" y="99" width="30" height="71" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="62" y="102" width="31" height="69" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="98" y="104" width="30" height="69" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="133" y="106" width="31" height="69" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="191" y="110" width="28" height="66" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="224" y="112" width="27" height="66" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="259" y="114" width="26" height="65" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect><rect x="307" y="117" width="25" height="64" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="337" y="119" width="26" height="63" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>YQ4K84765</code><small>82 px · JPEG 38</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-ddc092507f23-motion.png">Ordinal mask</a> · <a href="samples/yolo/syn-ddc092507f23-motion.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 38,
+    &quot;key&quot;: &quot;motion&quot;,
+    &quot;motion&quot;: 11,
+    &quot;noise&quot;: 5,
+    &quot;roll&quot;: 3,
+    &quot;shift&quot;: -5,
+    &quot;sigma&quot;: 1.8,
+    &quot;tint&quot;: [
+      0.69,
+      0.93,
+      1.13
+    ],
+    &quot;title&quot;: &quot;Motion \u00b7 low resolution&quot;,
+    &quot;width&quot;: 82,
+    &quot;yaw&quot;: -0.13
+  },
+  {
+    &quot;display&quot;: &quot;YQ4K-847.65&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-motion&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;YQ4K84765&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 962,
+        &quot;visible&quot;: 962,
+        &quot;xyxy&quot;: [
+          27,
+          99,
+          57,
+          170
+        ]
+      },
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1291,
+        &quot;visible&quot;: 1291,
+        &quot;xyxy&quot;: [
+          62,
+          102,
+          93,
+          171
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 938,
+        &quot;visible&quot;: 938,
+        &quot;xyxy&quot;: [
+          98,
+          104,
+          128,
+          173
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1210,
+        &quot;visible&quot;: 1210,
+        &quot;xyxy&quot;: [
+          133,
+          106,
+          164,
+          175
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1241,
+        &quot;visible&quot;: 1241,
+        &quot;xyxy&quot;: [
+          191,
+          110,
+          219,
+          176
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 824,
+        &quot;visible&quot;: 824,
+        &quot;xyxy&quot;: [
+          224,
+          112,
+          251,
+          178
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 796,
+        &quot;visible&quot;: 796,
+        &quot;xyxy&quot;: [
+          259,
+          114,
+          285,
+          179
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1090,
+        &quot;visible&quot;: 1090,
+        &quot;xyxy&quot;: [
+          307,
+          117,
+          332,
+          181
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 987,
+        &quot;visible&quot;: 987,
+        &quot;xyxy&quot;: [
+          337,
+          119,
+          363,
+          182
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-ddc092507f23-motion&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;ddc092507f23&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-motion&quot;,
+    &quot;layout&quot;: &quot;single&quot;,
+    &quot;parent&quot;: &quot;ddc092507f23&quot;,
+    &quot;partition&quot;: &quot;test&quot;,
+    &quot;profile&quot;: &quot;motion&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        6.04,
+        78.98
+      ],
+      [
+        381.19,
+        105.15
+      ],
+      [
+        376.3,
+        198.53
+      ],
+      [
+        0.47,
+        185.34
+      ]
+    ],
+    &quot;seed&quot;: 2361269134,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 38,
+      &quot;key&quot;: &quot;motion&quot;,
+      &quot;motion&quot;: 11,
+      &quot;noise&quot;: 5,
+      &quot;roll&quot;: 3,
+      &quot;shift&quot;: -5,
+      &quot;sigma&quot;: 1.8,
+      &quot;tint&quot;: [
+        0.69,
+        0.93,
+        1.13
+      ],
+      &quot;title&quot;: &quot;Motion \u00b7 low resolution&quot;,
+      &quot;width&quot;: 82,
+      &quot;yaw&quot;: -0.13
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-ddc092507f23-motion.json&quot;: &quot;a5920d789c4dd28248e4f6d73bc3e8ced1f2e20cc8249d437411d1a640f7010d&quot;,
+      &quot;images/syn-ddc092507f23-motion.png&quot;: &quot;f56f275a8608bf2c62e6f7bf790f0ae40a8e95d6147c0e66377016d34a3114af&quot;,
+      &quot;masks/syn-ddc092507f23-motion.png&quot;: &quot;c032f96d04eafde4c87715afe8d06f8a8e0e0b633226b84948e6322f8ae315f7&quot;,
+      &quot;ocr/syn-ddc092507f23-motion.json&quot;: &quot;e20f7723c276480e2e64287633810a286ed7c331329eb3a2f6ea24c756b74104&quot;,
+      &quot;yolo/syn-ddc092507f23-motion.txt&quot;: &quot;483e2b47ac793a43f7f8ac0d92243a9ff33ce168a25fc1a80ab26ac268909181&quot;
+    }
+  }
+]</pre></details></article><article data-kind="wet" data-layout="double">
+            <div class="row"><b>Rain · reflected glare</b><small>P01 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-baeb3d18e217-wet.png" width="392" height="298"/><rect x="78" y="55" width="40" height="76" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="123" y="56" width="46" height="80" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="208" y="60" width="44" height="82" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="261" y="62" width="50" height="86" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="49" y="144" width="38" height="75" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="95" y="149" width="40" height="77" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="143" y="153" width="43" height="79" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="227" y="161" width="45" height="85" stroke="#00faaf"><title>1 · 100% geometric visibility</title></rect><rect x="280" y="166" width="47" height="85" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>QX6K99016</code><small>117 px · JPEG 43</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-baeb3d18e217-wet.png">Ordinal mask</a> · <a href="samples/yolo/syn-baeb3d18e217-wet.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 43,
+    &quot;key&quot;: &quot;wet&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 8,
+    &quot;roll&quot;: 7,
+    &quot;shift&quot;: 0,
+    &quot;sigma&quot;: 1.65,
+    &quot;tint&quot;: [
+      0.94,
+      1.03,
+      0.91
+    ],
+    &quot;title&quot;: &quot;Rain \u00b7 reflected glare&quot;,
+    &quot;width&quot;: 117,
+    &quot;yaw&quot;: 0.17
+  },
+  {
+    &quot;display&quot;: &quot;QX-6K\n990.16&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-wet&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;QX6K99016&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1744,
+        &quot;visible&quot;: 1744,
+        &quot;xyxy&quot;: [
+          78,
+          55,
+          118,
+          131
+        ]
+      },
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1665,
+        &quot;visible&quot;: 1665,
+        &quot;xyxy&quot;: [
+          123,
+          56,
+          169,
+          136
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2360,
+        &quot;visible&quot;: 2360,
+        &quot;xyxy&quot;: [
+          208,
+          60,
+          252,
+          142
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2357,
+        &quot;visible&quot;: 2357,
+        &quot;xyxy&quot;: [
+          261,
+          62,
+          311,
+          148
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1871,
+        &quot;visible&quot;: 1871,
+        &quot;xyxy&quot;: [
+          49,
+          144,
+          87,
+          219
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2026,
+        &quot;visible&quot;: 2026,
+        &quot;xyxy&quot;: [
+          95,
+          149,
+          135,
+          226
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2055,
+        &quot;visible&quot;: 2055,
+        &quot;xyxy&quot;: [
+          143,
+          153,
+          186,
+          232
+        ]
+      },
+      {
+        &quot;class_id&quot;: 1,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2262,
+        &quot;visible&quot;: 2262,
+        &quot;xyxy&quot;: [
+          227,
+          161,
+          272,
+          246
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2684,
+        &quot;visible&quot;: 2684,
+        &quot;xyxy&quot;: [
+          280,
+          166,
+          327,
+          251
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-baeb3d18e217-wet&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;baeb3d18e217&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-wet&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;baeb3d18e217&quot;,
+    &quot;partition&quot;: &quot;validation&quot;,
+    &quot;profile&quot;: &quot;wet&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        43.61,
+        35.85
+      ],
+      [
+        366.96,
+        45.96
+      ],
+      [
+        346.81,
+        276.19
+      ],
+      [
+        26.62,
+        230.0
+      ]
+    ],
+    &quot;seed&quot;: 2901496229,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 43,
+      &quot;key&quot;: &quot;wet&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 8,
+      &quot;roll&quot;: 7,
+      &quot;shift&quot;: 0,
+      &quot;sigma&quot;: 1.65,
+      &quot;tint&quot;: [
+        0.94,
+        1.03,
+        0.91
+      ],
+      &quot;title&quot;: &quot;Rain \u00b7 reflected glare&quot;,
+      &quot;width&quot;: 117,
+      &quot;yaw&quot;: 0.17
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-baeb3d18e217-wet.json&quot;: &quot;e3c341125116a1e8e550b9a5fb26b01dfaab5eefe779a446c510ab9e2ddafa9c&quot;,
+      &quot;images/syn-baeb3d18e217-wet.png&quot;: &quot;035feb5d8627bfde9380484f5205e2abbeb9d222fb72db477876539bffa6d7d5&quot;,
+      &quot;masks/syn-baeb3d18e217-wet.png&quot;: &quot;73ad9ebe5706c45355c06d8679f2eecdc8e66d883dfb18eb06b3ecd2de39e7ed&quot;,
+      &quot;ocr/syn-baeb3d18e217-wet.json&quot;: &quot;74abef8ac385483990d953b09ebad2fcaedb2b7033295c0b1e11ec9957af6ba6&quot;,
+      &quot;yolo/syn-baeb3d18e217-wet.txt&quot;: &quot;cc79f6aa79149c726d10b93127b2b273c85d51e11f68a66b88b13e8580d8e789&quot;
+    }
+  }
+]</pre></details></article><article data-kind="wet" data-layout="double">
+            <div class="row"><b>Rain · reflected glare</b><small>P02 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-a3eacbdc424c-wet.png" width="392" height="298"/><rect x="79" y="43" width="50" height="80" stroke="#00faaf"><title>Z · 100% geometric visibility</title></rect><rect x="139" y="50" width="39" height="80" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="211" y="64" width="48" height="81" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="261" y="70" width="58" height="89" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="44" y="131" width="43" height="75" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="89" y="140" width="44" height="77" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="137" y="150" width="46" height="79" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="213" y="166" width="52" height="86" stroke="#00faaf"><title>2 · 100% geometric visibility</title></rect><rect x="275" y="174" width="52" height="87" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>ZY6K86627</code><small>117 px · JPEG 43</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-a3eacbdc424c-wet.png">Ordinal mask</a> · <a href="samples/yolo/syn-a3eacbdc424c-wet.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 43,
+    &quot;key&quot;: &quot;wet&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 8,
+    &quot;roll&quot;: 7,
+    &quot;shift&quot;: 0,
+    &quot;sigma&quot;: 1.65,
+    &quot;tint&quot;: [
+      0.94,
+      1.03,
+      0.91
+    ],
+    &quot;title&quot;: &quot;Rain \u00b7 reflected glare&quot;,
+    &quot;width&quot;: 117,
+    &quot;yaw&quot;: 0.17
+  },
+  {
+    &quot;display&quot;: &quot;ZY-6K\n866.27&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-wet&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;ZY6K86627&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 13,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1550,
+        &quot;visible&quot;: 1550,
+        &quot;xyxy&quot;: [
+          79,
+          43,
+          129,
+          123
+        ]
+      },
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1333,
+        &quot;visible&quot;: 1333,
+        &quot;xyxy&quot;: [
+          139,
+          50,
+          178,
+          130
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2363,
+        &quot;visible&quot;: 2363,
+        &quot;xyxy&quot;: [
+          211,
+          64,
+          259,
+          145
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2361,
+        &quot;visible&quot;: 2361,
+        &quot;xyxy&quot;: [
+          261,
+          70,
+          319,
+          159
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1852,
+        &quot;visible&quot;: 1852,
+        &quot;xyxy&quot;: [
+          44,
+          131,
+          87,
+          206
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1990,
+        &quot;visible&quot;: 1990,
+        &quot;xyxy&quot;: [
+          89,
+          140,
+          133,
+          217
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2156,
+        &quot;visible&quot;: 2156,
+        &quot;xyxy&quot;: [
+          137,
+          150,
+          183,
+          229
+        ]
+      },
+      {
+        &quot;class_id&quot;: 2,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2020,
+        &quot;visible&quot;: 2020,
+        &quot;xyxy&quot;: [
+          213,
+          166,
+          265,
+          252
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1857,
+        &quot;visible&quot;: 1857,
+        &quot;xyxy&quot;: [
+          275,
+          174,
+          327,
+          261
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-wet&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-wet&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;wet&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        56.06,
+        20.53
+      ],
+      [
+        376.58,
+        64.39
+      ],
+      [
+        332.48,
+        291.25
+      ],
+      [
+        18.87,
+        211.84
+      ]
+    ],
+    &quot;seed&quot;: 4273868873,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 43,
+      &quot;key&quot;: &quot;wet&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 8,
+      &quot;roll&quot;: 7,
+      &quot;shift&quot;: 0,
+      &quot;sigma&quot;: 1.65,
+      &quot;tint&quot;: [
+        0.94,
+        1.03,
+        0.91
+      ],
+      &quot;title&quot;: &quot;Rain \u00b7 reflected glare&quot;,
+      &quot;width&quot;: 117,
+      &quot;yaw&quot;: 0.17
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-a3eacbdc424c-wet.json&quot;: &quot;cce34c50e703432689d481acc4b8a36880851884862498f777fc9e9cc946b416&quot;,
+      &quot;images/syn-a3eacbdc424c-wet.png&quot;: &quot;9b7515b5402d74051ea39d2fde166d6a86f72467a15e4001a657c2e7e80e0994&quot;,
+      &quot;masks/syn-a3eacbdc424c-wet.png&quot;: &quot;ca5b81dc189a20278ec7bc298cf73c78d826f418b5e7a488e38deeab50c4f3e5&quot;,
+      &quot;ocr/syn-a3eacbdc424c-wet.json&quot;: &quot;657c68479ad8b541f02b912d7d774e1c71223efb1770a2d46a0a66aeda14e864&quot;,
+      &quot;yolo/syn-a3eacbdc424c-wet.txt&quot;: &quot;c05fccf4a8ad969639f498395ee71f8c3066adb541d4cee9d2a8dfcb597d344a&quot;
+    }
+  }
+]</pre></details></article><article data-kind="wet" data-layout="double">
+            <div class="row"><b>Rain · reflected glare</b><small>P03 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-6dc557bfb573-wet.png" width="392" height="298"/><rect x="75" y="61" width="38" height="77" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="123" y="60" width="39" height="78" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="206" y="57" width="42" height="82" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect><rect x="260" y="56" width="45" height="84" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="53" y="153" width="36" height="75" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="99" y="154" width="38" height="77" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="148" y="155" width="40" height="80" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="229" y="157" width="43" height="83" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="285" y="158" width="46" height="86" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>XK5K93305</code><small>117 px · JPEG 43</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-6dc557bfb573-wet.png">Ordinal mask</a> · <a href="samples/yolo/syn-6dc557bfb573-wet.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 43,
+    &quot;key&quot;: &quot;wet&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 8,
+    &quot;roll&quot;: 7,
+    &quot;shift&quot;: 0,
+    &quot;sigma&quot;: 1.65,
+    &quot;tint&quot;: [
+      0.94,
+      1.03,
+      0.91
+    ],
+    &quot;title&quot;: &quot;Rain \u00b7 reflected glare&quot;,
+    &quot;width&quot;: 117,
+    &quot;yaw&quot;: 0.17
+  },
+  {
+    &quot;display&quot;: &quot;XK-5K\n933.05&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-wet&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;XK5K93305&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1534,
+        &quot;visible&quot;: 1534,
+        &quot;xyxy&quot;: [
+          75,
+          61,
+          113,
+          138
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1894,
+        &quot;visible&quot;: 1894,
+        &quot;xyxy&quot;: [
+          123,
+          60,
+          162,
+          138
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2191,
+        &quot;visible&quot;: 2191,
+        &quot;xyxy&quot;: [
+          206,
+          57,
+          248,
+          139
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2347,
+        &quot;visible&quot;: 2347,
+        &quot;xyxy&quot;: [
+          260,
+          56,
+          305,
+          140
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1879,
+        &quot;visible&quot;: 1879,
+        &quot;xyxy&quot;: [
+          53,
+          153,
+          89,
+          228
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1695,
+        &quot;visible&quot;: 1695,
+        &quot;xyxy&quot;: [
+          99,
+          154,
+          137,
+          231
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1841,
+        &quot;visible&quot;: 1841,
+        &quot;xyxy&quot;: [
+          148,
+          155,
+          188,
+          235
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2354,
+        &quot;visible&quot;: 2354,
+        &quot;xyxy&quot;: [
+          229,
+          157,
+          272,
+          240
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2503,
+        &quot;visible&quot;: 2503,
+        &quot;xyxy&quot;: [
+          285,
+          158,
+          331,
+          244
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-6dc557bfb573-wet&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;6dc557bfb573&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-wet&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;6dc557bfb573&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;wet&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        36.23,
+        46.75
+      ],
+      [
+        359.49,
+        34.28
+      ],
+      [
+        355.46,
+        265.35
+      ],
+      [
+        32.82,
+        241.61
+      ]
+    ],
+    &quot;seed&quot;: 1531180732,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 43,
+      &quot;key&quot;: &quot;wet&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 8,
+      &quot;roll&quot;: 7,
+      &quot;shift&quot;: 0,
+      &quot;sigma&quot;: 1.65,
+      &quot;tint&quot;: [
+        0.94,
+        1.03,
+        0.91
+      ],
+      &quot;title&quot;: &quot;Rain \u00b7 reflected glare&quot;,
+      &quot;width&quot;: 117,
+      &quot;yaw&quot;: 0.17
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-6dc557bfb573-wet.json&quot;: &quot;540ae8a76ef6c1e2110c44092065effd055eb93ccabac1f337e675ddb1e42872&quot;,
+      &quot;images/syn-6dc557bfb573-wet.png&quot;: &quot;3d623601d3199ec51aa45d116b221c57c5ba7e101194a8479cfa35bf40bd2e48&quot;,
+      &quot;masks/syn-6dc557bfb573-wet.png&quot;: &quot;4dc52efa082d9258b5b5796430d1a6844641a4f78b54e5c60a04788378a4c110&quot;,
+      &quot;ocr/syn-6dc557bfb573-wet.json&quot;: &quot;7feec1d8c9e9aabd157d9afbe247affa15ccb8b1c385ccc3c72bb6b72dd5fac0&quot;,
+      &quot;yolo/syn-6dc557bfb573-wet.txt&quot;: &quot;b38e38eb78be503cce5203b20e39dbc65a441865f15e2295f4c1b2843d7c6b66&quot;
+    }
+  }
+]</pre></details></article><article data-kind="wet" data-layout="single">
+            <div class="row"><b>Rain · reflected glare</b><small>P04 · single</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic single crop">
+            <image href="samples/images/syn-ddc092507f23-wet.png" width="392" height="298"/><rect x="30" y="91" width="23" height="63" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="54" y="95" width="27" height="63" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="83" y="98" width="26" height="65" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="112" y="101" width="33" height="67" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="167" y="108" width="31" height="66" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="200" y="111" width="29" height="69" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="238" y="114" width="31" height="69" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect><rect x="291" y="121" width="33" height="70" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="328" y="124" width="36" height="72" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>YQ4K84765</code><small>117 px · JPEG 43</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-ddc092507f23-wet.png">Ordinal mask</a> · <a href="samples/yolo/syn-ddc092507f23-wet.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 43,
+    &quot;key&quot;: &quot;wet&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 8,
+    &quot;roll&quot;: 7,
+    &quot;shift&quot;: 0,
+    &quot;sigma&quot;: 1.65,
+    &quot;tint&quot;: [
+      0.94,
+      1.03,
+      0.91
+    ],
+    &quot;title&quot;: &quot;Rain \u00b7 reflected glare&quot;,
+    &quot;width&quot;: 117,
+    &quot;yaw&quot;: 0.17
+  },
+  {
+    &quot;display&quot;: &quot;YQ4K-847.65&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-wet&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;YQ4K84765&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 656,
+        &quot;visible&quot;: 656,
+        &quot;xyxy&quot;: [
+          30,
+          91,
+          53,
+          154
+        ]
+      },
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 964,
+        &quot;visible&quot;: 964,
+        &quot;xyxy&quot;: [
+          54,
+          95,
+          81,
+          158
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 752,
+        &quot;visible&quot;: 752,
+        &quot;xyxy&quot;: [
+          83,
+          98,
+          109,
+          163
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1058,
+        &quot;visible&quot;: 1058,
+        &quot;xyxy&quot;: [
+          112,
+          101,
+          145,
+          168
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1244,
+        &quot;visible&quot;: 1244,
+        &quot;xyxy&quot;: [
+          167,
+          108,
+          198,
+          174
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 890,
+        &quot;visible&quot;: 890,
+        &quot;xyxy&quot;: [
+          200,
+          111,
+          229,
+          180
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 942,
+        &quot;visible&quot;: 942,
+        &quot;xyxy&quot;: [
+          238,
+          114,
+          269,
+          183
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1467,
+        &quot;visible&quot;: 1467,
+        &quot;xyxy&quot;: [
+          291,
+          121,
+          324,
+          191
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1427,
+        &quot;visible&quot;: 1427,
+        &quot;xyxy&quot;: [
+          328,
+          124,
+          364,
+          196
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-ddc092507f23-wet&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;ddc092507f23&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-wet&quot;,
+    &quot;layout&quot;: &quot;single&quot;,
+    &quot;parent&quot;: &quot;ddc092507f23&quot;,
+    &quot;partition&quot;: &quot;test&quot;,
+    &quot;profile&quot;: &quot;wet&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        14.98,
+        73.68
+      ],
+      [
+        389.21,
+        111.07
+      ],
+      [
+        375.99,
+        218.76
+      ],
+      [
+        3.83,
+        164.5
+      ]
+    ],
+    &quot;seed&quot;: 2122711050,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 43,
+      &quot;key&quot;: &quot;wet&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 8,
+      &quot;roll&quot;: 7,
+      &quot;shift&quot;: 0,
+      &quot;sigma&quot;: 1.65,
+      &quot;tint&quot;: [
+        0.94,
+        1.03,
+        0.91
+      ],
+      &quot;title&quot;: &quot;Rain \u00b7 reflected glare&quot;,
+      &quot;width&quot;: 117,
+      &quot;yaw&quot;: 0.17
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-ddc092507f23-wet.json&quot;: &quot;039dfb720b329696ffaa8409b94e124a97bd08bf915557cc07e60ea36951d130&quot;,
+      &quot;images/syn-ddc092507f23-wet.png&quot;: &quot;43d5275610af64ad6b06ac180b269f8d55de236502b32f51e90bb219c3b3763f&quot;,
+      &quot;masks/syn-ddc092507f23-wet.png&quot;: &quot;016816c34ce5ca3680bb213d41ad04506f30c20d027fe4aa93c487c49fee287e&quot;,
+      &quot;ocr/syn-ddc092507f23-wet.json&quot;: &quot;c9a43e7627a1f798ed9c5035bfbdc1d55817a3acd393a48db51ea880bb8e5ce2&quot;,
+      &quot;yolo/syn-ddc092507f23-wet.txt&quot;: &quot;97f04cdff2556b36b291bada6bf5db25f52257c5d09249bba1b8129c600bdb94&quot;
+    }
+  }
+]</pre></details></article><article data-kind="shadow" data-layout="double">
+            <div class="row"><b>Oblique · cast shadow</b><small>P01 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-baeb3d18e217-shadow.png" width="392" height="298"/><rect x="86" y="65" width="52" height="86" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="143" y="60" width="53" height="85" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="232" y="55" width="43" height="77" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="278" y="51" width="44" height="76" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="72" y="171" width="54" height="87" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="133" y="163" width="50" height="83" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="189" y="155" width="46" height="80" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="265" y="142" width="46" height="77" stroke="#00faaf"><title>1 · 100% geometric visibility</title></rect><rect x="313" y="137" width="38" height="73" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>QX6K99016</code><small>126 px · JPEG 56</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-baeb3d18e217-shadow.png">Ordinal mask</a> · <a href="samples/yolo/syn-baeb3d18e217-shadow.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 56,
+    &quot;key&quot;: &quot;shadow&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 4,
+    &quot;roll&quot;: -6,
+    &quot;shift&quot;: 4,
+    &quot;sigma&quot;: 1.2,
+    &quot;tint&quot;: [
+      0.97,
+      1.01,
+      1.06
+    ],
+    &quot;title&quot;: &quot;Oblique \u00b7 cast shadow&quot;,
+    &quot;width&quot;: 126,
+    &quot;yaw&quot;: -0.24
+  },
+  {
+    &quot;display&quot;: &quot;QX-6K\n990.16&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-shadow&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;QX6K99016&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2478,
+        &quot;visible&quot;: 2478,
+        &quot;xyxy&quot;: [
+          86,
+          65,
+          138,
+          151
+        ]
+      },
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1930,
+        &quot;visible&quot;: 1930,
+        &quot;xyxy&quot;: [
+          143,
+          60,
+          196,
+          145
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1989,
+        &quot;visible&quot;: 1989,
+        &quot;xyxy&quot;: [
+          232,
+          55,
+          275,
+          132
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1646,
+        &quot;visible&quot;: 1646,
+        &quot;xyxy&quot;: [
+          278,
+          51,
+          322,
+          127
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2923,
+        &quot;visible&quot;: 2923,
+        &quot;xyxy&quot;: [
+          72,
+          171,
+          126,
+          258
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2584,
+        &quot;visible&quot;: 2584,
+        &quot;xyxy&quot;: [
+          133,
+          163,
+          183,
+          246
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2148,
+        &quot;visible&quot;: 2148,
+        &quot;xyxy&quot;: [
+          189,
+          155,
+          235,
+          235
+        ]
+      },
+      {
+        &quot;class_id&quot;: 1,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1697,
+        &quot;visible&quot;: 1697,
+        &quot;xyxy&quot;: [
+          265,
+          142,
+          311,
+          219
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1689,
+        &quot;visible&quot;: 1689,
+        &quot;xyxy&quot;: [
+          313,
+          137,
+          351,
+          210
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-baeb3d18e217-shadow&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;baeb3d18e217&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-shadow&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;baeb3d18e217&quot;,
+    &quot;partition&quot;: &quot;validation&quot;,
+    &quot;profile&quot;: &quot;shadow&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        23.47,
+        51.36
+      ],
+      [
+        346.88,
+        31.72
+      ],
+      [
+        372.97,
+        217.33
+      ],
+      [
+        56.67,
+        287.6
+      ]
+    ],
+    &quot;seed&quot;: 3961666178,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 56,
+      &quot;key&quot;: &quot;shadow&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 4,
+      &quot;roll&quot;: -6,
+      &quot;shift&quot;: 4,
+      &quot;sigma&quot;: 1.2,
+      &quot;tint&quot;: [
+        0.97,
+        1.01,
+        1.06
+      ],
+      &quot;title&quot;: &quot;Oblique \u00b7 cast shadow&quot;,
+      &quot;width&quot;: 126,
+      &quot;yaw&quot;: -0.24
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-baeb3d18e217-shadow.json&quot;: &quot;81d7d895fa7faad4afdf86f29906018a6a11aba9a84c15308012c8b7ba1957df&quot;,
+      &quot;images/syn-baeb3d18e217-shadow.png&quot;: &quot;b371bf97f51fa2f895197ff4572e69c644120d01057f71d2bddfd0b4284b5559&quot;,
+      &quot;masks/syn-baeb3d18e217-shadow.png&quot;: &quot;51f42924ac9bc1407aac825cf1997a8db8381910282c295faa8992f3ad3aea2a&quot;,
+      &quot;ocr/syn-baeb3d18e217-shadow.json&quot;: &quot;3765e4b406477166266bc3e45ef4ac08381ebf293b8d1853667879efedd43191&quot;,
+      &quot;yolo/syn-baeb3d18e217-shadow.txt&quot;: &quot;838431bb57b356c85861ad45a541f5f497ae06ae8a16392c302442ca5591d688&quot;
+    }
+  }
+]</pre></details></article><article data-kind="shadow" data-layout="double">
+            <div class="row"><b>Oblique · cast shadow</b><small>P02 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-a3eacbdc424c-shadow.png" width="392" height="298"/><rect x="92" y="56" width="49" height="86" stroke="#00faaf"><title>Z · 100% geometric visibility</title></rect><rect x="152" y="58" width="42" height="82" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="239" y="61" width="39" height="76" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="287" y="62" width="37" height="74" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="68" y="160" width="49" height="87" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="129" y="158" width="46" height="83" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="186" y="156" width="42" height="80" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="265" y="153" width="38" height="77" stroke="#00faaf"><title>2 · 100% geometric visibility</title></rect><rect x="310" y="150" width="35" height="74" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>ZY6K86627</code><small>126 px · JPEG 56</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-a3eacbdc424c-shadow.png">Ordinal mask</a> · <a href="samples/yolo/syn-a3eacbdc424c-shadow.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 56,
+    &quot;key&quot;: &quot;shadow&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 4,
+    &quot;roll&quot;: -6,
+    &quot;shift&quot;: 4,
+    &quot;sigma&quot;: 1.2,
+    &quot;tint&quot;: [
+      0.97,
+      1.01,
+      1.06
+    ],
+    &quot;title&quot;: &quot;Oblique \u00b7 cast shadow&quot;,
+    &quot;width&quot;: 126,
+    &quot;yaw&quot;: -0.24
+  },
+  {
+    &quot;display&quot;: &quot;ZY-6K\n866.27&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-shadow&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;ZY6K86627&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 13,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2210,
+        &quot;visible&quot;: 2210,
+        &quot;xyxy&quot;: [
+          92,
+          56,
+          141,
+          142
+        ]
+      },
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1548,
+        &quot;visible&quot;: 1548,
+        &quot;xyxy&quot;: [
+          152,
+          58,
+          194,
+          140
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1989,
+        &quot;visible&quot;: 1989,
+        &quot;xyxy&quot;: [
+          239,
+          61,
+          278,
+          137
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1644,
+        &quot;visible&quot;: 1644,
+        &quot;xyxy&quot;: [
+          287,
+          62,
+          324,
+          136
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2897,
+        &quot;visible&quot;: 2897,
+        &quot;xyxy&quot;: [
+          68,
+          160,
+          117,
+          247
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2556,
+        &quot;visible&quot;: 2556,
+        &quot;xyxy&quot;: [
+          129,
+          158,
+          175,
+          241
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2250,
+        &quot;visible&quot;: 2250,
+        &quot;xyxy&quot;: [
+          186,
+          156,
+          228,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 2,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1544,
+        &quot;visible&quot;: 1544,
+        &quot;xyxy&quot;: [
+          265,
+          153,
+          303,
+          230
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1173,
+        &quot;visible&quot;: 1173,
+        &quot;xyxy&quot;: [
+          310,
+          150,
+          345,
+          224
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-shadow&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-shadow&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;shadow&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        34.44,
+        33.43
+      ],
+      [
+        358.13,
+        47.7
+      ],
+      [
+        364.67,
+        235.03
+      ],
+      [
+        42.76,
+        271.84
+      ]
+    ],
+    &quot;seed&quot;: 826617062,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 56,
+      &quot;key&quot;: &quot;shadow&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 4,
+      &quot;roll&quot;: -6,
+      &quot;shift&quot;: 4,
+      &quot;sigma&quot;: 1.2,
+      &quot;tint&quot;: [
+        0.97,
+        1.01,
+        1.06
+      ],
+      &quot;title&quot;: &quot;Oblique \u00b7 cast shadow&quot;,
+      &quot;width&quot;: 126,
+      &quot;yaw&quot;: -0.24
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-a3eacbdc424c-shadow.json&quot;: &quot;dcc96f15b1bc5b4912a33783da38b8719b7c16a8c931b968900c1e53ca42dccc&quot;,
+      &quot;images/syn-a3eacbdc424c-shadow.png&quot;: &quot;d8a3db1314d67170858edd100d69f6cee2f5e9ce6a5f0735f100b098fe031712&quot;,
+      &quot;masks/syn-a3eacbdc424c-shadow.png&quot;: &quot;88198bd9e563e7cc72ee7eeccca6f187f97818a8e3074cb8d8271f09bfa06cfd&quot;,
+      &quot;ocr/syn-a3eacbdc424c-shadow.json&quot;: &quot;398f4cca228282fbc3cf7a67773bcb2419bba7c68ba8ce71b3872f1a5ccf01f9&quot;,
+      &quot;yolo/syn-a3eacbdc424c-shadow.txt&quot;: &quot;f6a4d2f39ace2af051144724683bece7adcb0479b712dda63050fb6081471ada&quot;
+    }
+  }
+]</pre></details></article><article data-kind="shadow" data-layout="double">
+            <div class="row"><b>Oblique · cast shadow</b><small>P03 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-6dc557bfb573-shadow.png" width="392" height="298"/><rect x="78" y="69" width="63" height="91" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="137" y="61" width="59" height="87" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="223" y="50" width="49" height="78" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect><rect x="271" y="43" width="49" height="78" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="75" y="178" width="58" height="87" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="133" y="162" width="55" height="87" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="188" y="151" width="51" height="83" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="268" y="138" width="43" height="75" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="310" y="126" width="44" height="74" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>XK5K93305</code><small>126 px · JPEG 56</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-6dc557bfb573-shadow.png">Ordinal mask</a> · <a href="samples/yolo/syn-6dc557bfb573-shadow.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 56,
+    &quot;key&quot;: &quot;shadow&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 4,
+    &quot;roll&quot;: -6,
+    &quot;shift&quot;: 4,
+    &quot;sigma&quot;: 1.2,
+    &quot;tint&quot;: [
+      0.97,
+      1.01,
+      1.06
+    ],
+    &quot;title&quot;: &quot;Oblique \u00b7 cast shadow&quot;,
+    &quot;width&quot;: 126,
+    &quot;yaw&quot;: -0.24
+  },
+  {
+    &quot;display&quot;: &quot;XK-5K\n933.05&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-shadow&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;XK5K93305&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2181,
+        &quot;visible&quot;: 2181,
+        &quot;xyxy&quot;: [
+          78,
+          69,
+          141,
+          160
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2229,
+        &quot;visible&quot;: 2229,
+        &quot;xyxy&quot;: [
+          137,
+          61,
+          196,
+          148
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1858,
+        &quot;visible&quot;: 1858,
+        &quot;xyxy&quot;: [
+          223,
+          50,
+          272,
+          128
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1644,
+        &quot;visible&quot;: 1644,
+        &quot;xyxy&quot;: [
+          271,
+          43,
+          320,
+          121
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2919,
+        &quot;visible&quot;: 2919,
+        &quot;xyxy&quot;: [
+          75,
+          178,
+          133,
+          265
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2134,
+        &quot;visible&quot;: 2134,
+        &quot;xyxy&quot;: [
+          133,
+          162,
+          188,
+          249
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1895,
+        &quot;visible&quot;: 1895,
+        &quot;xyxy&quot;: [
+          188,
+          151,
+          239,
+          234
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1802,
+        &quot;visible&quot;: 1802,
+        &quot;xyxy&quot;: [
+          268,
+          138,
+          311,
+          213
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1583,
+        &quot;visible&quot;: 1583,
+        &quot;xyxy&quot;: [
+          310,
+          126,
+          354,
+          200
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-6dc557bfb573-shadow&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;6dc557bfb573&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-shadow&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;6dc557bfb573&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;shadow&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        17.23,
+        63.9
+      ],
+      [
+        338.49,
+        21.75
+      ],
+      [
+        377.46,
+        205.09
+      ],
+      [
+        66.83,
+        297.25
+      ]
+    ],
+    &quot;seed&quot;: 3187537984,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 56,
+      &quot;key&quot;: &quot;shadow&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 4,
+      &quot;roll&quot;: -6,
+      &quot;shift&quot;: 4,
+      &quot;sigma&quot;: 1.2,
+      &quot;tint&quot;: [
+        0.97,
+        1.01,
+        1.06
+      ],
+      &quot;title&quot;: &quot;Oblique \u00b7 cast shadow&quot;,
+      &quot;width&quot;: 126,
+      &quot;yaw&quot;: -0.24
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-6dc557bfb573-shadow.json&quot;: &quot;52e33d9309c42c201b2f0ebebd13adfeae89e51439951ac35cfbcdc65c0d661f&quot;,
+      &quot;images/syn-6dc557bfb573-shadow.png&quot;: &quot;b9c2101c0724c7ef26dd6fa900ee59e29de8dd052366ad479dad8c1a560404b7&quot;,
+      &quot;masks/syn-6dc557bfb573-shadow.png&quot;: &quot;f58f1d1dc67b3462603a537214e95481990ce6d3d3ee441628aa95b1bbfb91f4&quot;,
+      &quot;ocr/syn-6dc557bfb573-shadow.json&quot;: &quot;35f73b21ae7cd299377d69cbcd9d9310d2965b1c2ec04503f9f18b6697bd1b18&quot;,
+      &quot;yolo/syn-6dc557bfb573-shadow.txt&quot;: &quot;6317f1fceaef11e6d3a7cf77c4ad013bb601a63f58dfe4200eef4cc8f8acc4b7&quot;
+    }
+  }
+]</pre></details></article><article data-kind="shadow" data-layout="single">
+            <div class="row"><b>Oblique · cast shadow</b><small>P04 · single</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic single crop">
+            <image href="samples/images/syn-ddc092507f23-shadow.png" width="392" height="298"/><rect x="34" y="120" width="33" height="75" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="76" y="118" width="35" height="72" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="117" y="115" width="31" height="69" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="150" y="111" width="36" height="70" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="209" y="107" width="30" height="66" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="245" y="104" width="26" height="64" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="272" y="101" width="26" height="64" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect><rect x="320" y="98" width="26" height="61" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="347" y="95" width="27" height="60" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect></svg>
+            <div class="row"><code>YQ4K84765</code><small>126 px · JPEG 56</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-ddc092507f23-shadow.png">Ordinal mask</a> · <a href="samples/yolo/syn-ddc092507f23-shadow.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 56,
+    &quot;key&quot;: &quot;shadow&quot;,
+    &quot;motion&quot;: 3,
+    &quot;noise&quot;: 4,
+    &quot;roll&quot;: -6,
+    &quot;shift&quot;: 4,
+    &quot;sigma&quot;: 1.2,
+    &quot;tint&quot;: [
+      0.97,
+      1.01,
+      1.06
+    ],
+    &quot;title&quot;: &quot;Oblique \u00b7 cast shadow&quot;,
+    &quot;width&quot;: 126,
+    &quot;yaw&quot;: -0.24
+  },
+  {
+    &quot;display&quot;: &quot;YQ4K-847.65&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-shadow&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;YQ4K84765&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1083,
+        &quot;visible&quot;: 1083,
+        &quot;xyxy&quot;: [
+          34,
+          120,
+          67,
+          195
+        ]
+      },
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1419,
+        &quot;visible&quot;: 1419,
+        &quot;xyxy&quot;: [
+          76,
+          118,
+          111,
+          190
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 993,
+        &quot;visible&quot;: 993,
+        &quot;xyxy&quot;: [
+          117,
+          115,
+          148,
+          184
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1245,
+        &quot;visible&quot;: 1245,
+        &quot;xyxy&quot;: [
+          150,
+          111,
+          186,
+          181
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1220,
+        &quot;visible&quot;: 1220,
+        &quot;xyxy&quot;: [
+          209,
+          107,
+          239,
+          173
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 779,
+        &quot;visible&quot;: 779,
+        &quot;xyxy&quot;: [
+          245,
+          104,
+          271,
+          168
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 738,
+        &quot;visible&quot;: 738,
+        &quot;xyxy&quot;: [
+          272,
+          101,
+          298,
+          165
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 975,
+        &quot;visible&quot;: 975,
+        &quot;xyxy&quot;: [
+          320,
+          98,
+          346,
+          159
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 852,
+        &quot;visible&quot;: 852,
+        &quot;xyxy&quot;: [
+          347,
+          95,
+          374,
+          155
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-ddc092507f23-shadow&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;ddc092507f23&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-shadow&quot;,
+    &quot;layout&quot;: &quot;single&quot;,
+    &quot;parent&quot;: &quot;ddc092507f23&quot;,
+    &quot;partition&quot;: &quot;test&quot;,
+    &quot;profile&quot;: &quot;shadow&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        7.18,
+        105.96
+      ],
+      [
+        382.37,
+        78.59
+      ],
+      [
+        391.57,
+        166.11
+      ],
+      [
+        18.88,
+        217.34
+      ]
+    ],
+    &quot;seed&quot;: 1202559206,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 56,
+      &quot;key&quot;: &quot;shadow&quot;,
+      &quot;motion&quot;: 3,
+      &quot;noise&quot;: 4,
+      &quot;roll&quot;: -6,
+      &quot;shift&quot;: 4,
+      &quot;sigma&quot;: 1.2,
+      &quot;tint&quot;: [
+        0.97,
+        1.01,
+        1.06
+      ],
+      &quot;title&quot;: &quot;Oblique \u00b7 cast shadow&quot;,
+      &quot;width&quot;: 126,
+      &quot;yaw&quot;: -0.24
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-ddc092507f23-shadow.json&quot;: &quot;4da60a23e592480e3408dc5886f9d5df6bda428791acee38d27b40e7b6164e7b&quot;,
+      &quot;images/syn-ddc092507f23-shadow.png&quot;: &quot;1b3cb81ff5e279a4f972944dc322974069d4b9667056ba9c15fa2a3124b3f20a&quot;,
+      &quot;masks/syn-ddc092507f23-shadow.png&quot;: &quot;df316f74643f34b853f596f09656b300c72d6283426a0589754db814b94c0c3d&quot;,
+      &quot;ocr/syn-ddc092507f23-shadow.json&quot;: &quot;5e46f9ef955dff8b64b183efae4d4f4716b9c43e775a0b24bec353b0b24bec90&quot;,
+      &quot;yolo/syn-ddc092507f23-shadow.txt&quot;: &quot;2dfea37b6088498dc5a54b4e4d9d20239ddaf8c5116788d9ca23b6236669eca9&quot;
+    }
+  }
+]</pre></details></article><article data-kind="edge" data-layout="double">
+            <div class="row"><b>Dim · edge obstruction</b><small>P01 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-baeb3d18e217-edge.png" width="392" height="298"/><rect x="106" y="62" width="40" height="79" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="157" y="60" width="41" height="80" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="242" y="58" width="41" height="80" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="295" y="55" width="43" height="83" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="84" y="158" width="41" height="79" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="135" y="157" width="41" height="79" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="187" y="156" width="40" height="80" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="267" y="155" width="43" height="81" stroke="#00faaf"><title>1 · 100% geometric visibility</title></rect><rect x="321" y="154" width="29" height="82" stroke="#ffac25"><title>6 · 61% geometric visibility</title></rect></svg>
+            <div class="row"><code>QX6K99016</code><small>90 px · JPEG 45</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-baeb3d18e217-edge.png">Ordinal mask</a> · <a href="samples/yolo/syn-baeb3d18e217-edge.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 45,
+    &quot;key&quot;: &quot;edge&quot;,
+    &quot;motion&quot;: 5,
+    &quot;noise&quot;: 6,
+    &quot;roll&quot;: 1,
+    &quot;shift&quot;: 28,
+    &quot;sigma&quot;: 2.1,
+    &quot;tint&quot;: [
+      0.74,
+      0.94,
+      1.02
+    ],
+    &quot;title&quot;: &quot;Dim \u00b7 edge obstruction&quot;,
+    &quot;width&quot;: 90,
+    &quot;yaw&quot;: 0.05
+  },
+  {
+    &quot;display&quot;: &quot;QX-6K\n990.16&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-edge&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;QX6K99016&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1952,
+        &quot;visible&quot;: 1952,
+        &quot;xyxy&quot;: [
+          106,
+          62,
+          146,
+          141
+        ]
+      },
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1762,
+        &quot;visible&quot;: 1762,
+        &quot;xyxy&quot;: [
+          157,
+          60,
+          198,
+          140
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2291,
+        &quot;visible&quot;: 2291,
+        &quot;xyxy&quot;: [
+          242,
+          58,
+          283,
+          138
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2150,
+        &quot;visible&quot;: 2150,
+        &quot;xyxy&quot;: [
+          295,
+          55,
+          338,
+          138
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2158,
+        &quot;visible&quot;: 2158,
+        &quot;xyxy&quot;: [
+          84,
+          158,
+          125,
+          237
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2203,
+        &quot;visible&quot;: 2203,
+        &quot;xyxy&quot;: [
+          135,
+          157,
+          176,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2127,
+        &quot;visible&quot;: 2127,
+        &quot;xyxy&quot;: [
+          187,
+          156,
+          227,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 1,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2111,
+        &quot;visible&quot;: 2111,
+        &quot;xyxy&quot;: [
+          267,
+          155,
+          310,
+          236
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2367,
+        &quot;visible&quot;: 1443,
+        &quot;xyxy&quot;: [
+          321,
+          154,
+          350,
+          236
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-baeb3d18e217-edge&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;baeb3d18e217&quot;,
+    &quot;id&quot;: &quot;syn-baeb3d18e217-edge&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;baeb3d18e217&quot;,
+    &quot;partition&quot;: &quot;validation&quot;,
+    &quot;profile&quot;: &quot;edge&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        60.71,
+        46.0
+      ],
+      [
+        383.57,
+        35.04
+      ],
+      [
+        387.38,
+        253.33
+      ],
+      [
+        64.34,
+        253.64
+      ]
+    ],
+    &quot;seed&quot;: 2330664896,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 45,
+      &quot;key&quot;: &quot;edge&quot;,
+      &quot;motion&quot;: 5,
+      &quot;noise&quot;: 6,
+      &quot;roll&quot;: 1,
+      &quot;shift&quot;: 28,
+      &quot;sigma&quot;: 2.1,
+      &quot;tint&quot;: [
+        0.74,
+        0.94,
+        1.02
+      ],
+      &quot;title&quot;: &quot;Dim \u00b7 edge obstruction&quot;,
+      &quot;width&quot;: 90,
+      &quot;yaw&quot;: 0.05
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-baeb3d18e217-edge.json&quot;: &quot;cf811d4a7447490b114f897b5b342b144df50c27cf9b6f015f736b236fcd2fa4&quot;,
+      &quot;images/syn-baeb3d18e217-edge.png&quot;: &quot;1ea7b98e0bbaeabbf083c623fbfdf34d0d3431f5d0179be818c3e5d69fb0e0ce&quot;,
+      &quot;masks/syn-baeb3d18e217-edge.png&quot;: &quot;d7ed88891e7d97ce2d5e3f00bd9b11d8dec361166cce9faedf9281cd00ea2975&quot;,
+      &quot;ocr/syn-baeb3d18e217-edge.json&quot;: &quot;74125e550aef5df658aef18e6a56e9c548fa152423ec9c423246877b68963d81&quot;,
+      &quot;yolo/syn-baeb3d18e217-edge.txt&quot;: &quot;ac786765ee1ab4d97a2f810459c78f4df161813e3a1faa75447c670a42053fb9&quot;
+    }
+  }
+]</pre></details></article><article data-kind="edge" data-layout="double">
+            <div class="row"><b>Dim · edge obstruction</b><small>P02 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-a3eacbdc424c-edge.png" width="392" height="298"/><rect x="108" y="51" width="46" height="81" stroke="#00faaf"><title>Z · 100% geometric visibility</title></rect><rect x="166" y="54" width="40" height="81" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="246" y="62" width="43" height="81" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="297" y="65" width="42" height="84" stroke="#ffac25"><title>K · 96% geometric visibility</title></rect><rect x="79" y="145" width="42" height="79" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="129" y="150" width="42" height="79" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="180" y="154" width="43" height="80" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="259" y="161" width="45" height="83" stroke="#00faaf"><title>2 · 100% geometric visibility</title></rect><rect x="317" y="165" width="37" height="83" stroke="#ffac25"><title>7 · 78% geometric visibility</title></rect></svg>
+            <div class="row"><code>ZY6K86627</code><small>90 px · JPEG 45</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-a3eacbdc424c-edge.png">Ordinal mask</a> · <a href="samples/yolo/syn-a3eacbdc424c-edge.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 45,
+    &quot;key&quot;: &quot;edge&quot;,
+    &quot;motion&quot;: 5,
+    &quot;noise&quot;: 6,
+    &quot;roll&quot;: 1,
+    &quot;shift&quot;: 28,
+    &quot;sigma&quot;: 2.1,
+    &quot;tint&quot;: [
+      0.74,
+      0.94,
+      1.02
+    ],
+    &quot;title&quot;: &quot;Dim \u00b7 edge obstruction&quot;,
+    &quot;width&quot;: 90,
+    &quot;yaw&quot;: 0.05
+  },
+  {
+    &quot;display&quot;: &quot;ZY-6K\n866.27&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-edge&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;ZY6K86627&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 13,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1741,
+        &quot;visible&quot;: 1741,
+        &quot;xyxy&quot;: [
+          108,
+          51,
+          154,
+          132
+        ]
+      },
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1415,
+        &quot;visible&quot;: 1415,
+        &quot;xyxy&quot;: [
+          166,
+          54,
+          206,
+          135
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2277,
+        &quot;visible&quot;: 2277,
+        &quot;xyxy&quot;: [
+          246,
+          62,
+          289,
+          143
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2151,
+        &quot;visible&quot;: 2074,
+        &quot;xyxy&quot;: [
+          297,
+          65,
+          339,
+          149
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2130,
+        &quot;visible&quot;: 2130,
+        &quot;xyxy&quot;: [
+          79,
+          145,
+          121,
+          224
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2168,
+        &quot;visible&quot;: 2168,
+        &quot;xyxy&quot;: [
+          129,
+          150,
+          171,
+          229
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2215,
+        &quot;visible&quot;: 2215,
+        &quot;xyxy&quot;: [
+          180,
+          154,
+          223,
+          234
+        ]
+      },
+      {
+        &quot;class_id&quot;: 2,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1903,
+        &quot;visible&quot;: 1903,
+        &quot;xyxy&quot;: [
+          259,
+          161,
+          304,
+          244
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1641,
+        &quot;visible&quot;: 1286,
+        &quot;xyxy&quot;: [
+          317,
+          165,
+          354,
+          248
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-edge&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;id&quot;: &quot;syn-a3eacbdc424c-edge&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;a3eacbdc424c&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;edge&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        72.16,
+        29.48
+      ],
+      [
+        394.4,
+        52.33
+      ],
+      [
+        375.37,
+        269.82
+      ],
+      [
+        54.06,
+        236.37
+      ]
+    ],
+    &quot;seed&quot;: 1094440723,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 45,
+      &quot;key&quot;: &quot;edge&quot;,
+      &quot;motion&quot;: 5,
+      &quot;noise&quot;: 6,
+      &quot;roll&quot;: 1,
+      &quot;shift&quot;: 28,
+      &quot;sigma&quot;: 2.1,
+      &quot;tint&quot;: [
+        0.74,
+        0.94,
+        1.02
+      ],
+      &quot;title&quot;: &quot;Dim \u00b7 edge obstruction&quot;,
+      &quot;width&quot;: 90,
+      &quot;yaw&quot;: 0.05
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-a3eacbdc424c-edge.json&quot;: &quot;3ed776c578e5df2157a84bfba7efa07e495d8f8621ebf776e372db6f6e3d3f12&quot;,
+      &quot;images/syn-a3eacbdc424c-edge.png&quot;: &quot;fc6f45e96c09b369e9a2ab843635717d571cf19040397ab5228989d3e99d56c0&quot;,
+      &quot;masks/syn-a3eacbdc424c-edge.png&quot;: &quot;e9d293cce2f94fdef9704a975e3dacbd4ebea898fb1718dc09ccec82079c9a7b&quot;,
+      &quot;ocr/syn-a3eacbdc424c-edge.json&quot;: &quot;87424029a2ac269a50d203e5fa51504ae44ca274dadf3df1a50a6626e2850a8a&quot;,
+      &quot;yolo/syn-a3eacbdc424c-edge.txt&quot;: &quot;d3d33f64702c9cdfcc35256db720800c258d15192a14683f9ca21df47f08c954&quot;
+    }
+  }
+]</pre></details></article><article data-kind="edge" data-layout="double">
+            <div class="row"><b>Dim · edge obstruction</b><small>P03 · double</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic double crop">
+            <image href="samples/images/syn-6dc557bfb573-edge.png" width="392" height="298"/><rect x="100" y="67" width="46" height="82" stroke="#00faaf"><title>X · 100% geometric visibility</title></rect><rect x="151" y="62" width="47" height="83" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="235" y="53" width="46" height="83" stroke="#00faaf"><title>5 · 100% geometric visibility</title></rect><rect x="288" y="48" width="49" height="85" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="87" y="166" width="43" height="79" stroke="#00faaf"><title>9 · 100% geometric visibility</title></rect><rect x="137" y="160" width="43" height="81" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="188" y="156" width="44" height="81" stroke="#00faaf"><title>3 · 100% geometric visibility</title></rect><rect x="269" y="150" width="45" height="81" stroke="#00faaf"><title>0 · 100% geometric visibility</title></rect><rect x="321" y="146" width="32" height="81" stroke="#ffac25"><title>5 · 60% geometric visibility</title></rect></svg>
+            <div class="row"><code>XK5K93305</code><small>90 px · JPEG 45</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-6dc557bfb573-edge.png">Ordinal mask</a> · <a href="samples/yolo/syn-6dc557bfb573-edge.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 45,
+    &quot;key&quot;: &quot;edge&quot;,
+    &quot;motion&quot;: 5,
+    &quot;noise&quot;: 6,
+    &quot;roll&quot;: 1,
+    &quot;shift&quot;: 28,
+    &quot;sigma&quot;: 2.1,
+    &quot;tint&quot;: [
+      0.74,
+      0.94,
+      1.02
+    ],
+    &quot;title&quot;: &quot;Dim \u00b7 edge obstruction&quot;,
+    &quot;width&quot;: 90,
+    &quot;yaw&quot;: 0.05
+  },
+  {
+    &quot;display&quot;: &quot;XK-5K\n933.05&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-edge&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;XK5K93305&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 12,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1722,
+        &quot;visible&quot;: 1722,
+        &quot;xyxy&quot;: [
+          100,
+          67,
+          146,
+          149
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2017,
+        &quot;visible&quot;: 2017,
+        &quot;xyxy&quot;: [
+          151,
+          62,
+          198,
+          145
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2140,
+        &quot;visible&quot;: 2140,
+        &quot;xyxy&quot;: [
+          235,
+          53,
+          281,
+          136
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 2150,
+        &quot;visible&quot;: 2150,
+        &quot;xyxy&quot;: [
+          288,
+          48,
+          337,
+          133
+        ]
+      },
+      {
+        &quot;class_id&quot;: 9,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2165,
+        &quot;visible&quot;: 2165,
+        &quot;xyxy&quot;: [
+          87,
+          166,
+          130,
+          245
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1834,
+        &quot;visible&quot;: 1834,
+        &quot;xyxy&quot;: [
+          137,
+          160,
+          180,
+          241
+        ]
+      },
+      {
+        &quot;class_id&quot;: 3,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 1890,
+        &quot;visible&quot;: 1890,
+        &quot;xyxy&quot;: [
+          188,
+          156,
+          232,
+          237
+        ]
+      },
+      {
+        &quot;class_id&quot;: 0,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2206,
+        &quot;visible&quot;: 2206,
+        &quot;xyxy&quot;: [
+          269,
+          150,
+          314,
+          231
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 1,
+        &quot;total&quot;: 2216,
+        &quot;visible&quot;: 1333,
+        &quot;xyxy&quot;: [
+          321,
+          146,
+          353,
+          227
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-6dc557bfb573-edge&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;6dc557bfb573&quot;,
+    &quot;id&quot;: &quot;syn-6dc557bfb573-edge&quot;,
+    &quot;layout&quot;: &quot;double&quot;,
+    &quot;parent&quot;: &quot;6dc557bfb573&quot;,
+    &quot;partition&quot;: &quot;train&quot;,
+    &quot;profile&quot;: &quot;edge&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        54.06,
+        57.63
+      ],
+      [
+        375.37,
+        24.18
+      ],
+      [
+        394.4,
+        241.67
+      ],
+      [
+        72.16,
+        264.52
+      ]
+    ],
+    &quot;seed&quot;: 47957413,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 45,
+      &quot;key&quot;: &quot;edge&quot;,
+      &quot;motion&quot;: 5,
+      &quot;noise&quot;: 6,
+      &quot;roll&quot;: 1,
+      &quot;shift&quot;: 28,
+      &quot;sigma&quot;: 2.1,
+      &quot;tint&quot;: [
+        0.74,
+        0.94,
+        1.02
+      ],
+      &quot;title&quot;: &quot;Dim \u00b7 edge obstruction&quot;,
+      &quot;width&quot;: 90,
+      &quot;yaw&quot;: 0.05
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-6dc557bfb573-edge.json&quot;: &quot;69e2d8ca56fd16661e4ee9d536e92c1f8a9a061be4255030c71586cad8296d51&quot;,
+      &quot;images/syn-6dc557bfb573-edge.png&quot;: &quot;fdf654f9ba5cc507df77f1f954bcea0f89dfb1037ed9f0c639a1d9f8c2bdbfab&quot;,
+      &quot;masks/syn-6dc557bfb573-edge.png&quot;: &quot;a96eb8a5d89cbe19108789a3d8b1ab38df5b18638393cf5f29786214f0cfcaaa&quot;,
+      &quot;ocr/syn-6dc557bfb573-edge.json&quot;: &quot;b34819bdc9c549e8ace6b18a1fe045af60920cd7aed8db5e4ea05687cda45deb&quot;,
+      &quot;yolo/syn-6dc557bfb573-edge.txt&quot;: &quot;f19c053bc68778d09dc12bb305f850cd94b500392ec6daf65c5b5f38063a3f00&quot;
+    }
+  }
+]</pre></details></article><article data-kind="edge" data-layout="single">
+            <div class="row"><b>Dim · edge obstruction</b><small>P04 · single</small></div>
+            <svg viewBox="0 0 392 298" role="img" aria-label="Synthetic single crop">
+            <image href="samples/images/syn-ddc092507f23-edge.png" width="392" height="298"/><rect x="56" y="107" width="25" height="65" stroke="#00faaf"><title>Y · 100% geometric visibility</title></rect><rect x="87" y="108" width="27" height="65" stroke="#00faaf"><title>Q · 100% geometric visibility</title></rect><rect x="119" y="108" width="27" height="66" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="152" y="108" width="27" height="67" stroke="#00faaf"><title>K · 100% geometric visibility</title></rect><rect x="208" y="109" width="27" height="67" stroke="#00faaf"><title>8 · 100% geometric visibility</title></rect><rect x="241" y="110" width="28" height="67" stroke="#00faaf"><title>4 · 100% geometric visibility</title></rect><rect x="276" y="110" width="28" height="67" stroke="#00faaf"><title>7 · 100% geometric visibility</title></rect><rect x="329" y="111" width="28" height="67" stroke="#00faaf"><title>6 · 100% geometric visibility</title></rect><rect x="364" y="111" width="17" height="68" stroke="#ffac25"><title>5 · 51% geometric visibility</title></rect></svg>
+            <div class="row"><code>YQ4K84765</code><small>90 px · JPEG 45</small></div>
+            <details><summary>Annotations and recipe</summary>
+            <a href="samples/masks/syn-ddc092507f23-edge.png">Ordinal mask</a> · <a href="samples/yolo/syn-ddc092507f23-edge.txt">YOLO</a>
+            <pre>[
+  {
+    &quot;jpeg&quot;: 45,
+    &quot;key&quot;: &quot;edge&quot;,
+    &quot;motion&quot;: 5,
+    &quot;noise&quot;: 6,
+    &quot;roll&quot;: 1,
+    &quot;shift&quot;: 28,
+    &quot;sigma&quot;: 2.1,
+    &quot;tint&quot;: [
+      0.74,
+      0.94,
+      1.02
+    ],
+    &quot;title&quot;: &quot;Dim \u00b7 edge obstruction&quot;,
+    &quot;width&quot;: 90,
+    &quot;yaw&quot;: 0.05
+  },
+  {
+    &quot;display&quot;: &quot;YQ4K-847.65&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-edge&quot;,
+    &quot;schema&quot;: &quot;fiction-ocr-v2&quot;,
+    &quot;transcript&quot;: &quot;YQ4K84765&quot;
+  },
+  {
+    &quot;boxes&quot;: [
+      {
+        &quot;class_id&quot;: 14,
+        &quot;ordinal&quot;: 1,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 775,
+        &quot;visible&quot;: 775,
+        &quot;xyxy&quot;: [
+          56,
+          107,
+          81,
+          172
+        ]
+      },
+      {
+        &quot;class_id&quot;: 11,
+        &quot;ordinal&quot;: 2,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1096,
+        &quot;visible&quot;: 1096,
+        &quot;xyxy&quot;: [
+          87,
+          108,
+          114,
+          173
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 3,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 818,
+        &quot;visible&quot;: 818,
+        &quot;xyxy&quot;: [
+          119,
+          108,
+          146,
+          174
+        ]
+      },
+      {
+        &quot;class_id&quot;: 10,
+        &quot;ordinal&quot;: 4,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1125,
+        &quot;visible&quot;: 1125,
+        &quot;xyxy&quot;: [
+          152,
+          108,
+          179,
+          175
+        ]
+      },
+      {
+        &quot;class_id&quot;: 8,
+        &quot;ordinal&quot;: 5,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1260,
+        &quot;visible&quot;: 1260,
+        &quot;xyxy&quot;: [
+          208,
+          109,
+          235,
+          176
+        ]
+      },
+      {
+        &quot;class_id&quot;: 4,
+        &quot;ordinal&quot;: 6,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 860,
+        &quot;visible&quot;: 860,
+        &quot;xyxy&quot;: [
+          241,
+          110,
+          269,
+          177
+        ]
+      },
+      {
+        &quot;class_id&quot;: 7,
+        &quot;ordinal&quot;: 7,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 893,
+        &quot;visible&quot;: 893,
+        &quot;xyxy&quot;: [
+          276,
+          110,
+          304,
+          177
+        ]
+      },
+      {
+        &quot;class_id&quot;: 6,
+        &quot;ordinal&quot;: 8,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1316,
+        &quot;visible&quot;: 1316,
+        &quot;xyxy&quot;: [
+          329,
+          111,
+          357,
+          178
+        ]
+      },
+      {
+        &quot;class_id&quot;: 5,
+        &quot;ordinal&quot;: 9,
+        &quot;row&quot;: 0,
+        &quot;total&quot;: 1246,
+        &quot;visible&quot;: 641,
+        &quot;xyxy&quot;: [
+          364,
+          111,
+          381,
+          179
+        ]
+      }
+    ],
+    &quot;id&quot;: &quot;syn-ddc092507f23-edge&quot;,
+    &quot;schema&quot;: &quot;visible-ink-v2&quot;,
+    &quot;size&quot;: [
+      392,
+      298
+    ]
+  },
+  {
+    &quot;family&quot;: 0,
+    &quot;group&quot;: &quot;ddc092507f23&quot;,
+    &quot;id&quot;: &quot;syn-ddc092507f23-edge&quot;,
+    &quot;layout&quot;: &quot;single&quot;,
+    &quot;parent&quot;: &quot;ddc092507f23&quot;,
+    &quot;partition&quot;: &quot;test&quot;,
+    &quot;profile&quot;: &quot;edge&quot;,
+    &quot;projected_corners&quot;: [
+      [
+        36.88,
+        89.98
+      ],
+      [
+        412.87,
+        94.04
+      ],
+      [
+        411.08,
+        196.52
+      ],
+      [
+        35.18,
+        187.46
+      ]
+    ],
+    &quot;seed&quot;: 1476477937,
+    &quot;settings&quot;: {
+      &quot;jpeg&quot;: 45,
+      &quot;key&quot;: &quot;edge&quot;,
+      &quot;motion&quot;: 5,
+      &quot;noise&quot;: 6,
+      &quot;roll&quot;: 1,
+      &quot;shift&quot;: 28,
+      &quot;sigma&quot;: 2.1,
+      &quot;tint&quot;: [
+        0.74,
+        0.94,
+        1.02
+      ],
+      &quot;title&quot;: &quot;Dim \u00b7 edge obstruction&quot;,
+      &quot;width&quot;: 90,
+      &quot;yaw&quot;: 0.05
+    },
+    &quot;sha256&quot;: {
+      &quot;detection/syn-ddc092507f23-edge.json&quot;: &quot;b4d1b5311557a5c25b7bfb2a820fec6e2f887a7181fb97bf2453be749d0ac0cf&quot;,
+      &quot;images/syn-ddc092507f23-edge.png&quot;: &quot;3f215765c0aa29d178f3fef1c40667924eac89ef56bdc87ade2cb7c40ca036f9&quot;,
+      &quot;masks/syn-ddc092507f23-edge.png&quot;: &quot;129e026126438a7a579072f8de6af6acdcac3c74d348ab34ae62c315c7a93eba&quot;,
+      &quot;ocr/syn-ddc092507f23-edge.json&quot;: &quot;d960d35e8bc57797e1c40128642ee576fb39f942d55c1c734b45ac05886482e3&quot;,
+      &quot;yolo/syn-ddc092507f23-edge.txt&quot;: &quot;0bea89becd1764f35f15619c3cc15be4c3e3d28e1e52e4c770f562eeace5389c&quot;
+    }
+  }
+]</pre></details></article></main><script>
+document.querySelector('nav').addEventListener('change',()=>{
+ let n=0;
+ document.body.classList.toggle('boxes',document.getElementById('boxes').checked);
+ for(const card of document.querySelectorAll('article')){
+  card.hidden=[...document.querySelectorAll('select')].some(s=>s.value && card.dataset[s.id]!==s.value);
+  if(!card.hidden)n++;
+ }
+ document.getElementById('count').textContent=n+' crops';
+});
+</script></body></html>
