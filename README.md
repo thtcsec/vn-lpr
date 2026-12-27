@@ -1,47 +1,62 @@
 # VN-LPR
 
-A self-contained synthetic data generation and annotation toolkit for Vietnamese license plate recognition research.
-
-Use fictional car and motorcycle crops to test a data loader, inspect character boxes under occlusion or compare OCR predictions across lighting conditions. Each image carries a visible synthetic footer. After installation, generation and validation run offline on CPU without a model or external dataset.
-
-## Traffic camera research
-
-The traffic profile has 64 synthetic compositions from eight source groups. Use one worker by default. See [source grouping and limitations](docs/TRAFFIC03.md). The original stationary profile remains available by omitting --traffic-set.
-
-```sh
-vn-lpr generate runs/road --traffic-set all --count 64 --seed 38141
-vn-lpr validate runs/road --mode full
-vn-lpr report runs/road
-vn-lpr preview runs/road runs/gallery --limit 24 --format both
-```
+Generate fictional Vietnamese license plate research crops with character boxes, instance masks and OCR transcripts. Test a data loader, inspect partial characters or compare OCR predictions across lighting conditions. Generation runs offline on CPU after installation.
 
 > Release review in progress. See the [Pillow advisory and scope](docs/RISK.md) before installing.
 
-## Quick start
+## Install and run
 
-In a fresh Python 3.11 or 3.12 environment, install from the checkout. Use new output directories for each run.
+From a checkout in a fresh Python 3.11 or 3.12 environment on Windows or Ubuntu:
 
 ```sh
-python -m pip install --require-hashes --only-binary=:all: -r locks/release.txt
-python -m pip install --no-index --no-deps --no-build-isolation .
-vn-lpr doctor
-vn-lpr generate runs/study --count 64 --seed 914601 --progress
-vn-lpr report runs/study
-vn-lpr validate runs/study
-vn-lpr preview runs/study runs/inspection --limit 16 --seed 87013 --format both
+python -m pip install .
+vn-lpr run
 ```
 
-Open individual PNGs in `runs/study/images/`. The optional last command writes a contact sheet and an interactive `runs/inspection/preview.html` with character boxes. The archived preview below uses the earlier v0.2 schedule. New counts use native-v2. See [planning and scene packs](docs/ENGINEERING.md).
+Run the second command from any working directory. It generates 64 marked synthetic images, validates them by replay and samples up to 16 views. No browser opens by default.
 
-![Sixteen sampled day and night crops across four difficulty levels](docs/images/native.png)
+## Find your results
 
-## Using the dataset
+Open **`outputs/run-001/index.html`** locally. Click the gallery to toggle character boxes. Each run reserves a new numbered directory. The terminal prints its absolute path.
 
-- One `manifest.json` records the split, class mapping, generation settings and hashes. Each image has matching `masks/`, `ocr/`, `detection/`, `yolo/` and `metadata/` files.
-- Generate the entire dataset in one command. Related scenes and near-duplicate candidates stay together within a run. Combining independently assigned splits can leak scenes across partitions.
-- Use `--count` for the native dataset. The no-flag command retains the original fixture. [CLI guide](docs/CLI.md) · [Schemas](docs/SCHEMAS.md) · [Case study](docs/CASE_STUDY.md)
+- `dataset/images/` contains the individual PNGs. Matching files live in `masks/`, `ocr/`, `detection/`, `yolo/` and `metadata/` inside the dataset.
+- `dataset/manifest.json` records splits, settings and hashes. Keep related samples together. Combining splits across runs can leak scenes.
+- `summary.json` records the seed, configuration, validation result and quality counts.
+- `preview/` contains the optional contact sheet, HTML gallery and selected IDs.
 
-Read the [security model](docs/SECURITY_MODEL.md) before handling outside data. Generation accepts 1 to 256 samples. Use `--preflight` to check available resources. Validation defaults to strict replay.
+![Stationary research samples with day and night views](docs/images/native.png)
+
+## Customize
+
+```sh
+vn-lpr run --interactive
+vn-lpr run --count 16 --seed 42 --output "my studies" --open
+vn-lpr run --count 128 --no-preview
+vn-lpr help run
+vn-lpr validate outputs/run-001/dataset
+```
+
+| Run option | Meaning |
+|---|---|
+| `--count` | 1–256 images, default 64 |
+| `--seed` | Random by default. Reuse the recorded integer from 0 through 9223372036854775807 |
+| `--output` | Parent folder, default `./outputs`. Use a trusted local directory without links |
+| `--interactive` | Numbered choices and confirmation in a terminal |
+| `--open` | Request the default browser after success |
+| `--no-preview` | Keep the index and summary, skip the gallery. Incompatible with `--open` |
+| `--profile` | Default `traffic` with 64 compositions from eight sources, or `stationary` |
+| `--workers` | 1 by default, maximum 2 |
+| `--resolution` | Traffic only, 392x298 by default, 343x264 or 294x230 |
+| `--vehicles` | Traffic weights for scooter, motorcycle, car, van and truck. Default `2,2,2,1,1`, each 0–100 with at least one positive |
+
+```sh
+vn-lpr run --resolution 343x264 --vehicles 1,1,2,1,1 --workers 2
+vn-lpr run --profile stationary
+```
+
+See [traffic grouping](docs/TRAFFIC03.md) and [scene packs](docs/ENGINEERING.md). The archived gallery above shows the earlier stationary schedule. The standalone generate command retains its existing defaults. For JSON output use the existing commands individually, starting with `vn-lpr generate study --count 64`. See [CLI](docs/CLI.md), [schemas](docs/SCHEMAS.md) and [case study](docs/CASE_STUDY.md).
+
+Read the [security model](docs/SECURITY_MODEL.md) before handling outside data. Use `vn-lpr generate study --count 64 --preflight` to estimate resources. Validation defaults to strict replay.
 
 ## Research limits
 
