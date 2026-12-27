@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0-alpha (candidate)
+
+- Add offline traffic sampling across eight synthetic source groups, resolution presets, vehicle weights and source-level grouping. Preserve the 24-sample pilot and stationary profiles.
+- Add native-v2 sampling, per-split reports, scene catalogs and conservative indexed MAE matching.
+- Add doctor, progress and optional two-worker rendering. Keep the original CPU path and historical native replay.
+- Use Hypothesis only in development. No new runtime dependencies.
+
 ## v0.2.1-alpha (candidate)
 
 - Bound local workloads, restrict crop readers and publish through fresh, no-replace destinations.

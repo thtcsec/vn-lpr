@@ -4,6 +4,17 @@ A self-contained synthetic data generation and annotation toolkit for Vietnamese
 
 Use fictional car and motorcycle crops to test a data loader, inspect character boxes under occlusion or compare OCR predictions across lighting conditions. Each image carries a visible synthetic footer. After installation, generation and validation run offline on CPU without a model or external dataset.
 
+## Traffic camera research
+
+The traffic profile has 64 synthetic compositions from eight source groups. Use one worker by default. See [source grouping and limitations](docs/TRAFFIC03.md). The original stationary profile remains available by omitting --traffic-set.
+
+```sh
+vn-lpr generate runs/road --traffic-set all --count 64 --seed 38141
+vn-lpr validate runs/road --mode full
+vn-lpr report runs/road
+vn-lpr preview runs/road runs/gallery --limit 24 --format both
+```
+
 > Release review in progress. See the [Pillow advisory and scope](docs/RISK.md) before installing.
 
 ## Quick start
@@ -13,12 +24,14 @@ In a fresh Python 3.11 or 3.12 environment, install from the checkout. Use new o
 ```sh
 python -m pip install --require-hashes --only-binary=:all: -r locks/release.txt
 python -m pip install --no-index --no-deps --no-build-isolation .
-vn-lpr generate runs/study --count 64 --seed 914601
+vn-lpr doctor
+vn-lpr generate runs/study --count 64 --seed 914601 --progress
+vn-lpr report runs/study
 vn-lpr validate runs/study
 vn-lpr preview runs/study runs/inspection --limit 16 --seed 87013 --format both
 ```
 
-Open individual PNGs in `runs/study/images/`. The optional last command writes a contact sheet and an interactive `runs/inspection/preview.html` with character boxes. The preview below is from the previous alpha.
+Open individual PNGs in `runs/study/images/`. The optional last command writes a contact sheet and an interactive `runs/inspection/preview.html` with character boxes. The archived preview below uses the earlier v0.2 schedule. New counts use native-v2. See [planning and scene packs](docs/ENGINEERING.md).
 
 ![Sixteen sampled day and night crops across four difficulty levels](docs/images/native.png)
 
@@ -38,4 +51,4 @@ Identifiers are fictional research strings. The format checks do not establish l
 
 [Roadmap](ROADMAP.md) · [References](REFERENCES.md) · [Changes](CHANGELOG.md) · [Attribution](ATTRIBUTION.md)
 
-[MIT](LICENSE) covers the software and project-held artwork rights. Three bundled fonts retain their SIL OFL 1.1 notices.
+[MIT](LICENSE) covers the software and project-held artwork rights. The eight AI-generated traffic sheets have separate provenance notes. Three bundled fonts retain their SIL OFL 1.1 notices.

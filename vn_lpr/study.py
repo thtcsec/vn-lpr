@@ -50,6 +50,33 @@ def png(image):
     return buf.getvalue()
 
 
+def _draw(args):
+    token, two, p, seed, angle, local = args
+    if local:
+        from .packs import pixel_data
+
+        p = dict(p, _local=pixel_data(*local))
+    return scene(token, two, p, seed, angle)
+
+
+def _ordered(jobs, workers, draw=_draw):
+    if workers == 1:
+        for job in jobs:
+            yield job, draw(job[-1])
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+        from multiprocessing import get_context
+        from itertools import islice
+
+        with ProcessPoolExecutor(
+            max_workers=2, mp_context=get_context("spawn")
+        ) as pool:
+            while batch := list(islice(jobs, 2)):
+                pending = [pool.submit(draw, j[-1]) for j in batch]
+                for j, f in zip(batch, pending):
+                    yield j, f.result()
+
+
 def payloads(
     seed=42173,
     families=1,
@@ -60,20 +87,75 @@ def payloads(
     control=False,
     pilot=None,
     count=None,
+    *,
+    workers=1,
+    sampling=None,
+    pack=None,
+    progress=None,
+    traffic=False,
+    road=None,
 ):
+    modern = count is not None and sampling is not False
+    additions = []
     if count is not None:
         bounded(count)
     if type(seed) is not int or not 0 <= seed < 2**63:
         raise ValueError("seed must be a nonnegative 63-bit integer")
     if type(families) is not int or not 1 <= families <= 8:
         raise ValueError("families must be in [1,8]")
+    if road is not None:
+        if (
+            not count
+            or any(
+                (
+                    traffic,
+                    pack,
+                    sampling is not None,
+                    weights is not None,
+                    domain,
+                    calibrated,
+                    control,
+                    pilot,
+                    gallery,
+                    families != 1,
+                )
+            )
+            or workers not in (1, 2)
+        ):
+            raise ValueError("road requires native count and bundled settings")
+        from .road import payload
+
+        yield from payload(seed, count, road, workers, progress)
+        return
+    if traffic:
+        if (
+            count != 24
+            or workers != 1
+            or pack
+            or sampling is not None
+            or any(
+                (
+                    gallery,
+                    weights is not None,
+                    domain,
+                    calibrated,
+                    control,
+                    pilot,
+                    families != 1,
+                )
+            )
+        ):
+            raise ValueError("traffic pilot requires fixed 24-image settings")
+        from .traffic import payload
+
+        yield from payload(seed, progress)
+        return
     if count is not None:
         if type(count) is not int or count < 1:
             raise ValueError("count must be a positive integer")
         if pilot not in (None, "context") or weights is not None or families != 1:
             raise ValueError("count requires primary mode, one family and no weights")
         pilot = "context"
-    tokens, thumbnails = [], []
     cfg = json.loads((ROOT / "recipe.json").read_bytes())
     cfg.update(seed=seed, families=families)
     if pilot and (gallery or domain or calibrated or control):
@@ -101,11 +183,36 @@ def payloads(
             if count is not None:
                 from .sampling import plan, register
 
-                schedule = plan(seed, count)
+                if modern:
+                    from .sampling import schedule as planner, options
+                    from .packs import PACK_SHA, catalog
+
+                    pack_sha = None
+                    if pack is not None:
+                        additions, pack_sha = catalog(pack)
+                        from .packs import BUILTIN
+
+                        existing = set()
+                        for j, r in enumerate(BUILTIN):
+                            temp = {"mount": r["mount"]}
+                            register(temp, j)
+                            existing.add(temp["lineage"]["asset_sha256"])
+                        for row in additions:
+                            if row["asset_sha256"] in existing:
+                                raise ValueError("local scene repeats bundled artwork")
+                            register({"mount": row["mount"]}, 0, row)
+                    cfg.update(
+                        sampling=options(sampling),
+                        scene_pack=PACK_SHA,
+                        local_pack=pack_sha,
+                    )
+                    schedule = planner(seed, count, cfg["sampling"], additions)
+                else:
+                    schedule = plan(seed, count)
                 cfg.update(
                     count=count,
-                    recipe="native-v1",
-                    parents=[row for row, _, _ in schedule],
+                    recipe="native-v2" if modern else "native-v1",
+                    parents=[entry[0] for entry in schedule],
                 )
                 del cfg["atlas_sha256"]
         else:
@@ -132,130 +239,178 @@ def payloads(
         records=[],
     )
     manifest["runtime"] = runtime()
-    for i, (prefix, layout, angle) in enumerate(cfg["parents"] * families):
-        family = i // len(cfg["parents"])
-        rng = np.random.default_rng(cfg["seed"] + i)
-        if gallery:
-            token = prefix
-        else:
-            if prefix not in {"QX", "ZY", "XK", "YQ"} or layout not in {
-                "single",
-                "double",
-            }:
-                raise ValueError("unsupported fictional layout")
-            token = (
-                prefix + str(rng.integers(1, 10)) + "K" + f"{rng.integers(100000):05d}"
+
+    def jobs():
+        for i, (prefix, layout, angle) in enumerate(cfg["parents"] * families):
+            family = i // len(cfg["parents"])
+            rng = np.random.default_rng(cfg["seed"] + i)
+            if gallery:
+                token = prefix
+            else:
+                if prefix not in {"QX", "ZY", "XK", "YQ"} or layout not in {
+                    "single",
+                    "double",
+                }:
+                    raise ValueError("unsupported fictional layout")
+                token = (
+                    prefix
+                    + str(rng.integers(1, 10))
+                    + "K"
+                    + f"{rng.integers(100000):05d}"
+                )
+            identity = (
+                [
+                    "domain-v1" if domain and not pilot else cfg["recipe"],
+                    cfg["seed"],
+                    i,
+                    prefix,
+                    layout,
+                ]
+                if gallery
+                else [cfg["seed"], prefix, layout] + ([family] if family else [])
             )
-        identity = (
-            [
-                "domain-v1" if domain and not pilot else cfg["recipe"],
-                cfg["seed"],
-                i,
-                prefix,
-                layout,
-            ]
-            if gallery
-            else [cfg["seed"], prefix, layout] + ([family] if family else [])
-        )
-        parent = digest(encode(identity))[:12]
-        views = cfg["profiles"]
-        if count is not None and i * 2 + 1 == count:
-            views = views[:1]
-        for base in views:
-            p = dict(base)
-            if family:
-                p["jpeg"] += int(rng.integers(-6, 7))
-                p["width"] += int(rng.integers(-7, 8))
-                p["sigma"] = round(p["sigma"] * float(rng.uniform(0.88, 1.12)), 3)
-                p["noise"] += int(rng.integers(-1, 2))
-            sid = "syn-" + parent + "-" + p["key"]
-            if pilot:
-                slot = i if count is None else schedule[i][1]
-                p = profile(p["key"], slot, token, parent, pilot)
-                if count is not None:
-                    register(p, schedule[i][2])
-            elif gallery:
-                p = vary(p["key"], parent, i)
-                if domain:
-                    p = capture(p, i, token, layout)
-                    if calibrated or control:
-                        series = (
-                            "letter"
-                            if i >= 12
-                            else "letter-digit"
-                            if token[3].isdigit()
-                            else "two-letters"
-                        )
-                        p["format"] = (
-                            f"{p['vehicle']}-{layout}-{series}-{p['suffix_length']}"
-                        )
-                    if calibrated:
-                        p["calibration"] = settings(p["key"], i)
-            seed = int(digest(sid.encode())[:8], 16)
-            if gallery and p["key"] in ("day", "night"):
-                seed = int(parent[:8], 16)
-            image, mask, totals, lines, quad = scene(
-                token, layout == "double", p, seed, angle
-            )
-            tokens.append(token)
-            thumbnails.append(thumbnail(image))
-            boxes, yolo = [], []
-            for pos, ch in enumerate(token, 1):
-                y, x = np.where(mask == pos)
-                if not len(x) or len(x) > totals[pos]:
-                    raise ValueError(f"{sid} glyph {pos}: invalid visibility")
-                left, t, r, b = map(int, (x.min(), y.min(), x.max() + 1, y.max() + 1))
-                cid = classes.index(ch)
-                boxes.append(
-                    dict(
-                        class_id=cid,
-                        ordinal=pos,
-                        xyxy=[left, t, r, b],
-                        row=int(layout == "double" and pos > p.get("series_end", 4)),
-                        visible=len(x),
-                        total=int(totals[pos]),
+            parent = digest(encode(identity))[:12]
+            views = cfg["profiles"]
+            if modern:
+                views = [views[k] for k in schedule[i][5]]
+            if count is not None and i * 2 + 1 == count and len(views) == 2:
+                views = views[:1]
+            for base in views:
+                p = dict(base)
+                if family:
+                    p["jpeg"] += int(rng.integers(-6, 7))
+                    p["width"] += int(rng.integers(-7, 8))
+                    p["sigma"] = round(p["sigma"] * float(rng.uniform(0.88, 1.12)), 3)
+                    p["noise"] += int(rng.integers(-1, 2))
+                sid = "syn-" + parent + "-" + p["key"]
+                if pilot:
+                    slot = i if count is None else schedule[i][1]
+                    p = profile(
+                        p["key"],
+                        slot,
+                        token,
+                        parent,
+                        pilot,
+                        schedule[i][3] if modern else None,
                     )
+                    if modern:
+                        idx = schedule[i][2]
+                        p["typeface"] = schedule[i][4]
+                        local = additions[idx - 24] if idx >= 24 else None
+                        register(p, idx, local)
+                    elif count is not None:
+                        register(p, schedule[i][2])
+                elif gallery:
+                    p = vary(p["key"], parent, i)
+                    if domain:
+                        p = capture(p, i, token, layout)
+                        if calibrated or control:
+                            series = (
+                                "letter"
+                                if i >= 12
+                                else "letter-digit"
+                                if token[3].isdigit()
+                                else "two-letters"
+                            )
+                            p["format"] = (
+                                f"{p['vehicle']}-{layout}-{series}-{p['suffix_length']}"
+                            )
+                        if calibrated:
+                            p["calibration"] = settings(p["key"], i)
+                seed = int(digest(sid.encode())[:8], 16)
+                if gallery and p["key"] in ("day", "night"):
+                    seed = int(parent[:8], 16)
+                source = (pack, local) if modern and local else None
+                yield (
+                    sid,
+                    parent,
+                    layout,
+                    family,
+                    p,
+                    seed,
+                    token,
+                    (token, layout == "double", p, seed, angle, source),
                 )
-                yolo.append(
-                    f"{cid} {(left + r) / (2 * image.width):.9f} {(t + b) / (2 * image.height):.9f} "
-                    f"{(r - left) / image.width:.9f} {(b - t) / image.height:.9f}\n"
-                )
-            det = dict(
-                schema="visible-ink-v2", id=sid, boxes=boxes, size=list(image.size)
-            )
-            ocr = dict(
-                schema="fiction-ocr-v2",
-                id=sid,
-                display="\n".join(lines),
-                transcript=token,
-            )
-            if pilot:
-                validate_format(p["format"], ocr["display"], token)
-            full_mask = np.pad(mask, ((0, image.height - H), (0, 0)))
-            files = {
-                f"images/{sid}.png": png(image),
-                f"masks/{sid}.png": png(Image.fromarray(full_mask)),
-                f"detection/{sid}.json": encode(det),
-                f"ocr/{sid}.json": encode(ocr),
-                f"yolo/{sid}.txt": "".join(yolo).encode(),
-            }
-            manifest["records"].append(
+
+    yield from _annotate(manifest, _ordered(jobs(), workers), progress)
+
+
+def _annotate(manifest, frames, progress=None):
+    """Share mask-derived exports and global grouping with local experiments."""
+    cfg = manifest["recipe"]
+    modern = cfg["recipe"] == "native-v2"
+    count = cfg.get("count")
+    pilot = cfg["recipe"] in ("pilot-v1", "native-v1", "native-v2")
+    classes = manifest["classes"]
+    tokens, thumbnails = [], []
+    for job, rendered in frames:
+        sid, parent, layout, family, p, seed, token, _ = job
+        image, mask, totals, lines, quad = rendered
+        tokens.append(token)
+        thumbnails.append(thumbnail(image))
+        boxes, yolo = [], []
+        for pos, ch in enumerate(token, 1):
+            y, x = np.where(mask == pos)
+            if not len(x) or len(x) > totals[pos]:
+                raise ValueError(f"{sid} glyph {pos}: invalid visibility")
+            left, t, r, b = map(int, (x.min(), y.min(), x.max() + 1, y.max() + 1))
+            cid = classes.index(ch)
+            boxes.append(
                 dict(
-                    id=sid,
-                    parent=parent,
-                    layout=layout,
-                    profile=p["key"],
-                    seed=seed,
-                    projected_corners=quad,
-                    family=family,
-                    settings=p,
-                    sha256={name: digest(data) for name, data in files.items()},
+                    class_id=cid,
+                    ordinal=pos,
+                    xyxy=[left, t, r, b],
+                    row=int(layout == "double" and pos > p.get("series_end", 4)),
+                    visible=len(x),
+                    total=int(totals[pos]),
                 )
             )
-            if count is not None:
-                manifest["records"][-1]["lineage"] = p.pop("lineage")
-            yield from files.items()
-    manifest["near_pairs"] = assign(manifest["records"], tokens, thumbnails)
+            yolo.append(
+                f"{cid} {(left + r) / (2 * image.width):.9f} {(t + b) / (2 * image.height):.9f} "
+                f"{(r - left) / image.width:.9f} {(b - t) / image.height:.9f}\n"
+            )
+        det = dict(schema="visible-ink-v2", id=sid, boxes=boxes, size=list(image.size))
+        ocr = dict(
+            schema="fiction-ocr-v2",
+            id=sid,
+            display="\n".join(lines),
+            transcript=token,
+        )
+        if pilot:
+            validate_format(p["format"], ocr["display"], token)
+        full_mask = np.pad(mask, ((0, image.height - mask.shape[0]), (0, 0)))
+        files = {
+            f"images/{sid}.png": png(image),
+            f"masks/{sid}.png": png(Image.fromarray(full_mask)),
+            f"detection/{sid}.json": encode(det),
+            f"ocr/{sid}.json": encode(ocr),
+            f"yolo/{sid}.txt": "".join(yolo).encode(),
+        }
+        manifest["records"].append(
+            dict(
+                id=sid,
+                parent=parent,
+                layout=layout,
+                profile=p["key"],
+                seed=seed,
+                projected_corners=quad,
+                family=family,
+                settings=p,
+                sha256={name: digest(data) for name, data in files.items()},
+            )
+        )
+        if count is not None:
+            manifest["records"][-1]["lineage"] = p.pop("lineage")
+        yield from files.items()
+        if progress:
+            progress(len(tokens))
+    manifest["near_pairs"] = assign(
+        manifest["records"],
+        tokens,
+        thumbnails,
+        modern=modern,
+        by_source="backend" in cfg,
+    )
     if count is not None:
         for rec in manifest["records"]:
             yield f"metadata/{rec['id']}.json", encode(rec)
@@ -306,6 +461,14 @@ def unchanged(folder, checksum):
         raise ValueError("dataset changed during use")
 
 
+def image_size(recipe):
+    if recipe.get("backend") == "traffic-v3":
+        from .road import SIZES
+
+        return SIZES[recipe["road"]["size"]]
+    return W, H + 26
+
+
 def inventory(folder):
     raw = read(folder / "manifest.json", MAX_MANIFEST)
     m = parse(raw)
@@ -317,8 +480,17 @@ def inventory(folder):
         raise ValueError("invalid synthetic manifest")
     cfg = m["recipe"]
     kind = cfg["recipe"]
+    if cfg.get("backend") == "traffic-v3" and kind == "native-v2":
+        from .road import options
+
+        options(**cfg["road"])
+    elif "backend" in cfg and (
+        cfg["backend"] != "traffic-v2" or kind != "native-v2" or cfg.get("count") != 24
+    ):
+        raise ValueError("unsupported backend")
     if kind not in (
         "native-v1",
+        "native-v2",
         "pilot-v1",
         "gallery-v3",
         "domain-v1",
@@ -327,7 +499,7 @@ def inventory(folder):
         "crop-study-v2",
     ):
         raise ValueError("unsupported recipe")
-    native = kind == "native-v1"
+    native = kind in ("native-v1", "native-v2")
     count = cfg.get("count")
     if (
         native != (count is not None)
@@ -427,7 +599,7 @@ def inventory(folder):
     return m, paths, digest(raw)
 
 
-def validate(folder, mode="replay"):
+def validate(folder, mode="replay", *, pack=None, workers=1):
     if mode not in ("quick", "full", "replay"):
         raise ValueError("invalid validation mode")
     manifest, paths, manifest_hash = inventory(folder)
@@ -438,6 +610,21 @@ def validate(folder, mode="replay"):
             images=len(manifest["records"]),
             files=len(paths),
             manifest_sha256=manifest_hash,
+        )
+    traffic = recipe.get("backend") == "traffic-v2"
+    road = recipe.get("road") if recipe.get("backend") == "traffic-v3" else None
+    if road:
+        from .road import check
+
+        check(manifest)
+    if traffic:
+        from .traffic import check_sources
+
+        check_sources(manifest)
+    modern = recipe["recipe"] == "native-v2"
+    if mode == "replay" and modern and bool(pack) != bool(recipe["local_pack"]):
+        raise ValueError(
+            "supply the matching --pack only for a dataset with local scenes"
         )
     if mode == "replay":
         replayed = set()
@@ -451,7 +638,24 @@ def validate(folder, mode="replay"):
             recipe["recipe"] == "control-v1",
             recipe.get("arm"),
             recipe.get("count"),
+            sampling=None
+            if traffic or road
+            else recipe["sampling"]
+            if modern
+            else False,
+            traffic=traffic,
+            road=road,
+            pack=pack,
+            workers=workers,
         ):
+            if (
+                name == "manifest.json"
+                and not modern
+                and manifest.get("runtime", {}).get("generator") == "0.2.1a0"
+            ):
+                original = parse(expected)
+                original["runtime"]["generator"] = "0.2.1a0"
+                expected = encode(original)
             if name == "manifest.json" and "runtime" not in manifest:
                 original = parse(expected)
                 del original["runtime"]
@@ -488,6 +692,7 @@ def validate(folder, mode="replay"):
             "control-v1",
             "pilot-v1",
             "native-v1",
+            "native-v2",
         ):
             cells[
                 "/".join(
@@ -508,7 +713,7 @@ def validate(folder, mode="replay"):
                 raise ValueError("input changed during validation")
             return data
 
-        size = (W, H + 26)
+        size = image_size(recipe)
         raw = verified(f"images/{sid}.png")
         photo = decode(im, shape=size, raw=raw)
         seen.append(thumbnail(photo))
@@ -524,7 +729,7 @@ def validate(folder, mode="replay"):
         det = parse(verified(f"detection/{sid}.json"))
         text = parse(verified(f"ocr/{sid}.json"))
         tokens.append(text["transcript"])
-        if recipe["recipe"] in ("pilot-v1", "native-v1"):
+        if recipe["recipe"] in ("pilot-v1", "native-v1", "native-v2"):
             spec = rec["settings"]["format"]
             validate_format(spec, text["display"], text["transcript"])
             if (
@@ -537,13 +742,20 @@ def validate(folder, mode="replay"):
         if (
             mask.shape != size[::-1]
             or det["size"] != list(size)
-            or mask[H:].any()
+            or mask[size[1] - 26 :].any()
             or set(np.unique(mask)) != set(range(len(text["transcript"]) + 1))
             or len(text["transcript"])
             != (
                 rec["settings"]["series_end"] + rec["settings"]["suffix_length"]
                 if recipe["recipe"]
-                in ("domain-v1", "calibrated-v1", "control-v1", "pilot-v1", "native-v1")
+                in (
+                    "domain-v1",
+                    "calibrated-v1",
+                    "control-v1",
+                    "pilot-v1",
+                    "native-v1",
+                    "native-v2",
+                )
                 else 8
                 if recipe["recipe"] == "gallery-v3" and rec["layout"] == "single"
                 else 9
@@ -557,6 +769,7 @@ def validate(folder, mode="replay"):
             "control-v1",
             "pilot-v1",
             "native-v1",
+            "native-v2",
         ):
             lengths[str(len(text["transcript"]))] += 1
             vehicles[rec["settings"]["vehicle"]] += 1
@@ -612,7 +825,7 @@ def validate(folder, mode="replay"):
         raise ValueError("duplicate image")
     records = manifest["records"]
     copies = [dict(r) for r in records]
-    links = assign(copies, tokens, seen)
+    links = assign(copies, tokens, seen, modern=modern, by_source=bool(traffic or road))
     near = len(links)
     if (
         links != manifest["near_pairs"]
@@ -622,16 +835,20 @@ def validate(folder, mode="replay"):
         raise ValueError("invalid grouping or changed manifest")
     unchanged(folder, manifest_hash)
     extra = {"validation": mode}
-    if recipe["recipe"] == "native-v1":
+    if recipe["recipe"] in ("native-v1", "native-v2"):
         from .sampling import integrity
 
         extra.update(integrity(manifest, near))
+        if modern:
+            from .quality import quality
+
+            extra["quality"] = quality(records, recipe)
     return dict(
         **extra,
         **(dict(vehicles=vehicles, lengths=lengths) if vehicles else {}),
         **(
             dict(format_validated=len(images))
-            if recipe["recipe"] in ("pilot-v1", "native-v1")
+            if recipe["recipe"] in ("pilot-v1", "native-v1", "native-v2")
             else {}
         ),
         positions=positions,
@@ -663,15 +880,38 @@ def build(
     control=False,
     pilot=None,
     count=None,
+    *,
+    workers=1,
+    sampling=None,
+    pack=None,
+    progress=None,
+    traffic=False,
+    road=None,
 ):
     n = sample_count(families, gallery or domain or calibrated or control, pilot, count)
-    with staged(folder, estimate(n)) as stage:
+    if count is None and (sampling is not None or pack or workers != 1):
+        raise ValueError("use --count for planner options")
+    with staged(folder, estimate(n, workers=workers)) as stage:
         for name, data in payloads(
-            seed, families, gallery, weights, domain, calibrated, control, pilot, count
+            seed,
+            families,
+            gallery,
+            weights,
+            domain,
+            calibrated,
+            control,
+            pilot,
+            count,
+            workers=workers,
+            sampling=sampling,
+            pack=pack,
+            progress=progress,
+            traffic=traffic,
+            road=road,
         ):
             path = stage / name
             path.parent.mkdir(exist_ok=True, parents=True)
             with path.open("xb") as fh:
                 fh.write(data)
-        result = validate(stage)
+        result = validate(stage, pack=pack, workers=workers)
     return result

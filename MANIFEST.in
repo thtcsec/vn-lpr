@@ -2,3 +2,4 @@ include SECURITY.md
 include locks/release.txt locks/release.in
 include docs/SECURITY_MODEL.md
 include docs/RISK.md
+include docs/TRAFFIC02.md docs/TRAFFIC03.md

@@ -27,10 +27,27 @@ fixtures.update(
     for r in records
     if r["id"].startswith("syn-" + r["parent"] + "-") and len(r["parent"]) == 12
 )
+
+
+# Only the SHA-256 of a matching local traffic atlas in its owning module.
+def traffic_pins(indices):
+    return {
+        fingerprint(
+            hashlib.sha256(
+                (Path("vn_lpr/assets/traffic") / f"source{i}.png").read_bytes()
+            ).hexdigest()
+        )
+        for i in indices
+    }
+
+
 known = {
+    "vn_lpr/traffic.py": traffic_pins(range(3)),
+    "vn_lpr/road.py": traffic_pins(range(3, 8)),
     "samples/manifest.json": fixtures | assets,
     "vn_lpr/camera.py": assets,
     "vn_lpr/context.py": assets,
+    "vn_lpr/scenes.json": assets,
 }
 unresolved = reviewed = 0
 for name, hits in json.load(sys.stdin)["results"].items():

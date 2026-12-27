@@ -1,6 +1,6 @@
 # Command guide
 
-Use a fresh Python 3.11 or 3.12 environment. Follow the hash-checked checkout installation in the [README](../README.md). Replace `vn-lpr` with `python -m vn_lpr` if preferred. Run `python -m unittest discover -s tests -v` to exercise the local test suite.
+Install locks/dev.txt with the same hash and wheel flags before running tests. See [native-v2](ENGINEERING.md) for local packs, weights, worker limits and reporting. Use a fresh Python 3.11 or 3.12 environment. Follow the hash-checked checkout installation in the [README](../README.md). Replace `vn-lpr` with `python -m vn_lpr` if preferred. Run `python -m unittest discover -s tests -v` to exercise the local test suite.
 
 ## Native dataset
 
@@ -10,7 +10,7 @@ vn-lpr validate runs/data
 vn-lpr preview runs/data runs/view --format both --seed 87013 --limit 16
 ```
 
-Count is a positive number of images. It implies primary vehicle rendering and also accepts explicit --primary. Use a fresh path, one family, no weight file and no other mode. Each parent yields day then night. An odd last image is day. The complete dataset shares one manifest and partition assignment. With fewer than three connected components all records are train only. The pairwise check grows quadratically. No claim of unbounded scale.
+Count is a positive number of images. It implies primary vehicle rendering and also accepts explicit --primary. Use a fresh path, one family, no weight file and no other mode. Default weights pair day and night in seeded order. Unequal lighting weights give one view per parent. The complete dataset shares one manifest and partition assignment. With fewer than three connected components all records are train only. Indexed candidates still have a quadratic worst case. No claim of unbounded scale.
 
 Preview is optional and requires a fresh directory outside a native dataset. Options are html, sheet or both (default). It checks the quick inventory first, samples without replacement by vehicle, light and difficulty, and writes selection.json with IDs. The default limit is 16 and the default sampling seed is 42. The preview command never creates training data.
 

@@ -59,3 +59,24 @@ Two more original AI-generated sheets were produced with text-only OpenAI ImageG
 | vehicles2.png | 64365fcf31bc23b6b7bcc955d85e6c1d160892c4adef2664136bb8abec1344ca | Four motorcycle rears, two car fronts, SUV and truck |
 
 Each 1024 by 1536 sheet stores eight independently composed tiles. No recolor, crop or illumination variant increases the scene count. Registration coordinates were annotated by hand. BlenderProc and domain randomization are conceptual references only. See the [case study](docs/CASE_STUDY.md).
+
+## Dataset engineering
+
+The versioned scene catalog indexes the same three synthetic sheets described above. No external scene files were added. Local pack declarations do not grant redistribution rights. The deficit planner, mean-intensity candidate filter with exact thumbnail checks and whole-group allocation are project implementations. The split objective considers multiple marginal distributions with explicit size targets. [StratifiedGroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) is a conceptual comparison only. No scikit-learn code or runtime dependency was added. [Hypothesis](https://github.com/HypothesisWorks/hypothesis) is a development-only testing tool under MPL-2.0.
+
+## Traffic camera artwork
+
+Copyright 2026 thtcsec to the extent rights exist. The owner authorizes MIT distribution of project-held rights in the eight sheets in vn_lpr/assets/traffic. They were generated from original text prompts with OpenAI ImageGen. No reference photographs, historical predictions, private pixels, or third-party vehicle assets were provided to the image generator. All vehicles and riders are synthetic. The toolkit adds fictional characters and synthetic markings offline.
+
+See [OpenAI terms on content](https://openai.com/policies/terms-of-use/) and [business terms](https://openai.com/policies/services-agreement/) as applicable. Output rights are limited by applicable law. Exclusive copyright, uniqueness and third-party trademark rights are not granted by this notice. Incidental features such as grille designs and shoe stripes are scene details. No brand is used to identify or endorse VN-LPR. No third-party logo asset or photographic source was identified. The original generation credentials are retained. The three separately licensed fonts retain their OFL notices.
+
+| File | Origin | SHA-256 |
+|---|---|---|
+| source0.png | Pilot 02 junction | 4aa84e35859a625f80d469cddfc8adf225092ce0cb5990ef9f3a593aaa5597db |
+| source1.png | Pilot 02 flyover | 2327167529ebf8f003409f938675615d8d388bf8048f8247a86f7b2616aeb843 |
+| source2.png | Pilot 02 market | fc120fff4c24b9a8e4bfddc3991b3daf4d093e810b85d26ea812783df2a89502 |
+| source3.png | Pilot 01 daylight | 49673ddacc36cf257c73002ee5bbfd0011c95e317d279037ab7d17e8be8b6e80 |
+| source4.png | Pilot 01 wet night | 5f9b91623339b801e6a03f03f04b0e5fda2fbf484073e1eb7f51611345be87f0 |
+| source5.png | Pilot 01 monochrome | 89a588287e83937e0702640985d219ec60a09c12304f48e3e06a7e0d8a025d4d |
+| source6.png | Port approach | 8a96254d9fc4f4b9335e9df6cfbd397dad00754226c2f8c07d33c171e16bad7a |
+| source7.png | Roundabout | 5599960c8e48fe683c04f3e5e9c52d3a7668eeef173e880f8841169c2985a8ca |

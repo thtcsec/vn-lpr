@@ -10,7 +10,7 @@ Checksums catch accidental or partial changes. Someone who can rewrite an entire
 
 | Operation | Ceiling |
 | --- | --- |
-| Native generation and synthetic validation | 256 images, one worker, one native thread per configured pool, OpenCL disabled |
+| Native generation and synthetic validation | 256 images, one worker by default, optional two for native-v2, one native thread per configured pool, OpenCL disabled |
 | Classic and fixed recipes | 1 to 8 classic families, fixed gallery of 48 or pilot of 16 |
 | Optional preview | 64 selected views |
 | JSON and CSV inputs | 1 MiB, up to 2048 external records, JSON nesting depth 48, 350000 combined opening containers and commas including string content |
@@ -20,7 +20,7 @@ Checksums catch accidental or partial changes. Someone who can rewrite an entire
 | Synthetic image or mask | PNG, 512 KiB each, full validation requires 392 by 298 |
 | Prediction | 128 characters each for ID and text |
 
-Use the CLI in a fresh process to configure native libraries before import. Already initialized libraries in a Python host can retain other settings. Exhaustive grouping remains quadratic within the cap. Counts above the limit are refused, never split implicitly. Reduce the workload or free resources before retrying.
+Use the CLI in a fresh process to configure native libraries before import. Already initialized libraries in a Python host can retain other settings. Native-v2 worker pairs add a 256 MiB admission reserve. They use local Python subprocesses and require a host that allows spawning. Exhaustive historical grouping and worst-case indexed matching remain quadratic within the cap. Counts above the limit are refused, never split implicitly. Reduce the workload or free resources before retrying.
 
 Generation preflight budgets 8 MiB plus 1 MiB per image on disk and 256 MiB plus half the count rounded down in memory. Preview uses 8 plus twice the limit on disk and 256 plus twice the limit in RAM, all in MiB. Each check requires another 128 MiB free. These are admission estimates based on host availability, not reservations, cgroup-aware limits or guarantees. Free space may change. Read-only validation uses bounded inputs and sequential decoding. Standalone diagnostic scripts use bounded crops. Production-scale workloads are outside this alpha.
 
