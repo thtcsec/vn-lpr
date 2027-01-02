@@ -2,6 +2,8 @@
 
 Generate fictional Vietnamese license plate research crops with character boxes, instance masks and OCR transcripts. Test a data loader, inspect partial characters or compare OCR predictions across lighting conditions. Generation runs offline on CPU after installation.
 
+> Release review in progress. These candidates use [Pillow 13.1.0](docs/RISK.md).
+
 ## Install and run
 
 From a checkout in a fresh Python 3.11 or 3.12 environment on Windows or Ubuntu:
@@ -44,6 +46,8 @@ vn-lpr validate outputs/run-001/dataset
 | `--no-preview` | Keep the index and summary, skip the gallery. Incompatible with `--open` |
 
 The stationary profile uses one worker and 392×298 images. For JSON output use the existing commands individually, starting with `vn-lpr generate study --count 64`. See [CLI](docs/CLI.md), [schemas](docs/SCHEMAS.md) and [case study](docs/CASE_STUDY.md).
+
+Read the [security model](docs/SECURITY_MODEL.md) before handling outside data. Use `vn-lpr generate study --count 64 --preflight` to estimate resources. Validation defaults to strict replay.
 
 ## Research limits
 

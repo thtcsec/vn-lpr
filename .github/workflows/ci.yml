@@ -1,5 +1,8 @@
 name: CPU checks
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -18,7 +21,16 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install .
+      - name: Verify release wheels and build locally
+        shell: bash
+        run: |
+          python -m pip download --only-binary=:all: --require-hashes -r locks/release.txt -d wheelhouse
+          python -m pip install --no-index --find-links wheelhouse --only-binary=:all: --require-hashes -r locks/release.txt
+          python -m build --no-isolation
+          python tools/artifacts.py dist wheelhouse
+          cat dist/SHA256SUMS
+          python -m pip install --no-index --no-deps dist/*.whl
+          python -m pip check
       - run: python -B -m unittest discover -s tests -v
       - name: Installed package smoke test
         working-directory: ${{ runner.temp }}
@@ -27,5 +39,38 @@ jobs:
           vn-lpr generate synthetic-ci --primary --seed 42173
           vn-lpr validate synthetic-ci
           vn-lpr generate native-ci --count 16 --seed 813700
+          vn-lpr validate native-ci --mode quick
+          vn-lpr validate native-ci --mode full
           vn-lpr validate native-ci
           vn-lpr preview native-ci native-review --format sheet
+  security:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - id: install
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r locks/dev.txt
+      - run: ruff check --select E4,E7,E9,F .
+      - name: Secret scan of tracked files
+        if: always() && steps.install.outcome == 'success'
+        shell: bash
+        run: detect-secrets --cores 1 scan --no-verify | python tools/check_secrets.py
+      - name: Report all Bandit results and block medium or higher
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          bandit -r vn_lpr tools calibrate.py review.py offline_check.py --exit-zero
+          bandit -r vn_lpr tools calibrate.py review.py offline_check.py --severity-level medium
+      - name: Audit complete dependency lock
+        if: always() && steps.install.outcome == 'success'
+        run: pip-audit -r locks/dev.txt --require-hashes --disable-pip --strict

@@ -39,7 +39,7 @@ The systematic resampling implementation and procedural ambient lighting are ori
 
 ## External dependencies and data
 
-[Python](https://docs.python.org/3.11/license.html), [NumPy](https://github.com/numpy/numpy/blob/v2.2.6/LICENSE.txt), [Pillow](https://github.com/python-pillow/Pillow/blob/11.3.0/LICENSE), [OpenCV](https://github.com/opencv/opencv/blob/4.10.0/LICENSE) and its [Python packaging](https://github.com/opencv/opencv-python/blob/4.x/LICENSE.txt) retain their own terms. No interpreter, native wheel, model weights or third-party dataset is bundled. See [references](REFERENCES.md) for research access requirements. Dataset users must independently obtain authorization.
+[Python](https://docs.python.org/3.11/license.html), [NumPy](https://github.com/numpy/numpy/blob/v2.2.6/LICENSE.txt), [Pillow](https://github.com/python-pillow/Pillow/blob/13.1.0/LICENSE), [OpenCV](https://github.com/opencv/opencv/blob/5.1.0/LICENSE) and its [Python packaging](https://github.com/opencv/opencv-python/blob/4.x/LICENSE.txt) retain their own terms. No interpreter, native wheel, model weights or third-party dataset is bundled. See [references](REFERENCES.md) for research access requirements. Dataset users must independently obtain authorization.
 
 ## Aggregate calibration
 

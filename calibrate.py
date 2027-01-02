@@ -2,6 +2,8 @@
 
 import argparse
 import json
+from vn_lpr.safety import rows, load, decode, relative
+from vn_lpr.study import inventory
 from pathlib import Path
 import cv2 as cv
 import numpy as np
@@ -60,18 +62,15 @@ COLUMNS = [
 
 
 def regions(table):
-    rows = json.loads(table.read_bytes())
-    for row in rows:
+    for row in rows(load(table)):
         key = row["lighting"]
         if key not in ("day", "night"):
             raise ValueError("invalid stratum")
         a, b, c, d = row["roi"]
-        file = (table.parent / row["file"]).resolve()
-        if not file.is_relative_to(
-            table.parent.resolve()
-        ) or file.suffix.lower() not in (".png", ".jpg", ".jpeg"):
-            raise ValueError("invalid source")
-        image = cv.imdecode(np.fromfile(file, dtype=np.uint8), 1)
+        file = relative(table.parent, row["file"])
+        image = np.asarray(decode(file).convert("RGB"))[:, :, ::-1]
+        if any(type(n) is not int for n in (a, b, c, d)):
+            raise ValueError("invalid ROI")
         if image is None or not (
             0 <= a < c <= image.shape[1] and 0 <= b < d <= image.shape[0]
         ):
@@ -80,13 +79,13 @@ def regions(table):
 
 
 def run(folder):
-    data = json.loads((folder / "manifest.json").read_bytes())
-    if data.get("synthetic") is not True:
-        raise ValueError("expected a synthetic run")
+    data, _, _ = inventory(folder)
     for r in data["records"]:
-        image = cv.imdecode(
-            np.fromfile(folder / "images" / (r["id"] + ".png"), dtype=np.uint8), 1
-        )
+        image = np.asarray(
+            decode(folder / "images" / (r["id"] + ".png"), shape=(392, 298)).convert(
+                "RGB"
+            )
+        )[:, :, ::-1]
         yield r["profile"], image[:272]
 
 

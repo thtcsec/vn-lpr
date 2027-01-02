@@ -3,13 +3,13 @@
 import json
 import secrets
 import shlex
-import stat
 import sys
 import webbrowser
 from html import escape
 from itertools import count
 from pathlib import Path
 from time import perf_counter
+from .safety import check_path
 
 
 def configure(commands):
@@ -33,6 +33,9 @@ def configure(commands):
     )
     run.add_argument(
         "--interactive", action="store_true", help="confirm settings in a terminal"
+    )
+    run.add_argument(
+        "--workers", type=int, choices=[1], default=1, help="fixed single worker"
     )
     view = run.add_mutually_exclusive_group()
     view.add_argument(
@@ -107,23 +110,10 @@ def settings(args):
     return config
 
 
-def check_path(path):
-    for part in (*path.parents, path):
-        try:
-            info = part.lstat()
-        except FileNotFoundError:
-            continue
-        if (
-            stat.S_ISLNK(info.st_mode)
-            or getattr(info, "st_file_attributes", 0)
-            & stat.FILE_ATTRIBUTE_REPARSE_POINT
-        ):
-            raise ValueError("use a local directory without links or junctions")
-
-
 def reserve(root):
     if ".." in root.parts:
         raise ValueError("use an output path without '..'")
+    check_path(root)
     root = root.absolute()
     check_path(root)
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -191,7 +181,7 @@ pre{{white-space:pre-wrap;background:#eef5f5;padding:1em}}</style>
 
 def execute(args):
     from .study import build
-    from .preview import _render
+    from .preview import preview
 
     config = settings(args)
     folder = reserve(args.output)
@@ -206,7 +196,10 @@ def execute(args):
     stage("Validation passed")
     if config["preview_limit"]:
         stage("Creating preview")
-        _render(dataset, folder / "preview", args.seed, config["preview_limit"], "both")
+        preview(dataset, folder / "preview", args.seed, config["preview_limit"], "both")
+    from .study import unchanged
+
+    unchanged(dataset, quality["manifest_sha256"])
     report(folder, config, quality)
     index = folder / "index.html"
     stage(

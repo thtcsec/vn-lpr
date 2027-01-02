@@ -1,12 +1,13 @@
 """Optional native review artifacts. Never change the dataset."""
 
 import base64
-import json
+from html import escape
+from .safety import decode, parse, staged, estimate, check_path
 from collections import defaultdict
 from random import Random
 from PIL import Image, ImageDraw
 from .camera import font
-from .study import validate, encode
+from .study import encode, verified, unchanged
 
 
 def select(records, seed, limit):
@@ -31,22 +32,33 @@ def select(records, seed, limit):
 
 
 def preview(folder, output, seed, limit, mode):
-    if limit < 1 or seed < 0 or output.resolve().is_relative_to(folder.resolve()):
+    plan = estimate(limit, True)
+    check_path(folder)
+    check_path(output)
+    if (
+        mode not in ("sheet", "html", "both")
+        or limit < 1
+        or seed < 0
+        or output.resolve().is_relative_to(folder.resolve())
+    ):
         raise ValueError(
             "use a positive limit, nonnegative seed and a separate preview directory"
         )
     if output.exists():
         raise FileExistsError(output)
-    validate(folder)
-    return _render(folder, output, seed, limit, mode)
+    from .study import inventory
 
-
-def _render(folder, output, seed, limit, mode):
-    data = json.loads((folder / "manifest.json").read_bytes())
+    data, _, checksum = inventory(folder)
     if data["recipe"]["recipe"] != "native-v1":
         raise ValueError("preview requires a --count dataset")
     rows = select(data["records"], seed, limit)
-    output.mkdir(parents=True)
+    with staged(output, plan) as stage:
+        result = render(folder, stage, seed, mode, rows)
+        unchanged(folder, checksum)
+        return result
+
+
+def render(folder, output, seed, mode, rows):
     cols = min(4, len(rows))
     sheet = None
     if mode != "html":
@@ -68,24 +80,29 @@ def _render(folder, output, seed, limit, mode):
         p = r["settings"]
         path = folder / "images" / (sid + ".png")
         label = f"{r['lineage']['scene']}   /   {r['profile']}   /   {p['difficulty']}   /   {r['partition']}"
+        if len(label) > 128:
+            raise ValueError("oversized preview label")
+        raw = verified(folder, r, f"images/{sid}.png")
+        im = decode(path, shape=(392, 298), raw=raw)
         if sheet:
             x, y = 18 + i % cols * 338, 66 + i // cols * 292
-            with Image.open(path) as im:
-                sheet.paste(im.resize((320, 243), Image.Resampling.LANCZOS), (x, y))
+            sheet.paste(im.resize((320, 243), Image.Resampling.LANCZOS), (x, y))
             pen.text((x, y + 245), label, font=font(18), fill="white")
         if mode != "sheet":
-            src = base64.b64encode(path.read_bytes()).decode()
+            src = base64.b64encode(raw).decode()
             boxes = []
-            for b in json.loads((folder / "detection" / (sid + ".json")).read_bytes())[
-                "boxes"
-            ]:
+            for b in parse(verified(folder, r, f"detection/{sid}.json"))["boxes"]:
                 x, y, u, v = b["xyxy"]
+                if any(type(n) is not int for n in (x, y, u, v)) or not (
+                    0 <= x < u <= 392 and 0 <= y < v <= 272
+                ):
+                    raise ValueError("invalid preview coordinates")
                 color = "orange" if b["visible"] < b["total"] else "cyan"
                 boxes.append(
                     f'<rect x="{x}" y="{y}" width="{u - x}" height="{v - y}" stroke="{color}"/>'
                 )
             cards.append(
-                f'<article>{label}<svg viewBox="0 0 392 298"><image width="392" height="298" href="data:image/png;base64,{src}"/>{"".join(boxes)}</svg><small>{sid}</small></article>'
+                f'<article>{escape(label)}<svg viewBox="0 0 392 298"><image width="392" height="298" href="data:image/png;base64,{src}"/>{"".join(boxes)}</svg><small>{escape(sid)}</small></article>'
             )
     if sheet:
         sheet.save(output / "gallery.png")

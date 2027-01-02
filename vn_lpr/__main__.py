@@ -1,14 +1,15 @@
 """Local dataset commands. No network integration."""
 
 import argparse
-import sys
 import csv
 import json
 from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter
-from .study import build, validate
+from .study import build, validate, sample_count
+from .safety import estimate, preflight, load
+import sys
 from .evaluate import evaluate
 from .vnlp import convert
 
@@ -49,6 +50,14 @@ def main():
     commands = cli.add_subparsers(dest="command", required=True)
     configure(commands)
     generate = commands.add_parser("generate", help="write a fresh synthetic dataset")
+    generate.add_argument(
+        "--preflight",
+        action="store_true",
+        help="check resource estimates without writing",
+    )
+    generate.add_argument(
+        "--workers", type=int, choices=[1], default=1, help="fixed single worker"
+    )
     generate.add_argument("--weights", type=Path, help="gallery JSON weight vectors")
     generate.add_argument("folder", type=Path, help="new dataset directory")
     generate.add_argument(
@@ -58,9 +67,7 @@ def main():
         help="nonnegative 63-bit seed (default 42173)",
     )
     generate.add_argument(
-        "--count",
-        type=int,
-        help="positive native image count (omit for legacy fixture)",
+        "--count", type=int, help="native image count 1..256 (omit for legacy fixture)"
     )
     preview = commands.add_parser(
         "preview", help="sample a native dataset into a separate directory"
@@ -71,7 +78,7 @@ def main():
         "--seed", type=int, default=42, help="nonnegative sample seed (default 42)"
     )
     preview.add_argument(
-        "--limit", type=int, default=16, help="positive sample limit (default 16)"
+        "--limit", type=int, default=16, help="sample limit 1..64 (default 16)"
     )
     preview.add_argument(
         "--format",
@@ -115,8 +122,10 @@ def main():
         action="store_true",
         help="48 paired crops at four difficulty levels",
     )
-    commands.add_parser("validate", help="replay, check and summarize").add_argument(
-        "folder", type=Path
+    validation = commands.add_parser("validate", help="check a dataset, default replay")
+    validation.add_argument("folder", type=Path)
+    validation.add_argument(
+        "--mode", choices=["quick", "full", "replay"], default="replay"
     )
     commands.add_parser("benchmark", help="three local CPU trials").add_argument(
         "--calibrated", action="store_true"
@@ -153,12 +162,34 @@ def main():
             execute(args)
             return
         if args.command == "generate":
+            legacy = args.gallery or args.domain or args.calibrated or args.control
+            if args.count is not None and (
+                legacy
+                or args.pilot == "procedural"
+                or args.weights
+                or args.families != 1
+            ):
+                raise ValueError(
+                    "--count requires primary rendering with one family and no weights"
+                )
+            if not 0 <= args.seed < 2**63 or (
+                args.families != 1 and (legacy or args.pilot)
+            ):
+                raise ValueError("check seed and family count")
+            plan = preflight(
+                args.folder,
+                estimate(sample_count(args.families, legacy, args.pilot, args.count)),
+            )
+            if args.preflight:
+                print(json.dumps(plan))
+                return
+            print(f"Preflight {plan}. Reduce --count if needed.", file=sys.stderr)
             result = build(
                 args.folder,
                 args.seed,
                 args.families,
                 args.gallery,
-                json.loads(args.weights.read_bytes()) if args.weights else None,
+                load(args.weights, 16384) if args.weights else None,
                 domain=args.domain,
                 calibrated=args.calibrated,
                 control=args.control,
@@ -172,7 +203,7 @@ def main():
                 args.folder, args.output, args.seed, args.limit, args.format
             )
         elif args.command == "validate":
-            result = validate(args.folder)
+            result = validate(args.folder, args.mode)
         elif args.command == "benchmark":
             result = benchmark(args.calibrated)
         elif args.command == "vnlp":
@@ -189,14 +220,18 @@ def main():
     except EOFError:
         cli.exit(1, "Input closed. Run cancelled.\n")
     except KeyboardInterrupt:
-        cli.exit(130, "Cancelled. Incomplete runs have no finished index.\n")
+        cli.exit(130, "Interrupted. Inspect the destination before retrying.\n")
+    except MemoryError:
+        cli.exit(1, "Insufficient memory. Reduce the workload.\n")
     except (
+        AttributeError,
+        ArithmeticError,
+        RuntimeError,
         ValueError,
         OSError,
         KeyError,
         TypeError,
         IndexError,
-        OverflowError,
         csv.Error,
     ) as exc:
         if args.command in ("score", "vnlp"):

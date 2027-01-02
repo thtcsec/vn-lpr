@@ -1,22 +1,13 @@
 """Local OCR scoring of independently authorized crops. No image or label export."""
 
-from pathlib import Path
-import json
+from .safety import load, rows, relative, decode, MAX_MANIFEST, check_path
 import hashlib
-from PIL import Image
+
 from collections import defaultdict
 
 
 def crop_key(root, image):
-    path = Path(image)
-    if path.is_absolute() or path.drive or path.root or ".." in path.parts:
-        raise ValueError("expected relative crop path")
-    path = (root / path).resolve()
-    if not path.is_relative_to(root):
-        raise ValueError("image outside dataset root")
-    with Image.open(path) as im:
-        if im.width * im.height > 4_000_000 or im.format not in ("JPEG", "PNG"):
-            raise ValueError("expected small PNG/JPEG crop")
+    with decode(relative(root, image)) as im:
         return (im.size, hashlib.sha256(im.convert("RGB").tobytes()).digest())
 
 
@@ -32,18 +23,25 @@ def edits(a, b):
 
 def evaluate(manifest, predictions):
     """Check declared groups, file identities and full held-out prediction coverage."""
-    info = json.loads(manifest.read_bytes())
+    info = load(manifest, MAX_MANIFEST)
+    prediction_rows = rows(load(predictions))
     synthetic = info["schema"] == "vn-lpr-v1" and info.get("synthetic") is True
     if synthetic:
-        from .study import validate
+        from .study import validate, inventory, unchanged, verified
 
         if manifest.name != "manifest.json" or manifest.is_symlink():
             raise ValueError("expected a generated manifest")
-        validate(manifest.parent)
+        validated, _, checksum = inventory(manifest.parent)
+        if validated != info:
+            raise ValueError("input changed")
+        if validate(manifest.parent)["manifest_sha256"] != checksum:
+            raise ValueError("dataset changed before scoring")
         items = []
         for rec in info["records"]:
             sid = rec["id"]
-            text = json.loads((manifest.parent / "ocr" / (sid + ".json")).read_bytes())[
+            from .safety import parse
+
+            text = parse(verified(manifest.parent, rec, f"ocr/{sid}.json"))[
                 "transcript"
             ]
             items.append(
@@ -59,7 +57,7 @@ def evaluate(manifest, predictions):
                 )
             )
     else:
-        items = info["items"]
+        items = rows(info["items"])
     if not synthetic and (
         info["schema"] != "licensed-crops-v1"
         or info["authorized"] is not True
@@ -72,10 +70,10 @@ def evaluate(manifest, predictions):
     ids, files, owners, refs = set(), set(), {}, {}
     buckets = {k: defaultdict(list) for k in ("layout", "condition", "difficulty")}
     unknown = 0
-    root = manifest.resolve().parent
+    root = check_path(manifest).parent
     for item in items:
         sid, group, part = item["id"], item.get("group"), item["partition"]
-        if not isinstance(sid, str) or not sid.strip():
+        if not isinstance(sid, str) or not sid.strip() or len(sid) > 128:
             raise ValueError("invalid id or group")
         if sid in ids or part not in ("train", "validation", "test"):
             raise ValueError("duplicate id or invalid partition")
@@ -104,9 +102,15 @@ def evaluate(manifest, predictions):
                     raise ValueError("invalid stratum")
                 buckets[field][value].append(sid)
     guesses = {}
-    for row in json.loads(predictions.read_bytes()):
+    for row in prediction_rows:
         sid, text = row["id"], row["text"]
-        if sid in guesses or not isinstance(text, str) or len(text) > 128:
+        if (
+            not isinstance(sid, str)
+            or len(sid) > 128
+            or sid in guesses
+            or not isinstance(text, str)
+            or len(text) > 128
+        ):
             raise ValueError("invalid prediction")
         guesses[sid] = text
     if not refs or guesses.keys() != refs.keys():
@@ -126,6 +130,7 @@ def evaluate(manifest, predictions):
 
     result = summarize(refs)
     if synthetic:
+        unchanged(manifest.parent, checksum)
         result["synthetic"] = True
     for field, groups in buckets.items():
         if set(groups) != {"unknown"}:
