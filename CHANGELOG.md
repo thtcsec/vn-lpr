@@ -12,7 +12,7 @@
 - Bound local workloads, restrict crop readers and publish through fresh, no-replace destinations.
 - Add quick and full validation alongside default replay. Record build environment and asset hashes.
 - Update Pillow, OpenCV and build tooling. Add hashed wheel locks, dependency audit, static checks, secret scanning and release inventory.
-- Document the open Pillow advisory and release hold in [the risk review](docs/RISK.md).
+- Pin Pillow 13.1.0 for [CVE-2026-137940](docs/RISK.md) and regenerate the development and release locks.
 - Keep existing sampling, scenes and rendering design. Upgraded codecs can change bytes.
 
 ## v0.2.0-alpha

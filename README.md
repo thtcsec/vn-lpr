@@ -2,7 +2,7 @@
 
 Generate fictional Vietnamese license plate research crops with character boxes, instance masks and OCR transcripts. Test a data loader, inspect partial characters or compare OCR predictions across lighting conditions. Generation runs offline on CPU after installation.
 
-> Release review in progress. See the [Pillow advisory and scope](docs/RISK.md) before installing.
+> Release review in progress. These candidates use [Pillow 13.1.0](docs/RISK.md).
 
 ## Install and run
 

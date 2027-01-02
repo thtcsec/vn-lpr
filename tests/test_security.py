@@ -193,7 +193,7 @@ class Safety(TestCase):
         meta = safe.load(self.data / "manifest.json")["runtime"]
         self.assertEqual(len(meta["assets"]), 6)
         self.assertEqual(meta["recipe_revision"], "safety-v1")
-        self.assertEqual(meta["dependencies"]["Pillow"], "13.0.0")
+        self.assertEqual(meta["dependencies"]["Pillow"], "13.1.0")
         self.assertTrue(meta["system"])
 
     def test_changed_after_inventory(self):

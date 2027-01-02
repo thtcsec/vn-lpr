@@ -27,7 +27,7 @@ def diagnose(folder):
         issues.append("use Python 3.11 or 3.12 on Windows or Linux")
     for name, pin in [
         ("numpy", "2.2.6"),
-        ("Pillow", "13.0.0"),
+        ("Pillow", "13.1.0"),
         ("opencv-python-headless", "5.1.0.95"),
     ]:
         try:
