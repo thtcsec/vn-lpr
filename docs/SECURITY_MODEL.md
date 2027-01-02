@@ -43,7 +43,7 @@ Install only wheels through the complete SHA-256 locks. Trust starts with the in
 
 Dependency auditing queries public package metadata online. The toolkit does not do this at runtime. CI reports all Bandit findings and blocks medium or higher. B311 in preview uses seeded deterministic sampling without a security role. Secret triage recognizes only matching bundled file hashes and public fixture parent identifiers in specific files. Remaining findings require review. Dependabot updates need manual lock regeneration.
 
-[GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) remains open for Pillow 13.0.0. This project does not call ImageMath. No audit exemption is configured. Recheck upstream before release. Do not treat Python advisory results as a native dependency audit.
+[GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) is fixed in the locked Pillow 13.1.0 release. This project does not call ImageMath. No audit exemption is configured. Recheck upstream before release. Do not treat Python advisory results as a native dependency audit.
 
 ## Build inventory
 
@@ -56,9 +56,9 @@ Use fresh wheelhouse and dist directories and the same platform and interpreter 
 
 The CycloneDX 1.6 inventory covers the project wheel, packaged asset hashes and exact selected PyPI release wheels. Build-only components have excluded runtime scope. Nested metadata and pip vendor declarations record upstream versions, which can refer to partial copies such as pkg_resources. Check actual bundled code before inferring reachability. It does not enumerate native subcomponents embedded inside wheels. SHA256SUMS covers wheel, source archive and SBOM. Checksums alone do not establish authenticity.
 
-## Final review of CVE-2026-137940 on 2026-12-27
+## CVE-2026-137940 review and remediation
 
-The [upstream advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) identifies 13.1.0 as fixed. The official PyPI release index listed 13.0.0 as latest and had no 13.1.0 files. Check actual release files, wheel support, hashes and upstream advisories before updating. Keep the audit failing in the interim.
+The [upstream advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) identifies 13.1.0 as fixed. Both candidates now pin this release. The following assessment documents the earlier 13.0.0 environment reviewed on 2026-12-27.
 
 The affected operation requires Pillow ImageMath mode-I integer division or modulo with the exceptional signed operand pair. Traced CLI routes and helper scripts at source level against the 13.0.0 Windows installation. No project import or call to ImageMath, its native helper, expression evaluators or dynamic plugin loading from input. No other installed PIL Python module referenced ImageMath or _imagingmath. Generation and benchmark use local atlas decoding, Pillow text drawing, raster transforms, PNG encoding and an in-memory JPEG round trip. Validation uses PNG loads, RGB and L modes and NumPy mask arithmetic. Preview uses drawing and resizing. The review script uses L-mode point lookup with a fixed equality predicate. Score, CSV conversion and calibration use restricted PNG/JPEG readers with RGB conversion. An integer PNG alone cannot introduce an ImageMath expression. Neither TIFF nor a user expression is accepted. No reachable trigger found under trusted installation assumptions. This is not a guarantee for other programs importing Pillow, native vulnerabilities or future changes.
 
