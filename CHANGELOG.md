@@ -1,6 +1,11 @@
 # Changelog
 
-## v0.3.0-alpha (candidate)
+## v0.3.1-alpha
+
+- Add paired standard and slim lettering for single-line passenger car research using existing licensed fonts.
+- Balance eligible parents by font and difficulty, report joint style counts and retain replay for v0.3.0 manifests.
+
+## v0.3.0-alpha
 
 - Add offline traffic sampling across eight synthetic source groups, resolution presets, vehicle weights and source-level grouping. Preserve the 24-sample pilot and stationary profiles.
 - Add native-v2 sampling, per-split reports, scene catalogs and conservative indexed MAE matching.

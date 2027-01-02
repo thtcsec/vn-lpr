@@ -14,7 +14,13 @@ W, H = 392, 272
 
 def observe(tile, quad, token, two, p, seed, mono):
     face, ids, alpha, lines = camera.faces(
-        token, two, np.random.default_rng(seed), True, p["typeface"], len(token) - 5
+        token,
+        two,
+        np.random.default_rng(seed),
+        True,
+        p["typeface"],
+        len(token) - 5,
+        slim=p.get("letter_style") == "slim",
     )
     h, w = ids.shape
     M = cv.getPerspectiveTransform(

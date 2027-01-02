@@ -168,6 +168,9 @@ def main():
     commands.add_parser(
         "report", help="summarize fully checked native-v2 data"
     ).add_argument("folder", type=Path)
+    from .sampling import typography_option
+
+    typography_option(generate)
     generate.add_argument("--sampling", type=Path, help="JSON research weights")
     generate.add_argument("--progress", action="store_true")
     for command in (generate, validation, score):
@@ -211,6 +214,12 @@ def main():
             print(summary(data))
             return
         if args.command == "generate":
+            mode = args.typography
+            if args.count is None or args.traffic:
+                if mode:
+                    raise ValueError("--typography requires native --count")
+            elif mode is None:
+                mode = "balanced-v1"
             road = None
             if args.traffic_set is not None:
                 from .road import options as road_options
@@ -282,6 +291,7 @@ def main():
                 count=args.count,
                 traffic=args.traffic,
                 road=road,
+                typography=None if mode == "original" else mode,
                 pack=args.pack,
                 sampling=opts,
                 workers=args.workers,

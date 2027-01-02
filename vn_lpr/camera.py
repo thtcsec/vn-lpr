@@ -49,7 +49,7 @@ ALTERNATIVES = {
 }
 
 
-def research_font(name):
+def research_font(name, slim=False):
     if name == "Barlow":
         return font(200)
     if name not in ALTERNATIVES:
@@ -58,11 +58,11 @@ def research_font(name):
     if digest(data) != ALTERNATIVES[name]:
         raise ValueError("Unverified font")
     face = ImageFont.truetype(BytesIO(data), 200)
-    face.set_variation_by_axes([600])
+    face.set_variation_by_axes([400 if slim else 600])
     return face
 
 
-def faces(token, two, rng, road=False, typeface="Barlow", split=None):
+def faces(token, two, rng, road=False, typeface="Barlow", split=None, slim=False):
     """Paint the face and a separate ordinal mask in shared canvas coordinates."""
     w, h = (600, 400) if two else (960, 226)
     base = np.zeros((h, w), np.uint8)
@@ -85,7 +85,7 @@ def faces(token, two, rng, road=False, typeface="Barlow", split=None):
         head = token[:2] + "-" + token[2:split] if split == 4 else token[:split]
         lines = [head, tail] if two else [head + "-" + tail]
     count = 0
-    f = research_font(typeface)
+    f = research_font(typeface, slim)
     for line, cy in zip(lines, [109, 291] if two else [113]):
         widths = [
             32 if c == "." else 40 if c == "-" else 76 if two else 70 for c in line
@@ -126,7 +126,19 @@ def faces(token, two, rng, road=False, typeface="Barlow", split=None):
                         width - width // 2 - width // 4,
                         cv.BORDER_CONSTANT,
                     )
-                glyph = cv.erode(glyph, np.ones((3, 3), np.uint8))
+                if slim:
+                    # Keep advance, punctuation, and glyph centres fixed.
+                    pad = width // 14
+                    glyph = np.pad(
+                        cv.resize(
+                            glyph,
+                            (width - 2 * pad, height),
+                            interpolation=cv.INTER_AREA,
+                        ),
+                        ((0, 0), (pad, pad)),
+                    )
+                kernel = 5 if slim and typeface == "Barlow" else 3
+                glyph = cv.erode(glyph, np.ones((kernel, kernel), np.uint8))
             y = cy - height // 2 + (58 if c == "." else 0)
             ink[y : y + height, x : x + width] = glyph
             if c.isalnum():
@@ -291,6 +303,7 @@ def scene(token, two, profile, seed, angle):
         road,
         profile.get("typeface", "Barlow"),
         profile.get("series_end"),
+        slim=profile.get("letter_style") == "slim",
     )
     h, w = ids.shape
     pw, ph = (323, 213) if two else (376, 100)
