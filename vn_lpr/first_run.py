@@ -19,6 +19,9 @@ def configure(commands):
         description="Build and replay a synthetic dataset. Defaults: traffic, one CPU worker, 392x298 images.",
         epilog='Example: vn-lpr run --count 16 --seed 42 --output "my studies"',
     )
+    from .sampling import typography_option
+
+    typography_option(run)
     run.add_argument(
         "--count", type=int, default=64, help="images, 1..256 (default 64)"
     )
@@ -109,6 +112,7 @@ def settings(args):
         seed=args.seed,
         workers=args.workers,
         profile=args.profile,
+        typography=args.typography or "balanced-v1",
         resolution=args.resolution or "392x298",
         preview_limit=0 if args.no_preview else min(16, args.count),
     )
@@ -128,6 +132,7 @@ def settings(args):
             str(args.seed),
             "--output=" + str(args.output),
         ]
+        cmd.extend(["--typography", config["typography"]])
         cmd.extend(["--profile", args.profile, "--workers", str(args.workers)])
         if args.profile == "traffic":
             cmd.extend(
@@ -229,6 +234,7 @@ def execute(args):
         count=args.count,
         workers=args.workers,
         road=config.get("road"),
+        typography=None if config["typography"] == "original" else config["typography"],
     )
     stage("Validation passed")
     if config["preview_limit"]:

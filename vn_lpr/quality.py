@@ -14,6 +14,12 @@ def quality(records, recipe):
         counts = {
             key: Counter(d[key] for d in fields) for key in dimensions(records[0])
         }
+        if "typography" in recipe:
+            counts["single_car_tier_font_style"] = Counter(
+                "/".join(p[k] for k in ("difficulty", "typeface", "letter_style"))
+                for r in rows
+                if "letter_style" in (p := r["settings"])
+            )
         chars = Counter()
         for r in rows:
             spec = r["settings"]["format"]

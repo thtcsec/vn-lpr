@@ -91,7 +91,8 @@ def render(args):
     return result, p
 
 
-def jobs(seed, count, config):
+def jobs(seed, count, config, typography=None):
+    letters = sampling.Lettering(seed, typography, [1] * 3) if typography else None
     for j, (i, tier, font) in enumerate(schedule(seed, count, config)):
         slot = TYPES[i]
         token, layout, _ = design(seed | ((j + 1) << 64))[slot]
@@ -130,6 +131,8 @@ def jobs(seed, count, config):
                 composition=CATS[i],
             ),
         )
+        if letters and layout == "single" and CATS[i] == "car":
+            p["typeface"], p["letter_style"] = letters.choose(tier, key, i)
         yield (
             sid,
             parent,
@@ -142,12 +145,14 @@ def jobs(seed, count, config):
         )
 
 
-def frames(seed, count, config, workers):
-    for job, (result, p) in s._ordered(jobs(seed, count, config), workers, render):
+def frames(seed, count, config, workers, typography):
+    for job, (result, p) in s._ordered(
+        jobs(seed, count, config, typography), workers, render
+    ):
         yield (*job[:4], p, *job[5:]), result
 
 
-def payload(seed, count, config, workers, progress):
+def payload(seed, count, config, workers, progress, typography=None):
     _, ids, weights = options(**config)
     cfg = dict(
         recipe="native-v2",
@@ -160,6 +165,8 @@ def payload(seed, count, config, workers, progress):
         sampling=sampling.options(None),
         font_hashes={"Barlow": s.FONT_SHA, **s.ALTERNATIVES},
     )
+    if typography:
+        cfg["typography"] = typography
     manifest = dict(
         schema="vn-lpr-v1",
         synthetic=True,
@@ -170,7 +177,9 @@ def payload(seed, count, config, workers, progress):
         runtime=s.runtime(),
     )
     try:
-        yield from s._annotate(manifest, frames(seed, count, config, workers), progress)
+        yield from s._annotate(
+            manifest, frames(seed, count, config, workers, typography), progress
+        )
     finally:
         load.cache_clear()
 
@@ -184,7 +193,9 @@ def check(manifest):
         for i in range(b * 8, b * 8 + 8):
             hashes[i] = s.digest(tile(sheet, i).tobytes())
     for r, job in zip(
-        manifest["records"], jobs(cfg["seed"], cfg["count"], cfg["road"]), strict=True
+        manifest["records"],
+        jobs(cfg["seed"], cfg["count"], cfg["road"], cfg.get("typography")),
+        strict=True,
     ):
         p = job[4]
         line = p.pop("lineage")

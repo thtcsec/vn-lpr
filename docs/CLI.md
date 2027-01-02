@@ -2,6 +2,18 @@
 
 Install locks/dev.txt with the same hash and wheel flags before running tests. See [native-v2](ENGINEERING.md) for local packs, weights, worker limits and reporting. Use a fresh Python 3.11 or 3.12 environment. Follow the hash-checked checkout installation in the [README](../README.md). Replace `vn-lpr` with `python -m vn_lpr` if preferred. Run `python -m unittest discover -s tests -v` to exercise the local test suite.
 
+## Single-line passenger car lettering
+
+Use `--typography` on `run` or native `generate --count`. It leaves two-line layouts and other vehicle categories unchanged. The older fixed-size `--traffic` pilot has its own replay recipe.
+
+```sh
+vn-lpr run --vehicles 0,0,1,0,0 --count 20 --seed 43146 --typography balanced-v1
+vn-lpr generate control --traffic-set all --vehicles 0,0,1,0,0 --count 20 --seed 43146 --typography standard-v1
+vn-lpr generate narrow --traffic-set all --vehicles 0,0,1,0,0 --count 20 --seed 43146 --typography slim-v1
+```
+
+Compare matching filenames in `control/images` and `narrow/images`. Both use the same family planner. The default `balanced-v1` mixes the two styles. Choose `original` to reproduce the v0.3.0 schedule. Existing manifests select their recorded recipe automatically. Inspect `settings.letter_style` on eligible records and `single_car_tier_font_style` in the quality report. The slim treatment is an approximation for research, with no verified historical font match.
+
 ## Native dataset
 
 ```sh

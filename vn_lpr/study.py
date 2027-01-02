@@ -94,8 +94,11 @@ def payloads(
     progress=None,
     traffic=False,
     road=None,
+    typography=None,
 ):
     modern = count is not None and sampling is not False
+    if typography is not None and (not modern or traffic):
+        raise ValueError("typography requires native --count")
     additions = []
     if count is not None:
         bounded(count)
@@ -125,7 +128,7 @@ def payloads(
             raise ValueError("road requires native count and bundled settings")
         from .road import payload
 
-        yield from payload(seed, count, road, workers, progress)
+        yield from payload(seed, count, road, workers, progress, typography)
         return
     if traffic:
         if (
@@ -206,6 +209,11 @@ def payloads(
                         scene_pack=PACK_SHA,
                         local_pack=pack_sha,
                     )
+                    if typography:
+                        from .sampling import Lettering
+
+                        cfg["typography"] = typography
+                        letters = Lettering(seed, typography, cfg["sampling"]["font"])
                     schedule = planner(seed, count, cfg["sampling"], additions)
                 else:
                     schedule = plan(seed, count)
@@ -275,6 +283,13 @@ def payloads(
                 views = [views[k] for k in schedule[i][5]]
             if count is not None and i * 2 + 1 == count and len(views) == 2:
                 views = views[:1]
+            lettering = None
+            if typography and layout == "single":
+                lettering = letters.choose(
+                    schedule[i][3],
+                    "paired" if len(views) == 2 else views[0]["key"],
+                    schedule[i][2],
+                )
             for base in views:
                 p = dict(base)
                 if family:
@@ -296,6 +311,8 @@ def payloads(
                     if modern:
                         idx = schedule[i][2]
                         p["typeface"] = schedule[i][4]
+                        if lettering:
+                            p["typeface"], p["letter_style"] = lettering
                         local = additions[idx - 24] if idx >= 24 else None
                         register(p, idx, local)
                     elif count is not None:
@@ -480,6 +497,15 @@ def inventory(folder):
         raise ValueError("invalid synthetic manifest")
     cfg = m["recipe"]
     kind = cfg["recipe"]
+    if "typography" in cfg:
+        from .sampling import TYPOGRAPHY
+
+        if (
+            kind != "native-v2"
+            or cfg.get("backend") == "traffic-v2"
+            or cfg["typography"] not in TYPOGRAPHY
+        ):
+            raise ValueError("unsupported typography")
     if cfg.get("backend") == "traffic-v3" and kind == "native-v2":
         from .road import options
 
@@ -645,16 +671,18 @@ def validate(folder, mode="replay", *, pack=None, workers=1):
             else False,
             traffic=traffic,
             road=road,
+            typography=recipe.get("typography"),
             pack=pack,
             workers=workers,
         ):
             if (
                 name == "manifest.json"
-                and not modern
-                and manifest.get("runtime", {}).get("generator") == "0.2.1a0"
+                and "typography" not in recipe
+                and manifest.get("runtime", {}).get("generator")
+                in (["0.3.0a0"] if modern else ["0.2.1a0", "0.3.0a0"])
             ):
                 original = parse(expected)
-                original["runtime"]["generator"] = "0.2.1a0"
+                original["runtime"]["generator"] = manifest["runtime"]["generator"]
                 expected = encode(original)
             if name == "manifest.json" and "runtime" not in manifest:
                 original = parse(expected)
@@ -887,6 +915,7 @@ def build(
     progress=None,
     traffic=False,
     road=None,
+    typography=None,
 ):
     n = sample_count(families, gallery or domain or calibrated or control, pilot, count)
     if count is None and (sampling is not None or pack or workers != 1):
@@ -908,6 +937,7 @@ def build(
             progress=progress,
             traffic=traffic,
             road=road,
+            typography=typography,
         ):
             path = stage / name
             path.parent.mkdir(exist_ok=True, parents=True)

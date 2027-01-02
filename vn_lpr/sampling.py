@@ -87,13 +87,35 @@ def register(p, index, custom=None):
 
 
 def integrity(manifest, near):
+    from .profiles import FONTS
+
     records = manifest["records"]
     partitions = {}
     owners = {}
     scenes = set()
     views = Counter()
     compositions = Counter()
+    mode = manifest["recipe"].get("typography")
+    styles = {}
     for r in records:
+        settings = r["settings"]
+        eligible = (
+            mode
+            and r["layout"] == "single"
+            and settings.get("category", settings["vehicle"]) == "car"
+        )
+        if eligible:
+            style = settings.get("letter_style")
+            if (
+                style not in ("standard", "slim")
+                or mode not in ("balanced-v1", style + "-v1")
+                or settings.get("typeface") not in FONTS
+                or styles.setdefault(r["parent"], (style, settings["typeface"]))
+                != (style, settings["typeface"])
+            ):
+                raise ValueError("invalid parent typography")
+        elif "letter_style" in settings:
+            raise ValueError("unexpected typography")
         group = r["partition"]
         partitions[r["id"]] = group
         line = r["lineage"]
@@ -149,6 +171,62 @@ def options(weights):
         ):
             raise ValueError(f"invalid {key} weights")
     return result
+
+
+TYPOGRAPHY = ("balanced-v1", "standard-v1", "slim-v1")
+
+
+def typography_option(parser):
+    parser.add_argument(
+        "--typography",
+        choices=(*TYPOGRAPHY, "original"),
+        help="Single-line passenger cars: balanced-v1 (native default), standard-v1 or slim-v1 (paired study), original (v0.3.0)",
+    )
+
+
+class Lettering:
+    """Assign one family and style per eligible parent, independent of render workers."""
+
+    def __init__(self, seed, mode, weights):
+        if mode not in TYPOGRAPHY:
+            raise ValueError("unsupported typography")
+        self.mode = mode
+        self.weights = weights
+        self.rng = np.random.default_rng([seed, 314])
+        self.used = Counter()
+
+    def choose(self, tier, light, scene):
+        from .profiles import FONTS
+
+        def pick(weights, strata):
+            def score(i):
+                return tuple(
+                    weights[i] * (1 + self.used[key]) - sum(weights) * self.used[key, i]
+                    for key in strata
+                ) + (self.rng.random(),)
+
+            i = max((i for i, w in enumerate(weights) if w), key=score)
+            for key in strata:
+                self.used[key] += 1
+                self.used[key, i] += 1
+            return i
+
+        face = pick(
+            self.weights, [("tier", tier), "all", ("light", light), ("scene", scene)]
+        )
+        style = pick(
+            [1, 1],
+            [
+                ("joint", tier, face),
+                ("style", tier),
+                "styles",
+                ("family", face),
+                ("view", light),
+            ],
+        )
+        return FONTS[face], ("standard", "slim")[
+            style
+        ] if self.mode == "balanced-v1" else self.mode.split("-")[0]
 
 
 def slots(weights, rng):

@@ -2,7 +2,7 @@
 
 Generate fictional Vietnamese license plate research crops with character boxes, instance masks and OCR transcripts. Test a data loader, inspect partial characters or compare OCR predictions across lighting conditions. Generation runs offline on CPU after installation.
 
-> Release review in progress. These candidates use [Pillow 13.1.0](docs/RISK.md).
+> This version uses [Pillow 13.1.0](docs/RISK.md).
 
 ## Install and run
 
@@ -47,7 +47,20 @@ vn-lpr validate outputs/run-001/dataset
 | `--profile` | Default `traffic` with 64 compositions from eight sources, or `stationary` |
 | `--workers` | 1 by default, maximum 2 |
 | `--resolution` | Traffic only, 392x298 by default, 343x264 or 294x230 |
+| `--typography` | Single-line passenger cars only. Default `balanced-v1`, or `standard-v1`, `slim-v1`, `original` |
 | `--vehicles` | Traffic weights for scooter, motorcycle, car, van and truck. Default `2,2,2,1,1`, each 0–100 with at least one positive |
+
+### Compare lettering on the same cars
+
+```sh
+vn-lpr generate standard --traffic-set all --vehicles 0,0,1,0,0 --count 20 --seed 43146 --typography standard-v1
+vn-lpr generate slim --traffic-set all --vehicles 0,0,1,0,0 --count 20 --seed 43146 --typography slim-v1
+```
+
+Compare matching filenames. Both commands retain two-line cars as controls. Single-line crops share a font family, scene, text and pose. The slim study narrows glyphs, uses weight 400 on Oswald and Roboto Condensed and thins the fixed Barlow strokes. These are visual proxies for older lettering. No official typeface or OCR gain is established.
+
+Native `run` and `generate --count` balance font families within difficulty levels for eligible parents, then balance stroke styles per family and difficulty. Paired lighting views share lettering. Inspect `single_car_tier_font_style` in quality counts for actual coverage. Small groups and individual splits can be uneven. Use `--typography original` for the v0.3.0 schedule. Keep matching parents in the same split across experiments.
+
 
 ```sh
 vn-lpr run --resolution 343x264 --vehicles 1,1,2,1,1 --workers 2
