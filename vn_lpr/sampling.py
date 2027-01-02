@@ -3,38 +3,14 @@
 from collections import Counter
 from hashlib import sha256
 import numpy as np
-from .context import atlas, MOUNTS, SHEETS
+from .context import atlas, SHEETS
 from .formats import design
 
-# Local coordinates in each 512 x 384 cell. Long cars precede short cars on new sheets.
-CORNERS = MOUNTS + [
-    [(206, 210), (329, 187), (350, 291), (225, 315)],
-    [(174, 184), (292, 169), (274, 295), (149, 298)],
-    [(139, 166), (254, 154), (248, 279), (127, 280)],
-    [(186, 185), (324, 184), (327, 299), (184, 301)],
-    [(238, 220), (435, 212), (431, 260), (234, 281)],
-    [(155, 214), (364, 214), (364, 265), (155, 265)],
-    [(234, 202), (357, 182), (364, 254), (242, 287)],
-    [(190, 179), (330, 179), (330, 254), (190, 254)],
-    [(220, 145), (338, 142), (342, 244), (221, 246)],
-    [(191, 239), (320, 239), (317, 345), (191, 345)],
-    [(160, 165), (273, 159), (265, 262), (151, 261)],
-    [(147, 160), (252, 159), (240, 259), (133, 254)],
-    [(170, 212), (421, 180), (415, 236), (170, 289)],
-    [(141, 224), (383, 224), (378, 269), (144, 269)],
-    [(265, 169), (384, 166), (391, 222), (273, 235)],
-    [(249, 151), (371, 149), (373, 209), (251, 221)],
-]
-VIEWS = (
-    "straight oblique elevated oblique straight straight oblique straight "
-    "elevated low oblique straight oblique straight oblique straight "
-    "low elevated low oblique oblique elevated oblique oblique"
-).split()
-KINDS = (
-    "twin-shock commuter scooter moped grille hatch grille tailgate "
-    "maxi cargo vintage commuter pickup sedan hatch van "
-    "tourer retro sport moped compact crossover suv truck"
-).split()
+from .packs import BUILTIN
+
+CORNERS = [r["quad"] for r in BUILTIN]
+VIEWS = [r["view"] for r in BUILTIN]
+KINDS = [r["composition"] for r in BUILTIN]
 
 
 def plan(seed, count):
@@ -58,12 +34,12 @@ def plan(seed, count):
     return result[: (count + 1) // 2]
 
 
-def register(p, index):
-    sheet = list(SHEETS)[index // 8]
-    tile = index % 8
+def register(p, index, custom=None):
+    sheet = "local" if custom else list(SHEETS)[index // 8]
+    tile = (0 if p["mount"] == "tail" else 4) if custom else index % 8
     x0, y0 = tile % 2 * 512, tile // 2 * 384
-    pixels = atlas(sheet)[y0 : y0 + 384, x0 : x0 + 512]
-    quad = np.float32(CORNERS[index])
+    pixels = None if custom else atlas(sheet)[y0 : y0 + 384, x0 : x0 + 512]
+    quad = np.float32(custom["quad"] if custom else CORNERS[index])
     # Frame around the registered mount. Leave context and exclude cell seams.
     w = int(
         np.clip(
@@ -78,14 +54,28 @@ def register(p, index):
     )
     if np.any(quad < [x, y]) or np.any(quad >= [x + w, y + h]):
         raise ValueError("mount outside crop")
-    lineage = dict(
-        scene=f"vehicle-{index:02}",
-        asset_sha256=sha256(pixels.tobytes()).hexdigest(),
-        sheet=sheet,
-        sheet_sha256=SHEETS[sheet],
-        tile=tile,
-        view=VIEWS[index],
-        composition=KINDS[index],
+    lineage = (
+        dict(
+            scene=custom["id"],
+            asset_sha256=custom["asset_sha256"],
+            sheet="local",
+            sheet_sha256=custom["sha256"],
+            tile=0,
+            view=custom["view"],
+            composition=custom["composition"],
+            source=custom["source"],
+            license=custom["license"],
+        )
+        if custom
+        else dict(
+            scene=f"vehicle-{index:02}",
+            asset_sha256=sha256(pixels.tobytes()).hexdigest(),
+            sheet=sheet,
+            sheet_sha256=SHEETS[sheet],
+            tile=tile,
+            view=VIEWS[index],
+            composition=KINDS[index],
+        )
     )
     p.update(
         sheet=sheet,
@@ -133,3 +123,82 @@ def integrity(manifest, near):
         cross_split_candidates=0,
         lineage_leaks=0,
     )
+
+
+MOUNTS = ("tail", "grille", "recess")
+DEFAULT_PLAN = {
+    "mount": [2, 1, 1],
+    "difficulty": [1] * 4,
+    "font": [1] * 3,
+    "lighting": [1, 1],
+}
+
+
+def options(weights):
+    if weights is None:
+        weights = {}
+    if not isinstance(weights, dict) or weights.keys() - DEFAULT_PLAN.keys():
+        raise ValueError("unknown sampling dimension")
+    result = DEFAULT_PLAN | weights
+    for key, values in result.items():
+        if (
+            not isinstance(values, list)
+            or len(values) != len(DEFAULT_PLAN[key])
+            or not any(values)
+            or any(type(x) is not int or not 0 <= x <= 100 for x in values)
+        ):
+            raise ValueError(f"invalid {key} weights")
+    return result
+
+
+def slots(weights, rng):
+    # Largest cumulative deficit first. Deterministic random ties.
+    used = [0] * len(weights)
+    order = rng.permutation(len(weights)).tolist()
+    while True:
+        pick = max(
+            order, key=lambda j: weights[j] * (sum(used) + 1) - used[j] * sum(weights)
+        )
+        used[pick] += 1
+        yield pick
+
+
+def schedule(seed, count, weights=None, additions=()):
+    from .profiles import FONTS
+
+    weights = options(weights)
+
+    def rng(key):
+        return np.random.default_rng([seed, key])
+
+    mounts = slots(weights["mount"], rng(1))
+    faces = slots(weights["font"], rng(2))
+    lights = slots(weights["lighting"], rng(3))
+    tiers = [slots(weights["difficulty"], rng(10 + i)) for i in range(3)]
+    pools = [[] for _ in MOUNTS]
+    scenes = BUILTIN + list(additions)
+    streams = [rng(20 + i) for i in range(3)]
+    # Track per-mount transcript slots separately from geometry and tiers.
+    indices = [[0, 1, 2, 3], [4, 6], [5, 7]]
+    seen = [0] * 3
+    blocks = {}
+    jobs = []
+    paired = weights["lighting"][0] == weights["lighting"][1]
+    for i in range((count + 1) // 2 if paired else count):
+        k = next(mounts)
+        cycle, j = divmod(seen[k], len(indices[k]))
+        if cycle not in blocks:
+            blocks[cycle] = design(seed | (cycle << 64))
+        slot = indices[k][j]
+        seen[k] += 1
+        if not pools[k]:
+            compatible = [n for n, r in enumerate(scenes) if r["mount"] == MOUNTS[k]]
+            pools[k] = streams[k].permutation(compatible).tolist()
+        scene = pools[k].pop()
+        first = next(lights)
+        # Preserve a pair per parent when both lighting conditions are requested.
+        pair = [first, 1 - first] if paired else [first]
+        jobs.append(
+            (blocks[cycle][slot], slot, scene, next(tiers[k]), FONTS[next(faces)], pair)
+        )
+    return jobs

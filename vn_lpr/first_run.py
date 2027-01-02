@@ -16,7 +16,7 @@ def configure(commands):
     run = commands.add_parser(
         "run",
         help="generate, validate and inspect a dataset",
-        description="Build and replay a synthetic dataset. One CPU worker, 392x298 images.",
+        description="Build and replay a synthetic dataset. Defaults: traffic, one CPU worker, 392x298 images.",
         epilog='Example: vn-lpr run --count 16 --seed 42 --output "my studies"',
     )
     run.add_argument(
@@ -35,7 +35,22 @@ def configure(commands):
         "--interactive", action="store_true", help="confirm settings in a terminal"
     )
     run.add_argument(
-        "--workers", type=int, choices=[1], default=1, help="fixed single worker"
+        "--workers", type=int, choices=[1, 2], default=1, help="CPU workers (default 1)"
+    )
+    run.add_argument(
+        "--profile",
+        choices=["traffic", "stationary"],
+        default="traffic",
+        help="scene library (default traffic)",
+    )
+    run.add_argument(
+        "--resolution",
+        choices=["392x298", "343x264", "294x230"],
+        help="traffic only (default 392x298)",
+    )
+    run.add_argument(
+        "--vehicles",
+        help="traffic weights 0..100, scooter,motorcycle,car,van,truck (default 2,2,2,1,1)",
     )
     view = run.add_mutually_exclusive_group()
     view.add_argument(
@@ -83,14 +98,25 @@ def settings(args):
         current = "skip" if args.no_preview else "open" if args.open else "save"
         view = choose("Gallery", current, ["save", "open", "skip"])
         args.no_preview, args.open = view == "skip", view == "open"
+        args.profile = choose("Scenes", args.profile, ["traffic", "stationary"])
+        args.workers = choose("Workers", args.workers, [1, 2])
+    if args.profile == "stationary" and (
+        args.vehicles is not None or args.resolution is not None
+    ):
+        raise ValueError("--vehicles and --resolution require --profile traffic")
     config = dict(
         count=args.count,
         seed=args.seed,
-        workers=1,
-        profile="stationary",
-        resolution="392x298",
+        workers=args.workers,
+        profile=args.profile,
+        resolution=args.resolution or "392x298",
         preview_limit=0 if args.no_preview else min(16, args.count),
     )
+    if args.profile == "traffic":
+        from .road import options
+
+        config["vehicles"] = "2,2,2,1,1" if args.vehicles is None else args.vehicles
+        config["road"] = options("all", config["vehicles"], config["resolution"])[0]
     print("Settings:", json.dumps(config), flush=True)
     if args.interactive:
         cmd = [
@@ -102,6 +128,11 @@ def settings(args):
             str(args.seed),
             "--output=" + str(args.output),
         ]
+        cmd.extend(["--profile", args.profile, "--workers", str(args.workers)])
+        if args.profile == "traffic":
+            cmd.extend(
+                ["--resolution", config["resolution"], "--vehicles", config["vehicles"]]
+            )
         if args.open or args.no_preview:
             cmd.append("--open" if args.open else "--no-preview")
         print("Repeat (sh):", shlex.join(cmd))
@@ -192,7 +223,13 @@ def execute(args):
         print(f"[{perf_counter() - start:.1f}s] {message}", flush=True)
 
     stage(f"Generating and replay-validating in {folder}")
-    quality = build(dataset, seed=args.seed, count=args.count)
+    quality = build(
+        dataset,
+        seed=args.seed,
+        count=args.count,
+        workers=args.workers,
+        road=config.get("road"),
+    )
     stage("Validation passed")
     if config["preview_limit"]:
         stage("Creating preview")

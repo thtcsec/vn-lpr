@@ -54,3 +54,7 @@ A single vn-lpr-v1 manifest owns the run. For every ID there are images/ID.png, 
 ## Runtime provenance
 
 New manifests include runtime.generator, recipe_revision (safety-v1), Python version, operating system, machine, dependency versions and packaged font and scene hashes. The recipe still identifies the rendering family. A platform or Python patch change can fail replay even where image pixels match. Older manifests without runtime can replay only if regenerated legacy content still matches byte for byte. Use an explicitly selected full check to inspect annotations without a reproducibility claim.
+
+## Native-v2
+
+The recipe names native-v2 with sampling, scene_pack (bundled catalog SHA-256) and local_pack (null or the exact provided JSON file SHA-256). Never resolve a local filename from a dataset manifest. Supply --pack explicitly to replay. Local provenance uses a source slug, license, approved file digest and decoded RGB digest. No external paths are persisted. The preexisting safety-v1 environment field is preserved. Only native-v2 uses indexed grouping and marginal stratification. JSON validation summaries add quality.partitions, requested_weights, actual_minus_target and partition_delta. See [engineering](ENGINEERING.md).

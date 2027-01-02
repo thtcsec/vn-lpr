@@ -46,19 +46,20 @@ def preview(folder, output, seed, limit, mode):
         )
     if output.exists():
         raise FileExistsError(output)
-    from .study import inventory
+    from .study import inventory, image_size
 
     data, _, checksum = inventory(folder)
-    if data["recipe"]["recipe"] != "native-v1":
+    if data["recipe"]["recipe"] not in ("native-v1", "native-v2"):
         raise ValueError("preview requires a --count dataset")
     rows = select(data["records"], seed, limit)
     with staged(output, plan) as stage:
-        result = render(folder, stage, seed, mode, rows)
+        result = render(folder, stage, seed, mode, rows, image_size(data["recipe"]))
         unchanged(folder, checksum)
         return result
 
 
-def render(folder, output, seed, mode, rows):
+def render(folder, output, seed, mode, rows, size=(392, 298)):
+    w, h = size
     cols = min(4, len(rows))
     sheet = None
     if mode != "html":
@@ -83,7 +84,7 @@ def render(folder, output, seed, mode, rows):
         if len(label) > 128:
             raise ValueError("oversized preview label")
         raw = verified(folder, r, f"images/{sid}.png")
-        im = decode(path, shape=(392, 298), raw=raw)
+        im = decode(path, shape=size, raw=raw)
         if sheet:
             x, y = 18 + i % cols * 338, 66 + i // cols * 292
             sheet.paste(im.resize((320, 243), Image.Resampling.LANCZOS), (x, y))
@@ -94,7 +95,7 @@ def render(folder, output, seed, mode, rows):
             for b in parse(verified(folder, r, f"detection/{sid}.json"))["boxes"]:
                 x, y, u, v = b["xyxy"]
                 if any(type(n) is not int for n in (x, y, u, v)) or not (
-                    0 <= x < u <= 392 and 0 <= y < v <= 272
+                    0 <= x < u <= w and 0 <= y < v <= h - 26
                 ):
                     raise ValueError("invalid preview coordinates")
                 color = "orange" if b["visible"] < b["total"] else "cyan"
@@ -102,7 +103,7 @@ def render(folder, output, seed, mode, rows):
                     f'<rect x="{x}" y="{y}" width="{u - x}" height="{v - y}" stroke="{color}"/>'
                 )
             cards.append(
-                f'<article>{escape(label)}<svg viewBox="0 0 392 298"><image width="392" height="298" href="data:image/png;base64,{src}"/>{"".join(boxes)}</svg><small>{escape(sid)}</small></article>'
+                f'<article>{escape(label)}<svg viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" href="data:image/png;base64,{src}"/>{"".join(boxes)}</svg><small>{escape(sid)}</small></article>'
             )
     if sheet:
         sheet.save(output / "gallery.png")

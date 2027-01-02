@@ -8,25 +8,11 @@ import numpy as np
 from .formats import PLAN, describe
 from .profiles import TIERS, FONTS
 
-ASSET_SHA = "79fe152bcff8dcc025195012c27a781726df15a71e7ab93102ce1960245292a3"
-# Clockwise from upper left in each 512 x 384 cell.
-MOUNTS = [
-    [(160, 131), (384, 131), (386, 288), (159, 289)],
-    [(149, 135), (300, 166), (264, 313), (111, 274)],
-    [(151, 116), (382, 151), (352, 312), (112, 274)],
-    [(142, 157), (275, 192), (237, 324), (102, 278)],
-    [(78, 181), (435, 181), (434, 248), (78, 250)],
-    [(144, 145), (384, 146), (385, 248), (143, 247)],
-    [(81, 217), (469, 123), (466, 195), (84, 312)],
-    [(129, 116), (398, 117), (398, 242), (128, 241)],
-]
+from .packs import BUILTIN
 
-
-SHEETS = {
-    "vehicles.png": ASSET_SHA,
-    "vehicles1.png": "c0cc71c781eaf1d79688efe3b498545a0bf0b6827f24c216f7d9fe49dc83e44b",
-    "vehicles2.png": "64365fcf31bc23b6b7bcc955d85e6c1d160892c4adef2664136bb8abec1344ca",
-}
+MOUNTS = [r["quad"] for r in BUILTIN[:8]]
+SHEETS = {r["file"]: r["sha256"] for r in BUILTIN}
+ASSET_SHA = SHEETS["vehicles.png"]
 
 
 @lru_cache(maxsize=3)
@@ -37,9 +23,9 @@ def atlas(name="vehicles.png"):
     return cv.imdecode(np.frombuffer(raw, np.uint8), cv.IMREAD_COLOR)[:, :, ::-1]
 
 
-def profile(key, i, token, parent, arm):
+def profile(key, i, token, parent, arm, tier=None):
     vehicle, layout, _ = PLAN[i]
-    tier = i % 4
+    tier = i % 4 if tier is None else tier
     # Fit the scene to 392x272. Vary framing and plate tilt together with the body.
     rect = [
         (28, 42, 474, 352),
@@ -92,7 +78,10 @@ def backdrop(p):
     i = p["tile"]
     x, y, r, b = p["rect"]
     x0, y0 = i % 2 * 512, i // 2 * 384
-    tile = atlas(p.get("sheet", "vehicles.png"))[y0 + y : y0 + b, x0 + x : x0 + r]
+    if "_local" in p:
+        tile = p["_local"][y:b, x:r]
+    else:
+        tile = atlas(p.get("sheet", "vehicles.png"))[y0 + y : y0 + b, x0 + x : x0 + r]
     rgb = cv.resize(tile, (392, 272), interpolation=cv.INTER_AREA).astype("f")
     if p["key"] == "night":
         # Red lens response and localized lamp spill belong to the vehicle.

@@ -21,7 +21,7 @@ def edits(a, b):
     return previous[-1]
 
 
-def evaluate(manifest, predictions):
+def evaluate(manifest, predictions, *, pack=None):
     """Check declared groups, file identities and full held-out prediction coverage."""
     info = load(manifest, MAX_MANIFEST)
     prediction_rows = rows(load(predictions))
@@ -34,7 +34,7 @@ def evaluate(manifest, predictions):
         validated, _, checksum = inventory(manifest.parent)
         if validated != info:
             raise ValueError("input changed")
-        if validate(manifest.parent)["manifest_sha256"] != checksum:
+        if validate(manifest.parent, pack=pack)["manifest_sha256"] != checksum:
             raise ValueError("dataset changed before scoring")
         items = []
         for rec in info["records"]:

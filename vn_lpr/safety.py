@@ -194,12 +194,15 @@ def bounded(n, maximum=MAX_COUNT):
     return n
 
 
-def estimate(n, preview=False):
+def estimate(n, preview=False, *, workers=1):
+    if type(workers) is not int or workers not in (1, 2):
+        raise ValueError("choose one or two workers")
     bounded(n, MAX_PREVIEW if preview else MAX_COUNT)
     return dict(
         images=n,
-        workers=1,
+        workers=workers,
         native_threads=1,
+        extra_worker_mib=256 * (workers - 1),
         disk_mib=8 + n * (2 if preview else 1),
         memory_budget_mib=256 + 2 * n if preview else 256 + n // 2,
     )
@@ -231,7 +234,8 @@ def preflight(dest, plan):
         raise OSError("insufficient disk space, free space or request fewer samples")
     if (
         plan["memory_budget_mib"] > 384
-        or available_memory() < (plan["memory_budget_mib"] + 128) * MIB
+        or available_memory()
+        < (plan["memory_budget_mib"] + 128 + plan["extra_worker_mib"]) * MIB
     ):
         raise ValueError("reduce the workload to fit the memory budget")
     return plan

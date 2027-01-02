@@ -38,6 +38,19 @@ class FirstRun(unittest.TestCase):
             self.assertEqual(self.cli("help", command), self.cli(command, "--help"))
         self.assertIn(version("vn-lpr"), self.cli("--version"))
 
+    def test_profiles(self):
+        with TemporaryDirectory() as temp:
+            args = ("run", "--count", "2", "--output", temp, "--no-preview")
+            self.cli(
+                *args, "--profile", "stationary", "--resolution", "294x230", status=1
+            )
+            self.cli(*args, "--vehicles", "0,0,0,0,0", status=1)
+            self.cli(*args, "--vehicles", "1,0,0,0,0", "--resolution", "294x230")
+            data = json.loads((Path(temp) / "run-001/summary.json").read_bytes())
+            self.assertEqual(data["config"]["profile"], "traffic")
+            self.cli(*args, "--profile", "stationary")
+            self.assertTrue((Path(temp) / "run-002/index.html").exists())
+
     def test_cancel(self):
         with TemporaryDirectory() as temp:
             dest = Path(temp) / "absent"
@@ -87,7 +100,7 @@ class FirstRun(unittest.TestCase):
                 "--interactive",
                 "--open",
                 terminal=True,
-                answers=["bad", "", "", "y"],
+                answers=["bad", "", "", "", "", "y"],
             )
             self.assertIn("vn-lpr run", out)
             browser.assert_called_once_with((root / "run-003/index.html").as_uri())

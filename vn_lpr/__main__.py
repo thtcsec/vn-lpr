@@ -7,14 +7,14 @@ from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter
-from .study import build, validate, sample_count
-from .safety import estimate, preflight, load
+
+
 import sys
-from .evaluate import evaluate
-from .vnlp import convert
 
 
 def benchmark(calibrated=False):
+    from .study import build
+
     reference = None
     times = []
     with TemporaryDirectory() as temp:
@@ -56,7 +56,11 @@ def main():
         help="check resource estimates without writing",
     )
     generate.add_argument(
-        "--workers", type=int, choices=[1], default=1, help="fixed single worker"
+        "--workers",
+        type=int,
+        choices=[1, 2],
+        default=1,
+        help="native render workers (default 1)",
     )
     generate.add_argument("--weights", type=Path, help="gallery JSON weight vectors")
     generate.add_argument("folder", type=Path, help="new dataset directory")
@@ -89,7 +93,16 @@ def main():
     generate.add_argument(
         "--families", type=int, default=1, help="fixture families 1..8 (default 1)"
     )
+    generate.add_argument(
+        "--vehicles", help="relative weights for scooter,motorcycle,car,van,truck"
+    )
+    generate.add_argument("--resolution", choices=["392x298", "343x264", "294x230"])
     mode = generate.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--traffic-set",
+        metavar="IDS",
+        help="traffic-v3: all or comma-separated atlas ids 0..7, requires --count",
+    )
     mode.add_argument(
         "--primary",
         dest="pilot",
@@ -122,6 +135,11 @@ def main():
         action="store_true",
         help="48 paired crops at four difficulty levels",
     )
+    mode.add_argument(
+        "--traffic",
+        action="store_true",
+        help="experimental 24-image traffic pilot (one worker)",
+    )
     validation = commands.add_parser("validate", help="check a dataset, default replay")
     validation.add_argument("folder", type=Path)
     validation.add_argument(
@@ -144,6 +162,18 @@ def main():
     for field in ("source", "version", "license"):
         adapter.add_argument("--" + field, required=True)
     adapter.add_argument("--authorized", action="store_true", required=True)
+    commands.add_parser("doctor", help="check installed environment").add_argument(
+        "folder", nargs="?", type=Path, default=Path.cwd()
+    )
+    commands.add_parser(
+        "report", help="summarize fully checked native-v2 data"
+    ).add_argument("folder", type=Path)
+    generate.add_argument("--sampling", type=Path, help="JSON research weights")
+    generate.add_argument("--progress", action="store_true")
+    for command in (generate, validation, score):
+        command.add_argument(
+            "--pack", type=Path, help="authorized local synthetic scene pack"
+        )
     generate.epilog = "Example: vn-lpr generate study --count 16 --seed 42"
     preview.epilog = "Example: vn-lpr preview study gallery --limit 8"
     commands.choices["validate"].epilog = "Example: vn-lpr validate study"
@@ -161,7 +191,59 @@ def main():
         if args.command == "run":
             execute(args)
             return
+        if args.command == "doctor":
+            from .doctor import diagnose
+
+            info = diagnose(args.folder)
+            print(json.dumps(info, indent=2))
+            cli.exit(0 if info["compatible"] else 1)
+        from .study import build, validate, sample_count
+        from .safety import estimate, preflight, load
+        from .evaluate import evaluate
+        from .vnlp import convert
+
+        if args.command == "report":
+            from .quality import summary
+
+            data = validate(args.folder, "full")
+            if "quality" not in data:
+                raise ValueError("report requires native-v2")
+            print(summary(data))
+            return
         if args.command == "generate":
+            road = None
+            if args.traffic_set is not None:
+                from .road import options as road_options
+
+                if args.count is None or args.pack or args.sampling:
+                    raise ValueError(
+                        "use --traffic-set with --count and bundled packs only"
+                    )
+                road = road_options(
+                    args.traffic_set,
+                    "2,2,2,1,1" if args.vehicles is None else args.vehicles,
+                    args.resolution or "392x298",
+                )[0]
+            elif args.vehicles is not None or args.resolution:
+                raise ValueError("use --traffic-set for vehicle weights or resolution")
+            if args.traffic:
+                if (
+                    args.count not in (None, 24)
+                    or args.pack
+                    or args.sampling
+                    or args.workers != 1
+                ):
+                    raise ValueError(
+                        "--traffic requires 24 images, one worker and bundled settings"
+                    )
+                args.count = 24
+            if args.count is None and (args.workers != 1 or args.pack or args.sampling):
+                raise ValueError("use --count with --workers, --pack or --sampling")
+            opts = None
+            if args.sampling:
+                from .sampling import options
+
+                opts = options(load(args.sampling, 16384))
             legacy = args.gallery or args.domain or args.calibrated or args.control
             if args.count is not None and (
                 legacy
@@ -178,7 +260,10 @@ def main():
                 raise ValueError("check seed and family count")
             plan = preflight(
                 args.folder,
-                estimate(sample_count(args.families, legacy, args.pilot, args.count)),
+                estimate(
+                    sample_count(args.families, legacy, args.pilot, args.count),
+                    workers=args.workers,
+                ),
             )
             if args.preflight:
                 print(json.dumps(plan))
@@ -195,6 +280,18 @@ def main():
                 control=args.control,
                 pilot=args.pilot,
                 count=args.count,
+                traffic=args.traffic,
+                road=road,
+                pack=args.pack,
+                sampling=opts,
+                workers=args.workers,
+                progress=(
+                    lambda i: print(
+                        f"Rendered {i}/{plan['images']}", file=sys.stderr, flush=True
+                    )
+                )
+                if args.progress
+                else None,
             )
         elif args.command == "preview":
             from .preview import preview as make_preview
@@ -203,7 +300,7 @@ def main():
                 args.folder, args.output, args.seed, args.limit, args.format
             )
         elif args.command == "validate":
-            result = validate(args.folder, args.mode)
+            result = validate(args.folder, args.mode, pack=args.pack)
         elif args.command == "benchmark":
             result = benchmark(args.calibrated)
         elif args.command == "vnlp":
@@ -216,7 +313,7 @@ def main():
                 authorized=args.authorized,
             )
         else:
-            result = evaluate(args.manifest, args.predictions)
+            result = evaluate(args.manifest, args.predictions, pack=args.pack)
     except EOFError:
         cli.exit(1, "Input closed. Run cancelled.\n")
     except KeyboardInterrupt:

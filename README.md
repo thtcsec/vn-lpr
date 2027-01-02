@@ -44,17 +44,26 @@ vn-lpr validate outputs/run-001/dataset
 | `--interactive` | Numbered choices and confirmation in a terminal |
 | `--open` | Request the default browser after success |
 | `--no-preview` | Keep the index and summary, skip the gallery. Incompatible with `--open` |
+| `--profile` | Default `traffic` with 64 compositions from eight sources, or `stationary` |
+| `--workers` | 1 by default, maximum 2 |
+| `--resolution` | Traffic only, 392x298 by default, 343x264 or 294x230 |
+| `--vehicles` | Traffic weights for scooter, motorcycle, car, van and truck. Default `2,2,2,1,1`, each 0–100 with at least one positive |
 
-The stationary profile uses one worker and 392×298 images. For JSON output use the existing commands individually, starting with `vn-lpr generate study --count 64`. See [CLI](docs/CLI.md), [schemas](docs/SCHEMAS.md) and [case study](docs/CASE_STUDY.md).
+```sh
+vn-lpr run --resolution 343x264 --vehicles 1,1,2,1,1 --workers 2
+vn-lpr run --profile stationary
+```
+
+See [traffic grouping](docs/TRAFFIC03.md) and [scene packs](docs/ENGINEERING.md). The archived gallery above shows the earlier stationary schedule. The standalone generate command retains its existing defaults. For JSON output use the existing commands individually, starting with `vn-lpr generate study --count 64`. See [CLI](docs/CLI.md), [schemas](docs/SCHEMAS.md) and [case study](docs/CASE_STUDY.md).
 
 Read the [security model](docs/SECURITY_MODEL.md) before handling outside data. Use `vn-lpr generate study --count 64 --preflight` to estimate resources. Validation defaults to strict replay.
 
 ## Research limits
 
-The finite library contains **24 synthetic scenes** across 12 motorcycles and 12 cars. Day and night views reuse the same mounts. Larger counts add variants. Fonts can look too uniform, shadows can hide context and some occlusion edges look unnaturally straight. Visible ink measures geometry, not readability.
+The baseline library contains **24 synthetic scenes** across 12 motorcycles and 12 cars. Day and night views reuse the same mounts. Larger counts add variants. Fonts can look too uniform, shadows can hide context and some occlusion edges look unnaturally straight. Visible ink measures geometry, not readability.
 
 Identifiers are fictional research strings. The format checks do not establish legal validity, issuance or availability. Real-world recognition performance remains unverified. The [VNLP adapter](docs/VNLP.md) is optional and requires separately authorized data.
 
 [Roadmap](ROADMAP.md) · [References](REFERENCES.md) · [Changes](CHANGELOG.md) · [Attribution](ATTRIBUTION.md)
 
-[MIT](LICENSE) covers the software and project-held artwork rights. Three bundled fonts retain their SIL OFL 1.1 notices.
+[MIT](LICENSE) covers the software and project-held artwork rights. The eight AI-generated traffic sheets have separate provenance notes. Three bundled fonts retain their SIL OFL 1.1 notices.
